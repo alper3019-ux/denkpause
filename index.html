@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11151a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Denkpause">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Denkpause</title>
+<style>
+:root{--bg:#11151a;--card:#1a2028;--card2:#222a34;--line:#2d3742;--tx:#ece8e0;--mut:#9aa4ae;--acc:#7cc9ae;--ok:#7cc9ae;--bad:#e5806f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#app{max-width:560px;margin:0 auto;padding:18px 16px 48px;min-height:100vh}
+h1{font-size:30px;margin:8px 0 2px;letter-spacing:-.02em}
+h2{font-size:19px;margin:24px 0 8px}
+p{margin:8px 0}
+.mut{color:var(--mut)}.small{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.hero{background:linear-gradient(160deg,#1d2a2a,#1a2028 60%)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px 16px;font:inherit;font-weight:650;background:var(--acc);color:#0c1914;cursor:pointer;margin-top:12px}
+.btn.sec{background:var(--card2);color:var(--tx);border:1px solid var(--line)}
+.btn:active,.opt:active,.tile:active,.key:active{transform:scale(.97)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;color:var(--tx);font:inherit;cursor:pointer}
+.tile b{display:block;font-size:16px}.tile span{font-size:13px;color:var(--mut)}
+.ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:15px;margin-bottom:8px;color:#11151a}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.x{background:none;border:0;color:var(--mut);font-size:22px;padding:4px 8px;cursor:pointer}
+.bar{flex:1;height:6px;background:var(--card2);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.tag{font-size:12.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.q{font-size:19px;margin-bottom:16px}
+.big{font-size:32px;font-weight:750;display:block;margin:2px 0 8px;letter-spacing:-.01em}
+.ex{color:var(--mut);font-style:italic;margin:6px 0}.ex b{color:var(--tx);font-style:normal}
+.def{font-weight:650;margin:6px 0}
+.hint{color:var(--mut);font-size:15px;margin:10px 0 4px}
+.gap{color:var(--acc);font-weight:700;font-style:normal}
+.sent{font-size:20px}
+.prem{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}
+.prem div{padding:3px 0}.concl{border-top:1px dashed var(--line);margin-top:6px;padding-top:9px!important;font-weight:650}
+.stmt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:20px}
+.opts{display:grid;gap:9px}
+.opt{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;text-align:left;color:var(--tx);font:inherit;cursor:pointer;line-height:1.35}
+.opt.sel{border-color:var(--acc);background:#1c2c29}
+.opt.ok{border-color:var(--ok);background:#1b3a2f}.opt.bad{border-color:var(--bad);background:#3d2522}
+.opt:disabled{cursor:default}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.row .opt,.row3 .opt{text-align:center}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hide{display:none}
+.fb{margin-top:14px;padding:14px;border-radius:14px;background:var(--card2);animation:up .25s ease}
+.fb>b:first-child{display:block;margin-bottom:4px}.fb b.r{color:var(--ok)}.fb b.w{color:var(--bad)}
+.pts{float:right;color:var(--acc);font-weight:700}
+.lv{margin-top:10px;color:var(--acc);font-weight:650}
+@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+table{width:100%;border-collapse:collapse}td{padding:7px 4px;border-bottom:1px solid var(--line)}tr:last-child td{border:0}td:not(:first-child){text-align:right}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+.pile{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0;min-height:30px}
+.st{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9fe0cb,#4f9f86)}
+.log{font-size:14px;color:var(--mut);margin-top:10px;max-height:120px;overflow:auto}
+.crow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.cg{font-size:22px;letter-spacing:.2em;font-weight:700}.peg{letter-spacing:.1em;color:var(--acc)}.cn{margin-left:auto;font-size:13px;color:var(--mut);text-align:right}
+.slots{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.slot{width:48px;height:56px;border:1.5px solid var(--line);border-radius:12px;display:grid;place-items:center;font-size:26px;font-weight:700;background:var(--card)}
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.key{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px 0;font:inherit;font-size:20px;font-weight:650;color:var(--tx);cursor:pointer}
+.key:disabled{opacity:.35}
+textarea{width:100%;background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:10px;font:13px/1.4 ui-monospace,monospace}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#2a3440;color:var(--tx);padding:10px 16px;border-radius:12px;font-size:15px;box-shadow:0 6px 24px #0008;z-index:9}
+ul.ev{padding-left:18px;margin:6px 0}ul.ev li{margin:8px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+/* ================= Helfer ================= */
+const app=document.getElementById('app');
+const rnd=n=>Math.floor(Math.random()*n), pick=a=>a[rnd(a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const fmt=n=>n.toLocaleString('de-DE',{maximumFractionDigits:2});
+const day=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
+function wpick(arr,w){const ws=arr.map(w);let r=Math.random()*ws.reduce((a,b)=>a+b,0);for(let i=0;i<arr.length;i++){r-=ws[i];if(r<=0)return arr[i]}return arr[arr.length-1]}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+
+/* ================= Speicher ================= */
+const KEY='denkpause.v1';
+const fresh=()=>({cards:{},lvl:{logik:1,ent:1,duell:1,code:1},ad:{},log:[],cal:[],days:[],nw:{d:0,w:0,s:0},fs:{},seen:{},code:[],duell:[0,0]});
+let S,canSave=true;
+try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=fresh()}
+function save(){if(!canSave)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave=false}}
+try{localStorage.setItem(KEY+'.t','1');localStorage.removeItem(KEY+'.t')}catch(e){canSave=false}
+
+const MODS={
+ wort:{n:'Wortschatz',i:'Aa',c:'#8fb8ff',d:'Wörter, die bleiben'},
+ sprache:{n:'Sprachgefühl',i:'„“',c:'#c7a6ff',d:'Das treffende Wort'},
+ logik:{n:'Logik',i:'⇒',c:'#7cc9ae',d:'Folgt das wirklich?'},
+ ent:{n:'Entscheiden',i:'%',c:'#f0c36b',d:'Wahrscheinlich klug'},
+ sicher:{n:'Wie sicher?',i:'?',c:'#ff9f80',d:'Selbsteinschätzung'},
+ strat:{n:'Strategie',i:'♟',c:'#7fd1e0',d:'Duell & Code knacken'}
+};
+
+function rec(mod,ok){S.log.push([day(),mod,ok?1:0]);if(S.log.length>5000)S.log.splice(0,S.log.length-5000);if(run){const s=run.st[mod]=run.st[mod]||[0,0];s[0]+=ok?1:0;s[1]++}save()}
+/* Schwierigkeit: Ziel ca. 75–87 % richtig */
+function adapt(k,ok){const a=S.ad[k]=S.ad[k]||[];a.push(ok?1:0);let msg='';if(a.length>=8){const s=a.reduce((x,y)=>x+y,0),o=S.lvl[k];if(s>=7&&o<5)S.lvl[k]=o+1;else if(s<=5&&o>1)S.lvl[k]=o-1;S.ad[k]=[];if(S.lvl[k]>o)msg=`Stufe ${S.lvl[k]} erreicht – ab jetzt etwas kniffliger.`;else if(S.lvl[k]<o)msg=`Zurück auf Stufe ${S.lvl[k]}: erst festigen, dann weiter.`}save();return msg}
+function fstat(name,ok){const s=S.fs[name]=S.fs[name]||[0,0];s[0]+=ok?1:0;s[1]++}
+const weak=name=>{const s=S.fs[name]||[0,0];return .5+2*((s[1]-s[0]+1)/(s[1]+2))};
+
+/* ================= Inhalte: Wortschatz ================= */
+const WORDS=`ambivalent|zwiegespalten; gleichzeitig dafür und dagegen|Meine Gefühle zu dem Jobangebot sind ambivalent.
+lapidar|knapp und schlicht, ohne Ausschmückung|Auf meine lange Mail kam nur eine lapidare Antwort: „Passt.“
+obsolet|überholt, nicht mehr gebraucht|Mit dem neuen Messgerät ist das alte Verfahren obsolet.
+pragmatisch|an der praktischen Umsetzbarkeit orientiert|Statt ewig zu diskutieren, fanden wir eine pragmatische Lösung.
+eloquent|redegewandt, sprachlich gewandt|Sie verteidigte ihren Plan eloquent vor der Geschäftsführung.
+prekär|unsicher, heikel, schwierig|Die Finanzlage des Vereins ist prekär.
+kohärent|zusammenhängend, in sich stimmig|Seine Argumentation war kohärent und gut nachvollziehbar.
+redundant|mehrfach vorhanden – überflüssig oder bewusst doppelt zur Sicherheit|Die Steuerung ist redundant ausgelegt, damit ein Ausfall nichts lahmlegt.
+Prämisse|Voraussetzung, von der eine Schlussfolgerung ausgeht|Wenn die Prämisse falsch ist, hilft die beste Logik nichts.
+Diskrepanz|Missverhältnis, Unstimmigkeit zwischen zwei Dingen|Zwischen Plan und Messwert gibt es eine deutliche Diskrepanz.
+evident|offensichtlich, klar erkennbar|Der Zusammenhang war nach dem dritten Versuch evident.
+implizit|nicht ausgesprochen, aber mitgemeint|Implizit erwartet der Chef, dass wir länger bleiben.
+explizit|ausdrücklich, klar ausgesprochen|Das wurde im Vertrag explizit geregelt.
+marginal|geringfügig, nur am Rand von Bedeutung|Der Preisunterschied ist marginal.
+plausibel|einleuchtend, nachvollziehbar|Deine Erklärung klingt plausibel, aber wir prüfen sie trotzdem.
+rigoros|streng und ohne Ausnahme|Die Firma setzt die Sicherheitsregeln rigoros durch.
+subtil|fein, unterschwellig, schwer zu bemerken|Der Unterschied zwischen den beiden Farbtönen ist subtil.
+trivial|einfach, selbstverständlich, unbedeutend|Das Problem schien trivial, kostete uns aber den ganzen Tag.
+latent|vorhanden, aber (noch) nicht sichtbar|Im Team gab es eine latente Unzufriedenheit.
+akribisch|äußerst sorgfältig und genau|Er dokumentiert jede Messung akribisch.
+Ambition|Ehrgeiz, Streben nach einem Ziel|Ihre Ambition ist es, den Meister zu machen.
+konsistent|widerspruchsfrei, beständig|Die Messwerte sind über alle Tage konsistent.
+Konsens|Übereinstimmung, gemeinsame Meinung|Nach langer Debatte gab es einen Konsens.
+Kompromiss|Einigung durch gegenseitiges Nachgeben|Wir haben uns auf einen Kompromiss geeinigt.
+Dilemma|Zwangslage zwischen zwei unangenehmen Möglichkeiten|Ich stecke im Dilemma: Überstunden oder Ärger mit dem Kunden.
+Paradox|scheinbarer Widerspruch, der trotzdem stimmen kann|Es ist ein Paradox: Je mehr Auswahl, desto schwerer die Entscheidung.
+Ironie|etwas sagen und das Gegenteil meinen|„Toll, schon wieder Regen“, sagte er voller Ironie.
+Sarkasmus|beißender, verletzender Spott|Sein Sarkasmus kam beim Team nicht gut an.
+Zynismus|verächtliche Haltung, die Werte und Gefühle anderer verhöhnt|Nach Jahren im Job sprach aus ihm nur noch Zynismus.
+Empathie|Fähigkeit, sich in andere hineinzuversetzen|Gute Ausbilder brauchen Fachwissen und Empathie.
+Intuition|Gespür, Erkennen ohne bewusstes Nachdenken|Meine Intuition sagte mir, dass mit der Leitung etwas nicht stimmt.
+Indiz|Anzeichen, das auf etwas schließen lässt|Der Brandgeruch war ein Indiz für einen Kurzschluss.
+Kausalität|Zusammenhang von Ursache und Wirkung|Ein Zusammenhang in den Daten beweist noch keine Kausalität.
+Korrelation|statistischer Zusammenhang zweier Größen|Es gibt eine Korrelation zwischen Eisverkauf und Sonnenbrand.
+Hypothese|begründete, noch unbewiesene Annahme|Meine Hypothese: Das Relais klebt.
+Prognose|Vorhersage auf Grundlage von Daten|Die Prognose für den Umsatz ist vorsichtig.
+Resümee|Zusammenfassung, Fazit|Mein Resümee nach der Woche: Es lief besser als gedacht.
+Relevanz|Bedeutsamkeit für eine bestimmte Sache|Diese Info hat für die Prüfung keine Relevanz.
+Kriterium|Merkmal, nach dem man etwas beurteilt|Das wichtigste Kriterium ist die Sicherheit.
+Priorität|Vorrang, höhere Wichtigkeit|Die Reparatur der Notbeleuchtung hat Priorität.
+Ressource|Mittel oder Vorrat, auf den man zurückgreifen kann|Zeit ist unsere knappste Ressource.
+Effizienz|gutes Verhältnis von Aufwand zu Ergebnis|Der neue Motor steigert die Effizienz der Anlage.
+Effektivität|Wirksamkeit – ob das Ziel überhaupt erreicht wird|Erst kommt die Effektivität, dann die Effizienz.
+Initiative|eigener Antrieb, etwas anzufangen|Er hat aus eigener Initiative die Wartung übernommen.
+Integrität|Ehrlichkeit; Übereinstimmung von Werten und Handeln|Ihre Integrität stand nie in Frage.
+Autorität|Ansehen und Einfluss, die Vertrauen oder Gehorsam bewirken|Der Meister hat in der Werkstatt natürliche Autorität.
+Disziplin|Selbstbeherrschung, geregeltes Verhalten|Mit Disziplin lernt man jeden Tag zehn Minuten.
+Toleranz|Duldsamkeit; in der Technik: zulässige Abweichung|Der Widerstand hat eine Toleranz von fünf Prozent.
+Kontext|Zusammenhang, in dem etwas steht|Ohne Kontext ist das Zitat missverständlich.
+Nuance|feiner Unterschied, Abstufung|Oft entscheidet eine Nuance, ob etwas höflich oder frech klingt.
+Metapher|bildhafter Ausdruck, der etwas übertragen bezeichnet|„Das Herz der Anlage“ ist eine Metapher für den Hauptrechner.
+Euphemismus|beschönigender Ausdruck|„Freisetzen“ ist ein Euphemismus für „entlassen“.
+Klischee|abgenutzte, schablonenhafte Vorstellung|Das Klischee vom faulen Azubi stimmt einfach nicht.
+Polemik|scharfe, oft unsachliche Kritik|Statt Argumenten lieferte er nur Polemik.
+Rhetorik|Kunst der wirkungsvollen Rede|Gute Rhetorik hilft auch im Vorstellungsgespräch.
+Floskel|inhaltsleere Redewendung|„Wir melden uns“ ist oft nur eine Floskel.
+These|Behauptung, die man begründen will|Meine These: Gute Planung spart mehr Zeit als schnelles Arbeiten.
+Synthese|Verbindung gegensätzlicher Teile zu einem Ganzen|Die Synthese: planen, aber in kurzen Schritten.
+stringent|streng folgerichtig, logisch zwingend|Die Begründung ist stringent aufgebaut.
+vage|unbestimmt, ungenau|Die Zusage war sehr vage.
+ambitioniert|ehrgeizig, mit hohen Zielen|Der Zeitplan ist ambitioniert.
+dezent|unauffällig, zurückhaltend|Die Beleuchtung ist dezent gehalten.
+diskret|taktvoll verschwiegen|Bitte behandle das diskret.
+souverän|überlegen und sicher|Sie meisterte die Prüfung souverän.
+sukzessive|nach und nach, schrittweise|Wir stellen die Anlage sukzessive um.
+temporär|vorübergehend, zeitlich begrenzt|Das ist nur eine temporäre Lösung.
+adäquat|angemessen, passend|Für die Last brauchen wir einen adäquaten Querschnitt.
+essenziell|wesentlich, unbedingt notwendig|Ein intakter Schutzleiter ist essenziell.
+fundiert|gut begründet, auf soliden Kenntnissen beruhend|Er hat fundiertes Wissen in Steuerungstechnik.
+konstruktiv|aufbauend, die Sache voranbringend|Danke für die konstruktive Kritik.
+lukrativ|gewinnbringend, einträglich|Der Nebenjob ist ziemlich lukrativ.
+skeptisch|zweifelnd, misstrauisch|Ich bin skeptisch, ob der Termin hält.
+pedantisch|übertrieben genau, kleinlich|Bei Formularen ist er fast pedantisch.
+nonchalant|lässig, unbekümmert|Sie überging den Fehler nonchalant.
+kategorisch|ausnahmslos, entschieden|Er lehnte das Angebot kategorisch ab.
+Kalkül|Berechnung, die eigene Vorteile einplant|Hinter dem günstigen Angebot steckt Kalkül.
+opportun|in der Lage zweckmäßig, angebracht|Es ist gerade nicht opportun, um mehr Geld zu bitten.
+Prestige|Ansehen, Geltung|Der Titel bringt vor allem Prestige.
+Stagnation|Stillstand in einer Entwicklung|Nach dem Boom folgte die Stagnation.
+Fragment|Bruchstück|Von dem Gespräch habe ich nur Fragmente gehört.
+kontrovers|umstritten, gegensätzlich|Das Thema wird kontrovers diskutiert.
+Defizit|Mangel, Fehlbetrag|Das Defizit liegt bei 2.000 Euro.
+Konsequenz|Folge einer Handlung; auch: Beharrlichkeit|Die Konsequenz seiner Entscheidung war ein Umzug.
+resilient|widerstandsfähig gegenüber Belastungen|Wer resilient ist, erholt sich schneller von Rückschlägen.
+reflektieren|gründlich über etwas nachdenken|Nach dem Projekt reflektieren wir, was gut lief.
+differenzieren|genau unterscheiden|Man muss zwischen Fehler und Schuld differenzieren.
+relativieren|in Beziehung setzen und dadurch abschwächen|Am nächsten Tag relativierte er seine Aussage.
+antizipieren|vorwegnehmen, vorausahnen|Gute Planer antizipieren Probleme, bevor sie auftreten.
+revidieren|nach Prüfung ändern, korrigieren|Ich musste meine Meinung revidieren.
+postulieren|als notwendig fordern oder behaupten|Er postulierte, dass jeder Fehler eine Ursache hat.
+Rezession|wirtschaftlicher Abschwung|In der Rezession sinkt die Nachfrage.
+Inflation|allgemeiner Anstieg der Preise, Geldentwertung|Durch die Inflation ist der Einkauf teurer geworden.
+Monopol|Marktbeherrschung durch einen einzigen Anbieter|Der Netzbetreiber hat in der Region ein Monopol.
+Dogma|starrer Lehrsatz, den man nicht hinterfragen darf|Für ihn ist „Das haben wir immer so gemacht“ ein Dogma.
+Prokrastination|Aufschieben von Aufgaben trotz Nachteilen|Gegen Prokrastination hilft ein fester Startzeitpunkt.
+Fauxpas|peinlicher Verstoß gegen Umgangsformen|Den Kunden einfach zu duzen war ein Fauxpas.
+Lethargie|Trägheit, Teilnahmslosigkeit|Nach dem Mittagessen überkam ihn Lethargie.
+Euphorie|überschwängliche Hochstimmung|In der ersten Euphorie unterschrieb er sofort.
+Skepsis|Zweifel, kritische Zurückhaltung|Die Kollegen begegneten dem Plan mit Skepsis.
+Analogie|Ähnlichkeit, Vergleich nach gleichem Muster|Strom wird oft per Analogie mit Wasser in Rohren erklärt.
+Konvention|Übereinkunft, übliche Regel|Nach Konvention ist der Schutzleiter grün-gelb.
+sporadisch|vereinzelt, gelegentlich|Der Fehler tritt nur sporadisch auf.
+kompatibel|vereinbar, zusammenpassend|Das Ladegerät ist mit allen Geräten kompatibel.
+Intention|Absicht, Ziel|Meine Intention war, zu helfen – nicht zu kritisieren.
+Vehemenz|Heftigkeit, Nachdruck|Mit Vehemenz verteidigte sie ihren Vorschlag.`.trim().split('\n').map(l=>{const[w,d,e]=l.split('|');return{id:'w:'+w,w,d,e}});
+
+/* ================= Inhalte: Sprachgefühl ================= */
+const SPR=`Er ist ___ krank – jedenfalls hat er sich krankgemeldet.|anscheinend|scheinbar|„Anscheinend“: Es sieht so aus, und es stimmt wohl. „Scheinbar“: Es sieht nur so aus, stimmt aber nicht.
+Die Aufgabe ist nur ___ leicht – in Wahrheit steckt viel Arbeit drin.|scheinbar|anscheinend|„Scheinbar“ heißt: Der Schein trügt. „Anscheinend“ heißt: vermutlich wirklich so.
+Ich hoffe, ___ du morgen Zeit hast.|dass|das|„dass“ leitet einen Nebensatz ein. Probe: Passt „dieses“ oder „welches“, schreibt man „das“.
+Das Messgerät, ___ du bestellt hast, ist angekommen.|das|dass|Probe: „welches du bestellt hast“ passt – also „das“.
+Ich warte ___ einer Stunde auf den Techniker.|seit|seid|„seit“ ist zeitlich. „seid“ kommt von „sein“ (ihr seid).
+Ihr ___ heute aber früh dran.|seid|seit|„ihr seid“ kommt von „sein“; „seit“ ist zeitlich.
+Das spricht ___ jede Vernunft.|wider|wieder|„wider“ = gegen (wie in Widerspruch). „wieder“ = noch einmal.
+Die neue Methode erreicht dasselbe mit halb so viel Material – sie ist ___.|effizient|effektiv|„effizient“: wenig Aufwand für das Ergebnis. „effektiv“: Das Ziel wird überhaupt erreicht.
+Die Maßnahme hat das Problem wirklich gelöst – sie war ___.|effektiv|effizient|„effektiv“ = wirksam. Ob sie auch sparsam war (effizient), sagt der Satz nicht.
+Die Entscheidung ist ___ – daran ändert sich nichts mehr.|endgültig|entgültig|Kommt von „Ende“, also mit d: endgültig.
+Das ist die ___ Lösung, die funktioniert.|einzige|einzigste|„einzig“ lässt sich nicht steigern – einziger als einzig geht nicht.
+Die Reparatur war teurer ___ gedacht.|als|wie|Bei Ungleichheit (teurer, schneller) steht „als“, bei Gleichheit „wie“ (so teuer wie).
+Der neue Akku ist genauso schwer ___ der alte.|wie|als|Bei Gleichheit (genauso, so … wie) steht „wie“.
+Sie ___ mir gestern ihr Werkzeug.|lieh|leihte|„leihen“ ist ein starkes Verb: leihen – lieh – geliehen.
+Wenn ich mehr Zeit ___, würde ich öfter lesen.|hätte|würde haben|Bei „haben“ und „sein“ nimmt man die kurze Form: hätte, wäre – nicht „würde haben“.
+Der Antrag ___ gestern genehmigt.|wurde|würde|„wurde“ = Vergangenheit. „würde“ = Möglichkeit (Konjunktiv).
+Er hat ___ Kollegen beim Umzug geholfen.|dem|den|„helfen“ verlangt den Dativ: wem? – dem Kollegen.
+___ des Staus kamen wir zu spät.|Wegen|Trotz|„wegen“ nennt den Grund, „trotz“ einen Gegengrund. Der Stau ist hier die Ursache.
+Der Netzbetreiber ___ die Preise.|senkte|sank|„senken“ tut jemand mit etwas. „sinken“ passiert von selbst: Die Preise sanken.
+Die Temperatur ___ über Nacht auf null Grad.|sank|senkte|„sinken“ geschieht von selbst. „senken“ braucht jemanden, der etwas senkt.
+Das Bild ___ schief an der Wand.|hing|hängte|„hing“ beschreibt einen Zustand. „hängte“ heißt: Jemand hat es aufgehängt.
+Gestern ___ ich das Bild an die Wand.|hängte|hing|Wer etwas aufhängt, „hängte“ es. Was einfach da hängt, „hing“.
+Bitte ___ Sie mich, wenn die Teile da sind.|benachrichtigen|berichtigen|„benachrichtigen“ = Bescheid geben. „berichtigen“ = einen Fehler korrigieren.
+Im Protokoll stand ein falscher Wert – wir mussten ihn ___.|berichtigen|benachrichtigen|„berichtigen“ = richtigstellen.
+Seine Fehler sind gerade noch ___.|tolerabel|tolerant|„tolerabel“ = erträglich, hinnehmbar. „tolerant“ = duldsam gegenüber anderen.
+Sie ist anderen Meinungen gegenüber sehr ___.|tolerant|tolerabel|„tolerant“ beschreibt die Haltung eines Menschen.
+Wir gehen ___ vor: Schritt für Schritt nach Plan.|systematisch|systemisch|„systematisch“ = planmäßig, geordnet. „systemisch“ = das ganze System betreffend.
+Das ist ein ___ Problem – es steckt im ganzen Aufbau, nicht in einem Bauteil.|systemisches|systematisches|„systemisch“ = im ganzen System begründet.
+Sie geht ___ mit ihrem Geld um.|sparsam|spärlich|„sparsam“ = haushälterisch. „spärlich“ = dürftig, wenig vorhanden.
+Der Raum war nur ___ beleuchtet.|spärlich|sparsam|„spärlich“ = wenig, karg.
+=Wir prüfen den Antrag bis Freitag.|Die Prüfung des Antrags erfolgt bis Freitag durch uns.|Verben statt Hauptwörter („Prüfung erfolgt“): Aktive Sätze sind kürzer und klarer.
+=Hast du morgen um 10 Uhr Zeit für ein kurzes Gespräch?|Ich wollte eigentlich nur mal kurz fragen, ob du vielleicht irgendwann Zeit hättest.|Füllwörter (eigentlich, mal, vielleicht) und „irgendwann“ schwächen die Bitte. Konkret ist höflich und klar zugleich.
+=Der Motor erreicht im Dauerbetrieb etwa 80 °C.|Der Motor wird im Betrieb ziemlich heiß.|Eine Zahl ersetzt „ziemlich“: Jeder weiß genau, was gemeint ist.
+=Die Schraube an Klemme 4 war locker – bitte beim nächsten Mal nachziehen.|Du hast schon wieder schlampig gearbeitet.|Sachliche Kritik nennt das Problem und den Weg. Pauschale Vorwürfe („schon wieder“) machen nur defensiv.
+=Ich brauche den Bericht bis 12 Uhr, sonst kann ich nicht weiterarbeiten.|Du bist immer zu spät mit allem.|Ich-Botschaft mit Bedarf und Grund statt Du-Vorwurf mit „immer“.
+=Es ist wahrscheinlich, dass der Termin hält.|Es ist nicht unwahrscheinlich, dass der Termin nicht ausfällt.|Doppelte Verneinungen muss man im Kopf erst umrechnen. Positiv formulieren.
+=Kannst du bitte bis Montag die Teile bestellen?|Man müsste mal die Teile bestellen.|Bei „man müsste mal“ fühlt sich niemand zuständig. Wer, was, bis wann – dann passiert es.
+=Die Anlage fiel um 14:05 Uhr aus, weil die Sicherung F3 ausgelöst hat.|Irgendwann heute Mittag ging die Anlage wegen irgendeiner Sicherung aus.|Wann, was, warum: Präzise Angaben sparen Rückfragen.
+=Mein Vorschlag: Wir testen das neue Verfahren zwei Wochen lang an einer Linie.|Man könnte eventuell überlegen, ob man das neue Verfahren vielleicht mal testet.|Ein klarer Vorschlag mit Umfang und Dauer überzeugt mehr als drei Weichmacher in einem Satz.
+=Ich sehe das anders, weil die Kosten doppelt so hoch wären.|Das ist doch Quatsch.|Widerspruch mit Begründung bringt das Gespräch weiter; Abwertung beendet es.`.trim().split('\n').map(l=>{const st=l[0]==='=',p=(st?l.slice(1):l).split('|');return st?{id:'s:'+p[0].slice(0,40),stil:1,r:p[0],f:[p[1]],y:p[2]}:{id:'s:'+p[0].slice(0,40),s:p[0],r:p[1],f:p[2].split(';'),y:p[3]}});
+
+const CARD={};WORDS.forEach(x=>CARD[x.id]=x);SPR.forEach(x=>CARD[x.id]=x);
+
+/* ================= Verteilte Wiederholung (Leitner) ================= */
+const IV=[0,1,3,7,16,35,90], NEWMAX={w:8,s:5};
+function cardState(id){return S.cards[id]||(S.cards[id]={b:0,due:day()})}
+function grade(id,ok){const c=cardState(id);c.b=ok?Math.min(6,c.b+1):(c.b<3?0:c.b-2);c.due=day()+(ok?IV[c.b]:0);save()}
+function due(p){const d=day();return Object.keys(S.cards).filter(id=>id.startsWith(p)&&CARD[id]&&S.cards[id].due<=d).sort((a,b)=>S.cards[a].due-S.cards[b].due)}
+function nwReset(){if(S.nw.d!==day())S.nw={d:day(),w:0,s:0}}
+function newIds(list,k,n){nwReset();const av=Math.max(0,Math.min(n,NEWMAX[k]-S.nw[k]));return list.filter(x=>!S.cards[x.id]).slice(0,av).map(x=>x.id)}
+function countNew(k){nwReset();S.nw[k]++}
+function again(id,fn){if(!run)return;run.re=run.re||{};if(run.re[id])return;run.re[id]=1;run.items.splice(Math.min(run.i+4,run.items.length),0,fn)}
+
+function wordQ(id,pr){
+ const x=CARD[id];if(!x)return null;
+ const isNew=!S.cards[id];if(isNew&&!pr)countNew('w');
+ const c=pr?(S.cards[id]||{b:0}):cardState(id),rev=c.b>=2;
+ const opts=shuffle([x,...shuffle(WORDS.filter(o=>o!==x)).slice(0,3)]);
+ const re=new RegExp(x.w.slice(0,Math.max(4,x.w.length-2))+'\\p{L}*','iu'),ex=esc(x.e);
+ const q=rev?`<div class="hint">Welches Wort passt?</div><div class="def">${esc(x.d)}</div><div class="ex">„${ex.replace(re,'<span class="gap">___</span>')}“</div>`
+  :`<span class="big">${esc(x.w)}</span><div class="ex">„${ex.replace(re,m=>`<b>${m}</b>`)}“</div><div class="hint">Was bedeutet das?</div>`;
+ return{mod:'wort',tag:pr?'Übung':isNew?'Neues Wort':'Wiederholung',q,opts:opts.map(o=>esc(rev?o.w:o.d)),ok:opts.indexOf(x),
+  why:k=>{const o=opts[k];let s=`<b>${esc(x.w)}</b>: ${esc(x.d)}.`;if(o!==x)s+=`<div class="small mut">Deine Wahl ${rev?`„${esc(o.w)}“ bedeutet: ${esc(o.d)}`:`gehört zu „${esc(o.w)}“`}.</div>`;if(!pr&&k!==opts.indexOf(x))s+=`<div class="small mut">Kommt gleich noch einmal.</div>`;return s},
+  done:ok=>{rec('wort',ok);if(!pr){grade(id,ok);if(!ok)again(id,()=>wordQ(id))}}};
+}
+function sprQ(id,pr){
+ const x=CARD[id];if(!x)return null;
+ if(!S.cards[id]&&!pr){countNew('s');cardState(id)}
+ const opts=shuffle([x.r,...x.f]);
+ const q=x.stil?`<div class="hint">Was ist klarer und wirksamer?</div>`:`<div class="sent">${esc(x.s).replace('___','<span class="gap">___</span>')}</div><div class="hint">Welches Wort passt?</div>`;
+ return{mod:'sprache',tag:x.stil?'Klar formulieren':'Das treffende Wort',q,opts:opts.map(esc),ok:opts.indexOf(x.r),
+  why:(x.stil?'':`„${esc(x.s.replace('___',x.r))}“<br>`)+esc(x.y),
+  done:ok=>{rec('sprache',ok);if(!pr){grade(id,ok);if(!ok)again(id,()=>sprQ(id))}}};
+}
+
+/* ================= Logik ================= */
+const NONS=['Wuggel','Tarpen','Fiesel','Grolme','Quabben','Nisken','Murlen','Splinten','Dotzen','Wimmel','Brokken','Zappen'];
+const CAT=[
+ {lv:1,v:1,p:['Alle A sind B.','Alle B sind C.'],c:'Alle A sind C.',n:'Kettenschluss',y:'Liegt A ganz in B und B ganz in C, liegt A auch ganz in C.'},
+ {lv:2,v:0,p:['Alle A sind B.','Alle C sind B.'],c:'Alle A sind C.',n:'Gemeinsamer Oberbegriff',y:'A und C können beide in B liegen, ohne sich zu überschneiden – wie Hunde und Katzen, die beide Tiere sind.'},
+ {lv:2,v:0,p:['Alle A sind B.'],c:'Alle B sind A.',n:'Falsche Umkehrung',y:'Alle Hunde sind Tiere – aber nicht alle Tiere sind Hunde.'},
+ {lv:3,v:1,p:['Keine A sind B.','Alle C sind A.'],c:'Keine C sind B.',n:'Ausschluss',y:'C liegt ganz in A, und A hat mit B nichts gemeinsam – also auch C nicht.'},
+ {lv:3,v:0,p:['Einige A sind B.','Einige B sind C.'],c:'Einige A sind C.',n:'Doppeltes „einige“',y:'Die A, die B sind, und die B, die C sind, können ganz verschiedene sein.'},
+ {lv:3,v:1,p:['Alle A sind B.','Einige C sind A.'],c:'Einige C sind B.',n:'Teil-Kette',y:'Die C, die A sind, sind automatisch auch B.'},
+ {lv:4,v:0,p:['Alle A sind B.','Keine C sind A.'],c:'Keine C sind B.',n:'Falscher Ausschluss',y:'C hat mit A nichts zu tun, kann aber trotzdem in B liegen – B ist größer als A.'},
+ {lv:4,v:1,p:['Keine A sind B.'],c:'Keine B sind A.',n:'Gültige Umkehrung',y:'Keine Überschneidung gilt in beide Richtungen.'},
+ {lv:5,v:0,p:['Einige A sind keine B.'],c:'Einige B sind keine A.',n:'Umkehrung bei „einige … nicht“',y:'Einige Tiere sind keine Hunde – aber es gibt keinen Hund, der kein Tier ist.'},
+ {lv:5,v:1,p:['Alle A sind B.','Alle B sind C.','Keine C sind D.'],c:'Keine A sind D.',n:'Lange Kette',y:'A liegt in B, B in C, und C hat mit D nichts gemeinsam – also auch A nicht.'}
+];
+const PAIRS=[
+ {w:'die Sicherung auslöst',d:'geht das Licht aus',p:'Die Sicherung löst aus.',np:'Die Sicherung löst nicht aus.',q:'Das Licht geht aus.',nq:'Das Licht geht nicht aus.',alt:'Das Licht kann auch ausgehen, weil die Lampe defekt ist.'},
+ {w:'es regnet',d:'ist die Straße nass',p:'Es regnet.',np:'Es regnet nicht.',q:'Die Straße ist nass.',nq:'Die Straße ist nicht nass.',alt:'Die Straße kann auch durch einen Rasensprenger nass sein.'},
+ {w:'der Motor überhitzt',d:'schaltet der Motorschutz ab',p:'Der Motor überhitzt.',np:'Der Motor überhitzt nicht.',q:'Der Motorschutz schaltet ab.',nq:'Der Motorschutz schaltet nicht ab.',alt:'Der Motorschutz kann auch wegen Überstrom abschalten.'},
+ {w:'der Akku leer ist',d:'startet das Handy nicht',p:'Der Akku ist leer.',np:'Der Akku ist nicht leer.',q:'Das Handy startet nicht.',nq:'Das Handy startet.',alt:'Das Handy kann auch wegen eines Defekts nicht starten.'},
+ {w:'der Laden geöffnet hat',d:'brennt drinnen Licht',p:'Der Laden hat geöffnet.',np:'Der Laden hat nicht geöffnet.',q:'Drinnen brennt Licht.',nq:'Drinnen brennt kein Licht.',alt:'Licht kann auch brennen, weil abends geputzt wird.'},
+ {w:'du den Not-Aus drückst',d:'stoppt die Maschine',p:'Du drückst den Not-Aus.',np:'Du drückst den Not-Aus nicht.',q:'Die Maschine stoppt.',nq:'Die Maschine stoppt nicht.',alt:'Die Maschine kann auch stoppen, weil das Programm zu Ende ist.'}
+];
+const rule=c=>`Wenn ${c.w}, ${c.d}.`;
+const COND=[
+ {lv:1,v:1,pr:c=>[rule(c),c.p],c:c=>c.q,n:'Direkter Schluss (Modus ponens)',y:()=>'Die Bedingung ist erfüllt, also tritt die Folge ein.'},
+ {lv:1,v:1,pr:c=>[rule(c),c.nq],c:c=>c.np,n:'Rückschluss (Modus tollens)',y:()=>'Wäre die Bedingung erfüllt, müsste die Folge eintreten. Sie ist nicht eingetreten – also war die Bedingung nicht erfüllt.'},
+ {lv:2,v:0,pr:c=>[rule(c),c.q],c:c=>c.p,n:'Folge bejaht',y:c=>'Die Folge kann auch andere Ursachen haben. '+c.alt},
+ {lv:2,v:0,pr:c=>[rule(c),c.np],c:c=>c.nq,n:'Bedingung verneint',y:c=>'Die Regel sagt nur, was passiert, WENN die Bedingung erfüllt ist – nicht, was sonst passiert. '+c.alt}
+];
+const DIS=[
+ {a:'die Lampe ist defekt',A:'Die Lampe ist defekt.',na:'Die Lampe ist nicht defekt.',b:'die Leitung ist unterbrochen',B:'Die Leitung ist unterbrochen.',nb:'Die Leitung ist nicht unterbrochen.'},
+ {a:'Tim hat den Schlüssel',A:'Tim hat den Schlüssel.',na:'Tim hat den Schlüssel nicht.',b:'Mia hat den Schlüssel',B:'Mia hat den Schlüssel.',nb:'Mia hat den Schlüssel nicht.'},
+ {a:'der Zug hat Verspätung',A:'Der Zug hat Verspätung.',na:'Der Zug hat keine Verspätung.',b:'der Bus fällt aus',B:'Der Bus fällt aus.',nb:'Der Bus fällt nicht aus.'}
+];
+const DISF=[
+ {lv:3,v:1,pr:d=>[`${cap(d.a)} oder ${d.b} (oder beides).`,d.na],c:d=>d.B,n:'Ausschlussverfahren',y:'Eine der beiden Möglichkeiten muss stimmen. Fällt die eine weg, bleibt die andere.'},
+ {lv:3,v:0,pr:d=>[`${cap(d.a)} oder ${d.b} (oder beides).`,d.A],c:d=>d.nb,n:'Falsches Entweder-oder',y:'„Oder beides“ ist erlaubt: Dass das eine stimmt, schließt das andere nicht aus.'}
+];
+const BB=[
+ [['Alle Säugetiere können laufen.','Wale sind Säugetiere.'],'Wale können laufen.',1,'Die erste Aussage ist falsch – aber WENN beide stimmten, folgte der Schluss zwingend. Gültig heißt nicht wahr.'],
+ [['Alle Vögel haben Federn.','Pinguine haben Federn.'],'Pinguine sind Vögel.',0,'Der Schluss stimmt in Wirklichkeit, folgt aber nicht aus den Aussagen: Auch anderes könnte Federn haben.'],
+ [['Alle Elektriker kennen das Ohmsche Gesetz.','Lisa kennt das Ohmsche Gesetz.'],'Lisa ist Elektrikerin.',0,'Auch Physiklehrerinnen kennen es. Aus „Alle A sind B“ folgt nicht „Jedes B ist A“.'],
+ [['Alle Metalle leiten Strom.','Kupfer ist ein Metall.'],'Kupfer leitet Strom.',1,'Klassischer Kettenschluss – und hier zufällig auch wahr.'],
+ [['Kein Fisch ist ein Säugetier.','Alle Delfine sind Säugetiere.'],'Kein Delfin ist ein Fisch.',1,'Delfine liegen ganz bei den Säugetieren, und die haben mit Fischen nichts gemeinsam.'],
+ [['Alle teuren Autos sind schnell.','Dieses Auto ist schnell.'],'Dieses Auto ist teuer.',0,'Auch billige Autos könnten schnell sein.'],
+ [['Wenn jemand Millionär ist, besitzt er ein Haus.','Tom besitzt kein Haus.'],'Tom ist kein Millionär.',1,'Rückschluss: Wäre Tom Millionär, hätte er ein Haus. Ob die Regel in Wirklichkeit stimmt, spielt keine Rolle.'],
+ [['Alle Pflanzen brauchen Licht.','Pilze brauchen kein Licht.'],'Pilze sind keine Pflanzen.',1,'Wären Pilze Pflanzen, bräuchten sie Licht. Gültig – und biologisch übrigens auch richtig.'],
+ [['Alle Hunde sind Tiere.','Einige Tiere können fliegen.'],'Einige Hunde können fliegen.',0,'Die fliegenden Tiere müssen keine Hunde sein.'],
+ [['Einige Azubis sind müde.','Alle müden Menschen machen Fehler.'],'Einige Azubis machen Fehler.',1,'Die müden Azubis gehören zu den müden Menschen – und die machen laut Aussage alle Fehler.'],
+ [['Alle Rosen sind Blumen.','Einige Blumen verwelken schnell.'],'Einige Rosen verwelken schnell.',0,'Die schnell welkenden Blumen könnten ganz andere sein – auch wenn der Schluss plausibel klingt.']
+];
+function validQ(prem,concl,valid,name,why){
+ return{mod:'logik',tag:'Schlussfolgern',
+  q:`<div class="hint">Folgt der Schluss zwingend aus den Aussagen?</div><div class="prem">${prem.map(p=>`<div>${esc(p)}</div>`).join('')}<div class="concl">⇒ Also: ${esc(concl)}</div></div><div class="hint small">Nur die Form zählt – nicht, ob es in Wirklichkeit stimmt.</div>`,
+  opts:['Ja, zwingend','Nein, nicht zwingend'],ok:valid?0:1,
+  why:`<b>${valid?'Gültig':'Nicht gültig'}</b> · ${esc(name)}<br>${esc(why)}`,
+  done:ok=>{fstat(name,ok);rec('logik',ok);return adapt('logik',ok)}};
+}
+function logikQ(){
+ const L=S.lvl.logik;
+ if(Math.random()<.3)return trapQ(L);
+ const pool=[];
+ CAT.filter(f=>f.lv<=L).forEach(f=>pool.push({t:'cat',f,n:f.n}));
+ COND.filter(f=>f.lv<=L).forEach(f=>pool.push({t:'cond',f,n:f.n}));
+ DISF.filter(f=>f.lv<=L).forEach(f=>pool.push({t:'dis',f,n:f.n}));
+ if(L>=3)pool.push({t:'bb',n:'Glaube gegen Logik'});
+ const e=wpick(pool,p=>weak(p.n)),f=e.f;
+ if(e.t==='cat'){const t=shuffle(NONS),m={A:t[0],B:t[1],C:t[2],D:t[3]},r=s=>s.replace(/\b[A-D]\b/g,x=>m[x]);return validQ(f.p.map(r),r(f.c),f.v,f.n,f.y)}
+ if(e.t==='cond'){const c=pick(PAIRS);return validQ(f.pr(c),f.c(c),f.v,f.n,f.y(c))}
+ if(e.t==='dis'){const d=pick(DIS);return validQ(f.pr(d),f.c(d),f.v,f.n,f.y)}
+ const b=pick(BB);return validQ(b[0],b[1],b[2],'Glaube gegen Logik',b[3]);
+}
+/* Denkfallen: die erste Idee prüfen */
+function numQ(mod,tag,q,ans,wrong,unit,why,key){
+ if(!Number.isFinite(ans))throw new Error("numQ: "+tag);const vals=[ans];for(const w of wrong)if(!vals.includes(w)&&w>=0&&vals.length<3)vals.push(w);
+ let k=1;while(vals.length<3){const c=ans+k;if(!vals.includes(c))vals.push(c);k++}
+ const o=shuffle(vals);
+ return{mod,tag,q,opts:o.map(v=>fmt(v)+unit),ok:o.indexOf(ans),why,done:ok=>{fstat(key,ok);rec(mod,ok);return adapt(mod,ok)}};
+}
+function trapQ(L){
+ const t=pick(L>=2?['ball','masch','teich','proz']:['ball','masch','teich']);
+ if(t==='ball'){
+  const k=1+rnd(9),D=pick([10,20,50,100]),T=D+2*k,it=pick([['Ein Kabel','ein Stecker','Das Kabel','der Stecker'],['Ein Hammer','ein Satz Nägel','Der Hammer','der Satz Nägel'],['Eine Jacke','eine Mütze','Die Jacke','die Mütze']]);
+  return numQ('logik','Denkfalle',`${it[0]} und ${it[1]} kosten zusammen ${T} €. ${it[2]} kostet ${D} € mehr als ${it[3]}. Was kostet ${it[3]}?`,k,[2*k,k+D/2],' €',
+   `Die schnelle Antwort ${2*k} € ist falsch: Dann kostete das andere ${2*k+D} € und beides zusammen ${4*k+D} €. Rechnung: x + (x + ${D}) = ${T} → 2x = ${T-D} → x = ${k} €.`,'Denkfalle: Preis');
+ }
+ if(t==='masch'){
+  const N=3+rnd(7),M=N*(5+rnd(16));
+  return numQ('logik','Denkfalle',`${N} Maschinen brauchen ${N} Minuten für ${N} Bauteile. Wie lange brauchen ${M} Maschinen für ${M} Bauteile?`,N,[M,Math.round(M/N)],' Min.',
+   `Jede Maschine braucht ${N} Minuten für ein Bauteil. ${M} Maschinen bauen also gleichzeitig ${M} Teile – in ${N} Minuten.`,'Denkfalle: Rate');
+ }
+ if(t==='teich'){
+  const D=2*(10+rnd(25)),qu=Math.random()<.35;
+  return numQ('logik','Denkfalle',`Ein Algenteppich verdoppelt seine Fläche jeden Tag. Nach ${D} Tagen bedeckt er den ganzen Teich. Nach wie vielen Tagen war ${qu?'ein Viertel':'die Hälfte'} des Teichs bedeckt?`,qu?D-2:D-1,[qu?D/4:D/2,qu?D-1:D-2],' Tagen',
+   `Rückwärts denken: Am Tag ${D} ist alles bedeckt, am Tag davor (${D-1}) die Hälfte${qu?`, am Tag ${D-2} ein Viertel`:''}. Verdopplung wächst nicht gleichmäßig.`,'Denkfalle: Wachstum');
+ }
+ const p=pick([10,20,30,50]),e=p*p/100,o=shuffle(['Gleich wie am Anfang',`${fmt(e)} % niedriger`,`${fmt(e)} % höher`]);
+ return{mod:'logik',tag:'Denkfalle',q:`Ein Preis steigt um ${p} % und sinkt danach um ${p} %. Wie steht er im Vergleich zum Anfang?`,opts:o,ok:o.indexOf(`${fmt(e)} % niedriger`),
+  why:`100 € → +${p} % = ${100+p} € → −${p} % davon = ${fmt((100+p)*(100-p)/100)} €. Die zweite Änderung bezieht sich auf den größeren Betrag.`,
+  done:ok=>{fstat('Denkfalle: Prozent',ok);rec('logik',ok);return adapt('logik',ok)}};
+}
+
+/* ================= Entscheiden ================= */
+function evQ(L){
+ const p=pick([10,20,25,40,50,60,75,80]),X=pick([40,60,80,100,120,200,300,400,500,800,1000]);
+ let A,B,eA,eB,xa,xb;
+ if(L<=1||(L===2&&Math.random()<.5)){
+  eB=p*X/100;const f=pick([.6,.75,1,1.25,1.5]);eA=f===1?eB:Math.max(5,Math.round(eB*f/5)*5);
+  A=`${fmt(eA)} € sicher`;B=`${p} % Chance auf ${fmt(X)} €, sonst nichts`;xa=`${fmt(eA)} €`;xb=`${p} % × ${fmt(X)} € = ${fmt(eB)} €`;
+ }else{
+  const Y=pick([20,50,100,200]);eB=(p*X-(100-p)*Y)/100;
+  B=`${p} % Chance auf +${fmt(X)} €, sonst −${fmt(Y)} €`;xb=`${p} % × ${fmt(X)} € − ${100-p} % × ${fmt(Y)} € = ${fmt(eB)} €`;
+  if(L<=3){const f=pick([.6,.8,1,1.25,1.5]);eA=eB<=0?0:(f===1?eB:Math.max(5,Math.round(eB*f/5)*5));A=eA===0?'Nicht mitspielen (0 €)':`${fmt(eA)} € sicher`;xa=`${fmt(eA)} €`}
+  else{const q=pick([30,50,70,90]),Z=pick([100,150,200,300,500]);eA=q*Z/100;A=`${q} % Chance auf ${fmt(Z)} €, sonst nichts`;xa=`${q} % × ${fmt(Z)} € = ${fmt(eA)} €`}
+ }
+ const ans=Math.abs(eA-eB)<.01?2:eA>eB?0:1;
+ return{mod:'ent',tag:'Erwartungswert',q:`<div class="hint">Welche Option bringt im Schnitt mehr?</div><div class="prem"><div><b>A:</b> ${A}</div><div><b>B:</b> ${B}</div></div>`,
+  opts:['A','B','Beide gleich'],ok:ans,
+  why:`Erwartungswert = Wahrscheinlichkeit × Betrag.<br>A: ${xa}<br>B: ${xb}<div class="small mut">Wer so oft entscheidet, landet im Schnitt bei diesen Beträgen. Sicherheit vorzuziehen ist okay – dann weißt du, was sie kostet.</div>`,
+  done:ok=>{fstat('Erwartungswert',ok);rec('ent',ok);return adapt('ent',ok)}};
+}
+const BAY=[
+ {nf:(k,tp,n2,fp)=>`Von 1.000 Bauteilen sind ${k} defekt. Das Prüfgerät meldet ${tp} davon als defekt. Von den ${fmt(n2)} intakten Teilen meldet es fälschlich ${fp} als defekt.`,
+  pc:(k,s,f)=>`${fmt(k/10)} % der Bauteile sind defekt. Das Prüfgerät erkennt ${s} % der defekten Teile, meldet aber auch ${f} % der intakten fälschlich als defekt.`,
+  q:'Ein Teil wird als defekt gemeldet. Wie wahrscheinlich ist es wirklich defekt?',a:'defekt',b:'intakt',m:'gemeldet'},
+ {nf:(k,tp,n2,fp)=>`Von 1.000 Menschen haben ${k} eine bestimmte Krankheit. Ein Test ist bei ${tp} von ihnen positiv. Von den ${fmt(n2)} Gesunden ist er bei ${fp} ebenfalls positiv.`,
+  pc:(k,s,f)=>`${fmt(k/10)} % der Menschen haben eine bestimmte Krankheit. Ein Test erkennt ${s} % der Kranken, ist aber auch bei ${f} % der Gesunden positiv.`,
+  q:'Jemand wird positiv getestet. Wie wahrscheinlich ist die Person wirklich krank?',a:'krank',b:'gesund',m:'positiv'},
+ {nf:(k,tp,n2,fp)=>`Von 1.000 E-Mails sind ${k} Spam. Der Filter markiert ${tp} davon als Spam. Von den ${fmt(n2)} normalen Mails markiert er ${fp} ebenfalls als Spam.`,
+  pc:(k,s,f)=>`${fmt(k/10)} % der E-Mails sind Spam. Der Filter erkennt ${s} % des Spams, markiert aber auch ${f} % der normalen Mails als Spam.`,
+  q:'Eine Mail wird als Spam markiert. Wie wahrscheinlich ist sie wirklich Spam?',a:'Spam',b:'normal',m:'markiert'}
+];
+function bayesQ(L){
+ let k,s,f,tp,fp;
+ do{k=pick([10,20,40,50,100,200]);s=pick([80,90,95,100]);f=pick([2,5,10,20]);tp=k*s/100;fp=(1000-k)*f/100}while(tp%1||fp%1);
+ const c=pick(BAY),ans=Math.round(100*tp/(tp+fp));
+ const cand=[ans,s,100-f,Math.round(ans/2),Math.min(99,ans*2),Math.round(100*k/1000)];const vals=[];for(const v of cand)if(!vals.includes(v)&&vals.length<4)vals.push(v);
+ const o=shuffle(vals);
+ return{mod:'ent',tag:'Treffer oder Fehlalarm?',q:`<div class="prem"><div>${L<=2?c.nf(k,tp,1000-k,fp):c.pc(k,s,f)}</div></div><div class="hint">${c.q}</div>`,
+  opts:o.map(v=>`≈ ${v} %`),ok:o.indexOf(ans),
+  why:`Stell dir 1.000 Fälle vor: ${k} ${c.a} → ${tp} ${c.m}. ${fmt(1000-k)} ${c.b} → ${fp} fälschlich ${c.m}. Insgesamt ${c.m}: ${tp+fp}. Davon wirklich ${c.a}: ${tp} von ${tp+fp} ≈ ${ans} %.<div class="small mut">Merke: Ist etwas selten, sind viele Treffer Fehlalarme. Rechne mit Stückzahlen statt mit Prozenten.</div>`,
+  done:ok=>{fstat('Bayes',ok);rec('ent',ok);return adapt('ent',ok)}};
+}
+function ppQ(){
+ let a,d;do{a=pick([2,4,5,8,10,20,25]);d=a*pick([.25,.5,1,1.5,2])}while(d%1);
+ const pct=Math.round(100*d/a);
+ return numQ('ent','Prozent oder Punkte?',`Die Zustimmung zu einem Vorschlag steigt von ${a} % auf ${a+d} %. Um wie viel <b>Prozent</b> ist sie gestiegen?`,pct,[d,a+d],' %',
+  `Der Abstand sind ${d} Prozent<b>punkte</b>. Bezogen auf den Ausgangswert: ${d} ÷ ${a} = ${pct} %. Medien verwechseln das oft.`,'Prozentpunkte');
+}
+function riskQ(){
+ const r1=pick([2,4,6,8,10,12]),r2=pick([r1/2,r1*.75,r1/4].filter(x=>x%1===0&&x>0)),rel=Math.round(100*(r1-r2)/r1);
+ return numQ('ent','Relatives Risiko',`Ohne Medikament erkranken ${r1} von 1.000 Menschen, mit Medikament ${r2} von 1.000. Die Werbung sagt: „Senkt das Risiko um ${rel} %!“ Wie vielen von 1.000 Behandelten bleibt die Krankheit dadurch erspart?`,r1-r2,[rel,r2],'',
+  `${r1} − ${r2} = ${r1-r2} von 1.000. Die ${rel} % sind relativ – das klingt groß, betrifft hier aber ${r1-r2} von 1.000 Menschen. Frag immer: von wie vielen?`,'Relatives Risiko');
+}
+function coinQ(){
+ const k=4+rnd(5),o=shuffle(['Genau 50 %','Weniger als 50 % – Zahl ist „fällig“','Mehr als 50 % – Kopf ist „heiß“']);
+ return{mod:'ent',tag:'Zufall',q:`Eine faire Münze zeigte ${k}-mal hintereinander Kopf. Wie wahrscheinlich ist beim nächsten Wurf wieder Kopf?`,opts:o,ok:o.indexOf('Genau 50 %'),
+  why:'Die Münze hat kein Gedächtnis. Jeder Wurf ist neu 50 : 50. Der Glaube, etwas sei „fällig“, heißt Spielerfehlschluss.',done:ok=>{fstat('Zufall',ok);rec('ent',ok);return adapt('ent',ok)}};
+}
+function entQ(){
+ const L=S.lvl.ent,pool=[['ev',3],['bayes',3],['coin',.5]];
+ if(L>=2)pool.push(['pp',1.5],['risk',1.5]);
+ const t=wpick(pool,p=>p[1]*weak({ev:'Erwartungswert',bayes:'Bayes',coin:'Zufall',pp:'Prozentpunkte',risk:'Relatives Risiko'}[p[0]]))[0];
+ return t==='ev'?evQ(L):t==='bayes'?bayesQ(L):t==='pp'?ppQ():t==='risk'?riskQ():coinQ();
+}
+
+/* ================= Wie sicher? (Kalibrierung) ================= */
+const FACTS=`W|Der Rhein ist länger als die Elbe.|Rhein ca. 1.230 km, Elbe ca. 1.090 km.
+F|Die Zugspitze ist höher als 3.000 m.|Sie ist 2.962 m hoch.
+W|Berlin hat mehr Einwohner als Hamburg.|Berlin ca. 3,7 Mio., Hamburg ca. 1,9 Mio.
+W|Sonnenlicht braucht bis zur Erde etwa 8 Minuten.|Rund 8 Minuten und 20 Sekunden.
+W|Der Mond ist größer als der Zwergplanet Pluto.|Mond ca. 3.470 km Durchmesser, Pluto ca. 2.380 km.
+W|Ein Oktopus hat drei Herzen.|Zwei pumpen Blut durch die Kiemen, eins durch den Körper.
+W|Kupfer leitet Strom besser als Aluminium.|Etwa 1,6-mal so gut – Aluminium ist dafür leichter.
+W|Silber leitet Strom noch besser als Kupfer.|Silber ist der beste metallische Leiter, aber teuer.
+F|Gold leitet Strom besser als Kupfer.|Gold leitet schlechter; man nutzt es für Kontakte, weil es nicht korrodiert.
+F|Die Netzfrequenz in Deutschland beträgt 60 Hz.|In Europa sind es 50 Hz, in den USA 60 Hz.
+F|In den USA liegt die normale Steckdosenspannung bei 230 V.|Dort sind es meist 120 V.
+W|Auf der Zugspitze kocht Wasser unter 100 °C.|Wegen des geringeren Luftdrucks schon bei etwa 90 °C.
+W|Die Müritz ist der größte See, der ganz in Deutschland liegt.|Der Bodensee ist größer, gehört aber auch zu Österreich und der Schweiz.
+F|Australien ist flächenmäßig größer als Europa.|Australien ca. 7,7 Mio. km², Europa ca. 10 Mio. km².
+F|Der Mount Everest ist höher als 9.000 m.|Er ist 8.849 m hoch.
+W|Der Äquator ist ungefähr 40.000 km lang.|Genauer: rund 40.075 km.
+F|Die Chinesische Mauer ist vom Mond aus mit bloßem Auge zu sehen.|Dafür ist sie viel zu schmal – ein verbreiteter Mythos.
+F|Menschen nutzen nur 10 % ihres Gehirns.|Mythos: Bildgebung zeigt, dass praktisch alle Bereiche genutzt werden.
+F|Goldfische haben ein Gedächtnis von nur wenigen Sekunden.|Versuche zeigen: Sie merken sich Dinge über Monate.
+W|Bananen sind botanisch gesehen Beeren.|Erdbeeren dagegen nicht.
+F|Erdbeeren sind botanisch gesehen Beeren.|Sie sind Sammelnussfrüchte; die „Kerne“ außen sind die eigentlichen Früchte.
+W|Ein Tag auf der Venus dauert länger als ein Jahr auf der Venus.|Eine Drehung dauert ca. 243 Erdtage, ein Umlauf um die Sonne ca. 225.
+W|Haie gab es schon, bevor es Bäume gab.|Haie gibt es seit über 400 Mio. Jahren, Bäume seit etwa 385 Mio. Jahren.
+W|Kleopatra lebte zeitlich näher an der Mondlandung als am Bau der Cheops-Pyramide.|Pyramide ca. 2560 v. Chr., Kleopatra ca. 69–30 v. Chr., Mondlandung 1969.
+F|Deutschland hat mehr als 100 Millionen Einwohner.|Es sind rund 84 Millionen.
+W|Ein erwachsener Mensch hat etwa 206 Knochen.|Babys haben mehr – viele wachsen später zusammen.
+W|Schall breitet sich in Wasser schneller aus als in Luft.|In Wasser ca. 1.480 m/s, in Luft ca. 343 m/s.
+W|Ein Blitz ist heißer als die Oberfläche der Sonne.|Blitzkanal bis ca. 30.000 °C, Sonnenoberfläche ca. 5.500 °C.
+F|Eis ist schwerer als die gleiche Menge flüssiges Wasser.|Eis hat eine geringere Dichte – deshalb schwimmt es.
+W|Die Erde ist der Sonne im Januar näher als im Juli.|Der sonnennächste Punkt liegt Anfang Januar.
+F|Die Jahreszeiten entstehen durch den wechselnden Abstand zur Sonne.|Ursache ist die Neigung der Erdachse.
+W|Mit 1 kWh kann eine 100-W-Lampe 10 Stunden leuchten.|100 W × 10 h = 1.000 Wh = 1 kWh.
+F|Verdoppelt man die Spannung bei gleichem Widerstand, halbiert sich der Strom.|Nach I = U ÷ R verdoppelt sich der Strom.
+F|Ein 2.000-W-Wasserkocher an 230 V zieht mehr als 10 A.|I = P ÷ U = 2.000 ÷ 230 ≈ 8,7 A.
+W|Licht legt pro Sekunde rund 300.000 km zurück.|Genauer: 299.792 km im Vakuum.
+F|Napoleon war für seine Zeit außergewöhnlich klein.|Mit etwa 1,69 m war er eher durchschnittlich; der Mythos stammt u. a. aus britischer Propaganda.
+F|Wikinger trugen Helme mit Hörnern.|Dafür gibt es keine Belege; das Bild stammt aus Kostümen des 19. Jahrhunderts.
+W|Die Berliner Mauer fiel 1989.|Am 9. November 1989.
+W|Das Grundgesetz trat 1949 in Kraft.|Im Mai 1949.
+W|Ein Marathon ist länger als 42 km.|Er ist genau 42,195 km lang.
+F|Pi ist größer als 3,15.|Pi ≈ 3,14159.
+F|Die Wurzel aus 2 ist größer als 1,5.|√2 ≈ 1,414.
+W|2 hoch 10 ist größer als 1.000.|2¹⁰ = 1.024.
+W|In einer Gruppe von 23 Personen haben mit über 50 % Wahrscheinlichkeit zwei am selben Tag Geburtstag.|Das Geburtstagsparadox: Bei 23 Personen sind es ca. 51 %.
+W|Elefanten können nicht springen.|Erwachsene Elefanten haben nie alle vier Füße gleichzeitig in der Luft.
+W|Richtig gelagerter Honig verdirbt praktisch nicht.|Wenig Wasser und viel Zucker lassen kaum Keime wachsen.
+W|Sauerstoff ist das häufigste Element in der Erdkruste.|Etwa 46 % der Masse, vor allem in Gestein gebunden.
+W|Die Luft besteht zu mehr als drei Vierteln aus Stickstoff.|Ca. 78 % Stickstoff, 21 % Sauerstoff.
+W|Der Kölner Dom ist höher als 150 m.|Er ist ca. 157 m hoch.
+F|Der Berliner Fernsehturm ist höher als 400 m.|Er ist 368 m hoch.
+W|Der Eiffelturm ist höher als 300 m.|Mit Antennen ca. 330 m.
+W|Die Donau fließt durch mehr Länder als jeder andere Fluss der Welt.|Durch zehn Länder.
+W|Jupiter hat mehr Masse als alle anderen Planeten zusammen.|Etwa das 2,5-Fache.
+W|Ein Jahr auf dem Mars ist länger als ein Erdenjahr.|Etwa 687 Erdtage.
+F|Glas ist eine sehr langsam fließende Flüssigkeit – darum sind alte Fenster unten dicker.|Mythos: Die Scheiben wurden schon ungleichmäßig hergestellt.
+F|Die Durchschnittstemperatur der Erde liegt über 20 °C.|Sie liegt bei etwa 15 °C.
+W|Wasserstoff ist das häufigste Element im Universum.|Rund drei Viertel der normalen Materie.
+W|Ein Fehlerstromschutzschalter für Steckdosenkreise löst typischerweise bei 30 mA aus.|30 mA Bemessungsfehlerstrom gilt als Personenschutz.
+F|Ein Leitungsschutzschalter B16 schaltet bei 17 A sofort ab.|Bei leichter Überlast löst er erst verzögert oder gar nicht aus; sofort erst ab dem 3- bis 5-fachen Nennstrom.
+W|Ein Liter Wasser wiegt ungefähr ein Kilogramm.|Am dichtesten ist Wasser bei 4 °C.
+F|In einer Reihenschaltung fließt durch jeden Widerstand ein anderer Strom.|In der Reihenschaltung fließt überall derselbe Strom; die Spannung teilt sich auf.
+W|In einer Parallelschaltung liegt an jedem Zweig dieselbe Spannung.|Die Spannung ist gleich, der Strom teilt sich auf.
+F|Fledermäuse sind blind.|Alle Fledermausarten können sehen; viele orientieren sich zusätzlich per Echo.
+W|Die Titanic sank im Jahr 1912.|Am 15. April 1912.
+F|Ein Stier wird durch die rote Farbe des Tuchs wütend.|Rinder sehen Rot kaum; es ist die Bewegung des Tuchs.`.trim().split('\n').map(l=>{const[t,s,y]=l.split('|');return{id:'f:'+s.slice(0,40),t:t==='W',s,y}});
+const r10=x=>Math.round(x/10)*10;
+function mulCal(){const a=12+rnd(88),b=12+rnd(88),p=a*b,st=p>5000?100:p>1000?50:10;let T;do{T=Math.round(p*(1+(.02+Math.random()*.1)*(Math.random()<.5?-1:1))/st)*st}while(T===p);
+ return{st:`${a} × ${b} ist größer als ${fmt(T)}.`,t:p>T,y:`${a} × ${b} = ${fmt(p)}. Überschlag: ${r10(a)} × ${r10(b)} = ${fmt(r10(a)*r10(b))}, dann korrigieren.`}}
+function powCal(){const P=pick([800,1000,1200,1500,1800,2000,2200,2500,3000,3500]),I=P/230,ok=[3,4,5,6,8,10,13,16].filter(A=>Math.abs(I-A)/A>.04),A=pick(ok.filter(A=>A>I*.5&&A<I*1.6))||pick(ok);
+ return{st:`Ein Gerät mit ${fmt(P)} W an 230 V zieht mehr als ${A} A.`,t:I>A,y:`I = P ÷ U = ${fmt(P)} ÷ 230 ≈ ${fmt(Math.round(I*10)/10)} A. Faustregel: pro 230 W etwa 1 A.`}}
+function calQ(){
+ if(Math.random()<.65){const m=Math.min(...FACTS.map(f=>S.seen[f.id]||0)),f=pick(FACTS.filter(x=>(S.seen[x.id]||0)===m));return{type:'cal',mod:'sicher',st:f.s,truth:f.t,why:f.y,fid:f.id}}
+ const g=Math.random()<.55?mulCal():powCal();return{type:'cal',mod:'sicher',st:g.st,truth:g.t,why:g.y};
+}
+const calPts=(c,ok)=>Math.round(100*(1-(ok?(1-c/100)**2:(c/100)**2)));
+
+/* ================= Strategie: Steine-Duell ================= */
+const DSETS=[null,[[1,2,3]],[[1,2,3],[1,2,3,4],[1,2]],[[1,3,4],[1,2,4],[1,2,5]],[[2,3,5],[1,4,5],[1,3,4]],[[2,3,7],[1,5,6],[3,4,5],[2,5,6]]];
+const DRANGE=[null,[9,13],[13,19],[15,23],[18,28],[20,32]],DSKILL=[0,.45,.7,.9,1,1];
+const listOr=a=>a.length>1?a.slice(0,-1).join(', ')+' oder '+a[a.length-1]:String(a[0]);
+function duellQ(){return{type:'game',mod:'strat',render:duell}}
+function duell(){
+ const L=S.lvl.duell,M=pick(DSETS[L]),[lo,hi]=DRANGE[L],W=[];
+ for(let k=0;k<=hi;k++)W[k]=M.some(m=>m<=k&&!W[k-m]);
+ const cands=[];for(let k=lo;k<=hi;k++)if(W[k])cands.push(k);
+ let n=pick(cands),log=[],busy=false,over=null,hint=false;
+ const legal=k=>M.filter(m=>m<=k);
+ function draw(){
+  const res=over===null?'':`<div class="fb"><b class="${over?'r':'w'}">${over?'Gewonnen!':'Verloren.'}</b>${endText()}</div><button class="btn" id="nx">Weiter</button>`;
+  app.innerHTML=topBar()+`<div class="tag" style="color:${MODS.strat.c}">Strategie · Steine-Duell · Stufe ${L}</div>
+  <div class="small mut">Ihr nehmt abwechselnd <b>${listOr(M)}</b> Steine. Wer keinen erlaubten Zug mehr hat, verliert. Du beginnst – es gibt immer einen Weg zu gewinnen.</div>
+  <div class="q" style="margin:12px 0 0"><b>${n}</b> Steine übrig</div><div class="pile">${'<i class="st"></i>'.repeat(n)}</div>
+  ${over===null?`<div class="row3">${M.map(m=>`<button class="opt" data-m="${m}" ${m>n||busy?'disabled':''}>Nimm ${m}</button>`).join('')}</div>
+  <button class="btn sec" id="hn">${hint?'Rechne von hinten: Bei welcher Steinzahl kann der, der am Zug ist, nicht mehr gewinnen? Fang bei 0 an und arbeite dich hoch.':'Denk-Tipp'}</button>`:''}
+  <div class="log">${log.join('<br>')}</div>${res}`;
+  bindTop();
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>human(+b.dataset.m));
+  const hn=document.getElementById('hn');if(hn)hn.onclick=()=>{hint=true;draw()};
+  const nx=document.getElementById('nx');if(nx)nx.onclick=nextItem;
+ }
+ function human(m){if(busy||over!==null||m>n)return;n-=m;log.unshift(`Du nimmst ${m} → ${n} übrig`);if(!legal(n).length)return end(true);busy=true;draw();setTimeout(ai,700)}
+ function ai(){const lg=legal(n),good=lg.filter(m=>!W[n-m]),m=good.length&&Math.random()<DSKILL[L]?pick(good):pick(lg);n-=m;log.unshift(`Ich nehme ${m} → ${n} übrig`);busy=false;if(!legal(n).length)return end(false);draw()}
+ let msg='';
+ function end(win){over=win;S.duell[1]++;if(win)S.duell[0]++;rec('strat',win);msg=adapt('duell',win);draw()}
+ function endText(){const P=[];for(let k=0;k<=hi;k++)if(!W[k])P.push(k);
+  return ` Verlustfelder bei diesen Regeln: <b>${P.join(', ')}</b>. Wer dort am Zug ist, verliert gegen perfektes Spiel. Strategie: Lass dem Gegner immer ein Verlustfeld übrig.<div class="small mut">So findest du sie selbst: 0 (bzw. jede Zahl ohne erlaubten Zug) ist ein Verlustfeld. Ein Feld, von dem aus du ein Verlustfeld erreichen kannst, ist ein Gewinnfeld. Führt jeder Zug auf ein Gewinnfeld, ist es ein Verlustfeld. Das ist Rückwärtsdenken – der Kern jeder Planung.</div>${msg?`<div class="lv">${msg}</div>`:''}`}
+ draw();
+}
+
+/* ================= Strategie: Code knacken ================= */
+const CL=[null,{len:3,dig:'123456',rep:0,max:8,par:5},{len:4,dig:'123456',rep:0,max:9,par:6},{len:4,dig:'0123456789',rep:0,max:10,par:7},{len:4,dig:'123456',rep:1,max:10,par:7},{len:5,dig:'0123456789',rep:0,max:12,par:8}];
+function allCodes(c){const out=[],go=s=>{if(s.length===c.len){out.push(s);return}for(const d of c.dig){if(!c.rep&&s.includes(d))continue;go(s+d)}};go('');return out}
+function score(g,s){let e=0;const cg={},cs={};for(let i=0;i<g.length;i++){if(g[i]===s[i])e++;cg[g[i]]=(cg[g[i]]||0)+1;cs[s[i]]=(cs[s[i]]||0)+1}let c=0;for(const d in cg)c+=Math.min(cg[d],cs[d]||0);return[e,c-e]}
+function codeQ(){return{type:'game',mod:'strat',render:code}}
+function code(){
+ const L=S.lvl.code,c=CL[L];let pool=allCodes(c);const secret=pick(pool),rows=[];let cur='',over=null,msg='',fit=0;
+ function draw(){
+  const res=over===null?'':`<div class="fb"><b class="${over?'r':'w'}">${over?`Geknackt in ${rows.length} Versuchen!`:`Nicht geknackt – der Code war ${secret}.`}</b> ${fit} von ${rows.length} Tipps hätten nach deinen Hinweisen der Code sein können.<div class="small mut">Strategie: Jeder Tipp sollte zu allem passen, was du schon weißt, und möglichst viele Möglichkeiten ausschließen. Genau so funktioniert gute Fehlersuche.</div>${msg?`<div class="lv">${msg}</div>`:''}</div><button class="btn" id="nx">Weiter</button>`;
+  app.innerHTML=topBar()+`<div class="tag" style="color:${MODS.strat.c}">Strategie · Code knacken · Stufe ${L}</div>
+  <div class="small mut">Finde den ${c.len}-stelligen Code aus den Ziffern ${c.dig[0]}–${c.dig[c.dig.length-1]}${c.rep?' (Ziffern dürfen sich wiederholen)':' (jede Ziffer höchstens einmal)'}. <b class="peg">●</b> richtige Ziffer, richtige Stelle · <b class="peg">○</b> richtige Ziffer, falsche Stelle. Höchstens ${c.max} Versuche.</div>
+  <div style="margin-top:10px">${rows.map(r=>`<div class="crow"><span class="cg">${r.g}</span><span class="peg">${'●'.repeat(r.f[0])}${'○'.repeat(r.f[1])}${r.f[0]+r.f[1]===0?'<span class="mut">–</span>':''}</span><span class="cn">noch ${fmt(r.left)} möglich${r.fit?'':'<br>⚠ konnte nicht der Code sein'}</span></div>`).join('')}</div>
+  ${over===null?`<div class="slots">${Array.from({length:c.len},(_,i)=>`<div class="slot">${cur[i]||''}</div>`).join('')}</div>
+  <div class="keys">${[...c.dig].map(d=>`<button class="key" data-d="${d}" ${cur.length>=c.len||(!c.rep&&cur.includes(d))?'disabled':''}>${d}</button>`).join('')}</div>
+  <div class="row" style="margin-top:9px"><button class="btn sec" id="del" style="margin:0">⌫ Löschen</button><button class="btn" id="go" style="margin:0" ${cur.length<c.len?'disabled':''}>Prüfen</button></div>
+  <div class="small mut" style="margin-top:10px">Noch möglich: ${fmt(pool.length)} Codes</div>`:''}${res}`;
+  bindTop();
+  app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(cur.length<c.len){cur+=b.dataset.d;draw()}});
+  const del=document.getElementById('del');if(del)del.onclick=()=>{cur=cur.slice(0,-1);draw()};
+  const go=document.getElementById('go');if(go)go.onclick=guess;
+  const nx=document.getElementById('nx');if(nx)nx.onclick=nextItem;
+ }
+ function guess(){
+  if(cur.length<c.len)return;const f=score(cur,secret),isFit=pool.includes(cur);if(isFit)fit++;
+  pool=pool.filter(s=>{const t=score(cur,s);return t[0]===f[0]&&t[1]===f[1]});
+  rows.push({g:cur,f,left:pool.length,fit:isFit});cur='';
+  if(f[0]===c.len||rows.length>=c.max){over=f[0]===c.len;const ok=over&&rows.length<=c.par;S.code.push(over?rows.length:c.max+1);if(S.code.length>50)S.code.shift();rec('strat',ok);msg=adapt('code',ok)}
+  draw();
+ }
+ draw();
+}
+
+/* ================= Ablauf einer Runde ================= */
+let run=null;
+function topBar(){const n=run.items.length,i=Math.min(run.i+1,n);return`<div class="top"><button class="x" id="quit" aria-label="Beenden">✕</button><div class="bar"><i style="width:${Math.round(100*run.i/n)}%"></i></div><span class="mut small">${i}/${n}</span></div>`}
+function bindTop(){const q=document.getElementById('quit');if(q)q.onclick=()=>{run&&run.i>0?summary():home()}}
+function startRun(items,daily){if(!items.length){toast('Gerade nichts zu üben – schau später wieder rein.');return}run={items,i:0,st:{},daily,t0:Date.now()};show()}
+function show(){
+ if(!run)return home();
+ if(run.i>=run.items.length)return summary();
+ let q=null;try{q=run.items[run.i]()}catch(e){console.error(e)}if(!q){run.i++;return show()}
+ window.scrollTo(0,0);
+ if(q.type==='cal')return renderCal(q);
+ if(q.type==='game')return q.render();
+ renderMC(q);
+}
+function nextItem(){run.i++;save();show()}
+function renderMC(q){
+ const m=MODS[q.mod];
+ app.innerHTML=topBar()+`<div class="tag" style="color:${m.c}">${m.n} · ${q.tag}</div><div class="q">${q.q}</div><div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div id="fb"></div>`;
+ bindTop();let done=false;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  if(done)return;done=true;const k=+b.dataset.k,ok=k===q.ok;
+  app.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===q.ok)x.classList.add('ok');else if(j===k)x.classList.add('bad')});
+  const msg=q.done(ok,k)||'';feedback(ok,typeof q.why==='function'?q.why(k):q.why,msg);
+ });
+}
+function feedback(ok,why,msg,extra){
+ const fb=document.getElementById('fb');
+ fb.innerHTML=`<div class="fb">${extra||''}<b class="${ok?'r':'w'}">${ok?pick(['Richtig.','Stimmt.','Genau.','Sauber.']):'Nicht ganz.'}</b>${why}${msg?`<div class="lv">${msg}</div>`:''}</div><button class="btn" id="nx">Weiter</button>`;
+ document.getElementById('nx').onclick=nextItem;
+ setTimeout(()=>fb.scrollIntoView({behavior:'smooth',block:'end'}),50);
+}
+function renderCal(q){
+ const m=MODS.sicher;let ans=null,done=false;
+ app.innerHTML=topBar()+`<div class="tag" style="color:${m.c}">${m.n} · Einschätzen</div><div class="stmt">${esc(q.st)}</div>
+ <div class="row" id="tf" style="margin-top:14px"><button class="opt" data-v="1">Stimmt</button><button class="opt" data-v="0">Stimmt nicht</button></div>
+ <div id="cf" class="hide"><div class="hint">Wie sicher bist du?</div><div class="row3">${[50,60,70,80,90,99].map(c=>`<button class="opt" data-c="${c}">${c} %</button>`).join('')}</div></div><div id="fb"></div>`;
+ bindTop();
+ app.querySelectorAll('#tf .opt').forEach(b=>b.onclick=()=>{if(done)return;ans=b.dataset.v==='1';app.querySelectorAll('#tf .opt').forEach(x=>x.classList.toggle('sel',x===b));document.getElementById('cf').classList.remove('hide')});
+ app.querySelectorAll('#cf .opt').forEach(b=>b.onclick=()=>{
+  if(done||ans===null)return;done=true;const c=+b.dataset.c,ok=ans===q.truth,pts=calPts(c,ok);
+  app.querySelectorAll('#tf .opt,#cf .opt').forEach(x=>x.disabled=true);b.classList.add(ok?'ok':'bad');
+  S.cal.push([c,ok?1:0]);if(S.cal.length>3000)S.cal.shift();if(q.fid)S.seen[q.fid]=(S.seen[q.fid]||0)+1;rec('sicher',ok);
+  feedback(ok,`${q.truth?'Die Aussage stimmt.':'Die Aussage stimmt nicht.'} ${esc(q.why)}${S.cal.length<=3?'<div class="small mut">Punkte = 100 − 100 × (Abweichung)². Wer ehrlich einschätzt, holt auf Dauer am meisten – Übermut kostet viel.</div>':''}`,'',`<span class="pts">+${pts} Punkte</span>`);
+ });
+}
+
+/* ================= Runden zusammenstellen ================= */
+function langItems(nw,ns){
+ const w=shuffle(due('w:')).slice(0,12);newIds(WORDS,'w',nw).forEach((id,j)=>w.splice(Math.min(w.length,1+j*3),0,id));
+ if(w.length<4)shuffle(WORDS.filter(x=>S.cards[x.id]&&!w.includes(x.id)).map(x=>x.id)).slice(0,6-w.length).forEach(id=>w.push('p'+id));
+ const sd=shuffle(due('s:')).slice(0,3),sp=[...sd,...newIds(SPR,'s',Math.max(0,ns-sd.length))];
+ const it=w.map(id=>id[0]==='p'?()=>wordQ(id.slice(1),true):()=>wordQ(id));
+ sp.forEach((id,j)=>it.splice(Math.min(it.length,3+j*4),0,()=>sprQ(id)));
+ return it;
+}
+function daily(){
+ const it=langItems(6,5);
+ const reason=shuffle([...Array(6)].map(()=>logikQ).concat([...Array(4)].map(()=>entQ)));
+ const cal=[...Array(8)].map(()=>calQ);
+ startRun([...it,...reason,...cal,day()%2?duellQ:codeQ],true);
+}
+function freePlay(k){
+ if(k==='strat')return stratMenu();
+ if(k==='wort'){let it=langItems(6,0);if(!it.length)it=shuffle(WORDS).slice(0,10).map(x=>()=>wordQ(x.id,true));return startRun(it)}
+ if(k==='sprache'){const sd=shuffle(due('s:')).slice(0,6);let ids=[...sd,...newIds(SPR,'s',8-sd.length)];let it=ids.map(id=>()=>sprQ(id));if(it.length<5)it=it.concat(shuffle(SPR.filter(x=>S.cards[x.id]&&!ids.includes(x.id))).slice(0,8-it.length).map(x=>()=>sprQ(x.id,true)));return startRun(it)}
+ const g={logik:logikQ,ent:entQ,sicher:calQ}[k];startRun([...Array(10)].map(()=>g));
+}
+function stratMenu(){
+ app.innerHTML=`<div class="top"><button class="x" id="back">✕</button></div><h1>Strategie</h1>
+ <div class="card"><b>Steine-Duell</b><p class="mut small">Gegen mich. Die Regeln wechseln jede Runde – auswendig lernen hilft nicht, nur Rückwärtsdenken. Stufe ${S.lvl.duell}.</p><button class="btn" id="d1">Spielen</button></div>
+ <div class="card"><b>Code knacken</b><p class="mut small">Hypothesen prüfen und Möglichkeiten ausschließen – wie bei der Fehlersuche. Stufe ${S.lvl.code}.</p><button class="btn" id="c1">Spielen</button></div>`;
+ document.getElementById('back').onclick=home;
+ document.getElementById('d1').onclick=()=>startRun([duellQ,duellQ,duellQ]);
+ document.getElementById('c1').onclick=()=>startRun([codeQ,codeQ]);
+}
+
+/* ================= Bildschirme ================= */
+const TIPS=['Benutze heute eins der neuen Wörter in einem Gespräch oder einer Nachricht. Selbst anwenden verankert ein Wort stärker als Wiedererkennen.',
+ 'Nennt dir heute jemand eine Prozentzahl, frag: Prozent wovon? Wie viele von 1.000 sind das?',
+ 'Bei der nächsten Entscheidung mit Risiko: kurz den Erwartungswert überschlagen – Wahrscheinlichkeit mal Betrag.',
+ 'Sag bei einer Vermutung heute dazu, wie sicher du bist („zu 70 %“). Das schärft dein Gefühl für die eigene Sicherheit.',
+ 'Hörst du „Wenn A, dann B – B ist passiert, also war es A“: Stopp. Es kann andere Ursachen geben.',
+ 'Fehlersuche ist Logik: Welche Ursache passt zu ALLEN Symptomen? Genau wie beim Code knacken.',
+ 'Plane etwas rückwärts: Vom Ziel aus fragen, welcher Schritt direkt davor nötig ist.',
+ 'Schreib die nächste wichtige Nachricht ohne „eigentlich“, „mal“ und „vielleicht“. Wer, was, bis wann.'];
+function streak(){const set=new Set(S.days);let d=day();if(!set.has(d))d--;let n=0;while(set.has(d)){n++;d--}return n}
+function summary(){
+ const r=run;run=null;let n=0,okc=0;for(const k in r.st){okc+=r.st[k][0];n+=r.st[k][1]}
+ if(n>=5&&!S.days.includes(day()))S.days.push(day());save();
+ const mins=Math.max(1,Math.round((Date.now()-r.t0)/6e4)),sitz=WORDS.filter(w=>(S.cards[w.id]||{}).b>=3).length;
+ app.innerHTML=`<h1>${n?'Runde geschafft':'Runde beendet'}</h1><div class="mut">${mins} Min · ${n} Aufgaben · ${n?Math.round(100*okc/n):0} % richtig</div>
+ <div class="card"><table>${Object.entries(r.st).map(([k,[x,t]])=>`<tr><td><span class="dot" style="background:${MODS[k].c}"></span>${MODS[k].n}</td><td>${x} / ${t}</td></tr>`).join('')||'<tr><td class="mut">Keine Aufgaben beantwortet.</td></tr>'}</table></div>
+ <div class="card small"><b>Wortschatz:</b> ${sitz} von ${WORDS.length} Wörtern sitzen schon (mindestens dreimal richtig, mit Abstand).</div>
+ <div class="card"><div class="tag" style="color:var(--acc)">Mitnehmen in den Alltag</div>${pick(TIPS)}</div><button class="btn" id="h">Zurück zum Start</button>`;
+ document.getElementById('h').onclick=home;window.scrollTo(0,0);
+}
+let deferredPrompt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;if(!run&&document.getElementById('home'))home()});
+function installHint(){
+ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return'';
+ if(deferredPrompt)return`<button class="btn sec" id="inst">Als App installieren</button>`;
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ return`<div class="card small mut">Als App nutzen: ${ios?'In Safari auf „Teilen“ tippen → „Zum Home-Bildschirm“.':'Im Browser-Menü (⋮) „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.'} Danach läuft Denkpause auch offline.</div>`;
+}
+function home(){
+ run=null;const d=day(),today=S.days.includes(d),st=streak(),h=new Date().getHours();
+ const dw=due('w:').length+due('s:').length;nwReset();
+ app.innerHTML=`<div id="home"></div><h1>Denkpause</h1><div class="mut">${h<11?'Guten Morgen':h<18?'Hallo':'Guten Abend'}${st>1?` · ${st} Tage in Folge`:''}</div>
+ <div class="card hero"><div class="tag" style="color:var(--acc)">Tagesrunde · ca. 20 Min</div>
+ <div>Wörter, Sprache, Logik, Entscheiden, Einschätzen und ein Strategiespiel – gemischt und an dein Niveau angepasst.</div>
+ <div class="mut small" style="margin-top:6px">${dw?`${dw} Wiederholungen fällig`:'Keine Wiederholungen fällig'}${today?' · heute schon geübt ✓':''}</div>
+ <button class="btn" id="daily">${today?'Noch eine Runde':'Los geht’s'}</button></div>
+ <h2>Einzeln üben</h2><div class="grid">${Object.entries(MODS).map(([k,m])=>`<button class="tile" data-mod="${k}"><div class="ico" style="background:${m.c}">${m.i}</div><b>${m.n}</b><span>${m.d}</span></button>`).join('')}</div>
+ <div class="grid" style="margin-top:4px"><button class="btn sec" id="stats">Fortschritt</button><button class="btn sec" id="info">Warum das wirkt</button></div>
+ ${installHint()}${canSave?'':'<div class="card small">Hinweis: Dieser Browser erlaubt hier keine Speicherung – der Fortschritt geht beim Schließen verloren.</div>'}`;
+ document.getElementById('daily').onclick=daily;
+ document.getElementById('stats').onclick=stats;
+ document.getElementById('info').onclick=info;
+ app.querySelectorAll('[data-mod]').forEach(b=>b.onclick=()=>freePlay(b.dataset.mod));
+ const ins=document.getElementById('inst');if(ins)ins.onclick=async()=>{deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;home()};
+ window.scrollTo(0,0);
+}
+const pc=([r,t])=>t?`${Math.round(100*r/t)} %<span class="mut small"> (${t})</span>`:'<span class="mut">–</span>';
+function stats(){
+ const d=day(),rate=(m,a,b)=>{let r=0,t=0;for(const[x,mm,o]of S.log)if(mm===m&&x>=a&&x<=b){r+=o;t++}return[r,t]};
+ const cnt=(list)=>{let a=0,b=0;for(const x of list){const c=S.cards[x.id];if(!c)continue;if(c.b>=3)a++;else b++}return[a,b]};
+ const[wa,wb]=cnt(WORDS),[sa,sb]=cnt(SPR);
+ const B={};for(const[c,o]of S.cal){const e=B[c]=B[c]||[0,0];e[0]+=o;e[1]++}
+ const nc=S.cal.length,avgC=nc?S.cal.reduce((a,[c])=>a+c,0)/nc:0,hit=nc?100*S.cal.reduce((a,[,o])=>a+o,0)/nc:0,avgP=nc?Math.round(S.cal.reduce((a,[c,o])=>a+calPts(c,o),0)/nc):0;
+ const verdict=nc<20?`Noch zu wenig Daten (${nc} von 20) für ein Urteil.`:avgC-hit>5?`Du bist <b>überkonfident</b>: im Schnitt ${Math.round(avgC)} % sicher, aber nur ${Math.round(hit)} % richtig. Öfter 60–70 % wählen.`:hit-avgC>5?`Du bist <b>zu vorsichtig</b>: im Schnitt ${Math.round(avgC)} % sicher, aber ${Math.round(hit)} % richtig. Trau dir mehr zu.`:`Gut kalibriert: ${Math.round(avgC)} % Sicherheit, ${Math.round(hit)} % richtig.`;
+ const last=S.code.slice(-10),avgCode=last.length?fmt(Math.round(10*last.reduce((a,b)=>a+b,0)/last.length)/10):'–';
+ app.innerHTML=`<div class="top"><button class="x" id="back">✕</button></div><h1>Fortschritt</h1><div class="mut">${S.days.length} ${S.days.length===1?"Tag":"Tage"} geübt · Serie: ${streak()} ${streak()===1?"Tag":"Tage"}</div>
+ <h2>Trefferquote</h2><div class="card"><table><tr><td class="mut small">Bereich</td><td class="mut small">letzte 7 Tage</td><td class="mut small">davor</td></tr>${Object.entries(MODS).map(([k,m])=>`<tr><td><span class="dot" style="background:${m.c}"></span>${m.n}</td><td>${pc(rate(k,d-6,d))}</td><td>${pc(rate(k,0,d-7))}</td></tr>`).join('')}</table>
+ <div class="small mut" style="margin-top:8px">Stufen: Logik ${S.lvl.logik} · Entscheiden ${S.lvl.ent} · Duell ${S.lvl.duell} · Code ${S.lvl.code} (von 5). Steigt eine Stufe, sinkt die Quote kurz – das ist gewollt.</div></div>
+ <h2>Gelernt</h2><div class="card"><table><tr><td>Wörter sicher</td><td>${wa} / ${WORDS.length}</td></tr><tr><td>Wörter in Arbeit</td><td>${wb}</td></tr><tr><td>Sprachgefühl sicher</td><td>${sa} / ${SPR.length}</td></tr><tr><td>Heute fällig</td><td>${due('w:').length+due('s:').length}</td></tr></table></div>
+ <h2>Selbsteinschätzung</h2><div class="card"><table><tr><td class="mut small">Wenn du sagst …</td><td class="mut small">… liegst du richtig</td></tr>${[50,60,70,80,90,99].map(c=>`<tr><td>${c} % sicher</td><td>${pc(B[c]||[0,0])}</td></tr>`).join('')}</table>
+ <p class="small">${verdict}</p><div class="small mut">Ø ${avgP} Punkte pro Aussage. Ideal: Bei „80 % sicher“ liegst du in 8 von 10 Fällen richtig.</div></div>
+ <h2>Strategie</h2><div class="card"><table><tr><td>Steine-Duell gewonnen</td><td>${S.duell[0]} / ${S.duell[1]}</td></tr><tr><td>Code knacken: Ø Versuche (letzte 10)</td><td>${avgCode}</td></tr></table></div>
+ <h2>Daten sichern</h2><div class="card small"><p class="mut">Alles liegt nur auf diesem Gerät. Zum Sichern oder Umziehen: kopieren und z. B. in einer Notiz ablegen.</p><textarea id="io" rows="3" placeholder="Sicherung hier einfügen, um sie wiederherzustellen"></textarea><div class="grid"><button class="btn sec" id="ex">Kopieren</button><button class="btn sec" id="im">Wiederherstellen</button></div></div>`;
+ document.getElementById('back').onclick=home;
+ document.getElementById('ex').onclick=()=>{const io=document.getElementById('io');io.value=JSON.stringify(S);io.select();(navigator.clipboard?navigator.clipboard.writeText(io.value):Promise.reject()).then(()=>toast('Kopiert.')).catch(()=>toast('Text markiert – bitte selbst kopieren.'))};
+ document.getElementById('im').onclick=()=>{try{const o=JSON.parse(document.getElementById('io').value);if(!o||!o.cards)throw 0;if(confirm('Aktuellen Fortschritt durch die Sicherung ersetzen?')){S=Object.assign(fresh(),o);save();toast('Wiederhergestellt.');stats()}}catch(e){toast('Das ist keine gültige Sicherung.')}};
+ window.scrollTo(0,0);
+}
+function info(){
+ app.innerHTML=`<div class="top"><button class="x" id="back">✕</button></div><h1>Warum das wirkt</h1>
+ <p class="mut">Ehrlich vorweg: Kein Spiel macht dich „allgemein schlauer“. Große Übersichtsarbeiten zeigen, dass Gehirnjogging vor allem im geübten Spiel besser macht und kaum darüber hinaus (Simons u. a. 2016; Sala & Gobet 2017). Darum übt Denkpause direkt die Fähigkeiten, die du verbessern willst – mit den Lernprinzipien, die am besten belegt sind.</p>
+ <div class="card"><ul class="ev">
+ <li><b>Abrufen statt Lesen.</b> Jede Aufgabe zwingt dich, Wissen aktiv hervorzuholen. Das verankert stärker als wiederholtes Lesen (Testing-Effekt; Roediger & Karpicke 2006).</li>
+ <li><b>Verteilt wiederholen.</b> Wörter kommen nach 1, 3, 7, 16, 35 und 90 Tagen wieder, Fehler sofort noch einmal und am nächsten Tag (Spacing; Cepeda u. a. 2006).</li>
+ <li><b>Feedback mit Begründung.</b> Du erfährst nicht nur ob, sondern warum. Ausdrückliches Üben von Denkregeln mit Erklärung verbessert kritisches Denken messbar (Abrami u. a. 2015).</li>
+ <li><b>Schwierigkeit passt sich an.</b> Logik, Entscheiden und Strategie steigen oder sinken, damit du meist bei 75–85 % richtig liegst – dort lernt man am meisten (Wilson u. a. 2019). Logik übt gezielt die Schlussformen öfter, bei denen du dich irrst.</li>
+ <li><b>Wahrscheinlichkeit in Stückzahlen.</b> „9 von 108“ statt „8,3 %“: Mit natürlichen Häufigkeiten lösen viel mehr Menschen solche Aufgaben richtig, und das Gelernte hält an (Gigerenzer & Hoffrage 1995; Sedlmeier & Gigerenzer 2001).</li>
+ <li><b>Selbsteinschätzung mit Punkten.</b> Die Punkteregel belohnt ehrliche Sicherheit. Training im Wahrscheinlichkeitsdenken hat Prognosen im Good-Judgment-Projekt messbar verbessert (Mellers u. a. 2014).</li>
+ <li><b>Strategie.</b> Das Steine-Duell trainiert Rückwärtsdenken, Code knacken das Prüfen von Hypothesen. Ehrlich: Dass solche Spiele allgemein strategischer machen, ist nicht belegt. Sie lehren aber zwei Kernprinzipien, die du bewusst übertragen kannst.</li>
+ <li><b>Transfer entsteht durch Anwenden.</b> Darum endet jede Runde mit einem Tipp für den Alltag.</li></ul></div>
+ <div class="card small"><b>Was bewusst fehlt:</b> Reaktionstests, „Gehirnalter“, IQ-Werte, Bestenlisten. Nichts davon ist als Lernhilfe belegt.<br><br><b>Datenschutz:</b> Alles bleibt auf deinem Gerät – kein Konto, kein Server, kein Tracking.</div>`;
+ document.getElementById('back').onclick=home;window.scrollTo(0,0);
+}
+
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+home();
+</script>
+</body>
+</html>
