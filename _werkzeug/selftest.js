@@ -189,6 +189,22 @@ for (const m of Object.keys(MODS)) {
   const p = { items: run.items.map(x => Object.assign({}, x, { b: 'x' })) }; run = null;
   for (const it of p.items) { R = mulberry32(it.seed); let q; try { q = BUILD[it.t](it) } catch (e) { note('einzeln ' + m + ': ' + e.message) } R = Math.random; if (!q) note('einzeln ' + m + ': ' + it.t + ' leer') }
 }
+// Vor und zurück: Rückblick zeigt nur, wertet nichts neu und verschiebt die Runde nicht
+try {
+  reset(); single('logik');
+  const r0 = JSON.stringify(run.res);
+  run.items[0].a = 1; next(true); run.items[1].a = 1; next(true);
+  if (hist.length !== 2 || run.i !== 2) note('Navigation: Schnappschüsse ' + hist.length + ', Position ' + run.i);
+  goBack(); if (view !== 1) note('Navigation: zurück zeigt ' + view);
+  goBack(); if (view !== 0) note('Navigation: zweimal zurück zeigt ' + view);
+  if (canBack()) note('Navigation: vor der ersten Aufgabe geht es nicht weiter zurück');
+  goFwd(); goFwd(); if (view !== null || run.i !== 2) note('Navigation: vor bis zur aktuellen Aufgabe');
+  run.items[2].a = 1; goBack();
+  if (hist.length !== 3 || run.i !== 3 || view !== 1) note('Navigation: zurück von beantworteter Aufgabe ' + [hist.length, run.i, view]);
+  if (JSON.stringify(run.res) !== r0) note('Navigation: Rückblick hat gewertet');
+  goFwd(); goFwd(); run.items[run.i].t = 'du'; if (canBack()) note('Navigation: laufendes Duell darf nicht verlassen werden');
+} catch (e) { note('Navigation: ' + e.message) }
+reset(); navReset();
 
 // 9. Migration eines alten Stands
 const old = { cards: {}, lvl: { logik: 3, ent: 9, duell: 2, code: 1 }, log: [[day() - 1, 'wort', 1]], cal: [[70, 1]], days: [day() - 5, day() - 1], nw: { d: day(), n: 3 }, fs: {}, seen: {}, code: [5], duell: [1, 2] };
