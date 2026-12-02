@@ -1,60 +1,85 @@
 # Denkpause
 
-Eine Handy-App (Web-App, offline-fähig) für 20 Minuten am Tag: Wortschatz, Sprachgefühl, Logik,
-Entscheiden, Selbsteinschätzung und Strategie. Ohne Konto, ohne Server, ohne Kosten.
+Eine Lernkartei fürs Handy: Wörter, Denkfehler, Logik und Schätzen, 10 bis 30 Minuten am Tag.
+Läuft als Web-App offline, ohne Konto und ohne Server. Alles bleibt auf dem Gerät.
 
-## Grundsatz
+## Was drin ist
 
-Allgemeines Gehirnjogging (Reaktionstests, n-back usw.) macht vor allem im geübten Spiel besser,
-kaum darüber hinaus (Simons u. a. 2016, *Psychological Science in the Public Interest*;
-Sala & Gobet 2017). Darum übt die App **direkt** die Zielfähigkeiten und nutzt dafür gut belegte
-Lernprinzipien. Was keinen Lernnutzen hat, fehlt absichtlich: Gehirnalter, IQ-Werte, Bestenlisten.
-
-| Bereich | Mechanik | Beleg |
+| Bereich | Inhalt | Aufgabe |
 |---|---|---|
-| Wortschatz (105 Wörter) | Abruf in beide Richtungen, Leitner-Wiederholung nach 1/3/7/16/35/90 Tagen, Fehler kommen in derselben Runde nochmal | Testing-Effekt (Roediger & Karpicke 2006), Spacing (Cepeda u. a. 2006) |
-| Sprachgefühl (40 Aufgaben) | Verwechslungspaare (scheinbar/anscheinend, effizient/effektiv …) und klares Formulieren, jeweils mit Begründung | Abruf und Feedback mit Erklärung |
-| Logik (Generator) | Gültig oder nicht? Schlussformen, Wenn-dann, Oder, „Glaube gegen Logik“, Denkfallen mit Zufallszahlen; häufige Fehlerformen kommen öfter | Explizites Training kritischen Denkens (Abrami u. a. 2015) |
-| Entscheiden (Generator) | Erwartungswert, Bayes (Treffer oder Fehlalarm), Prozent gegen Prozentpunkte, relatives Risiko, Spielerfehlschluss | Natürliche Häufigkeiten (Gigerenzer & Hoffrage 1995; Sedlmeier & Gigerenzer 2001) |
-| Wie sicher? (65 Fakten + Generator) | Stimmt/stimmt nicht plus Sicherheit 50–99 %, Brier-Punkte, Kalibrierungstabelle | Kalibrierungs- und Wahrscheinlichkeitstraining (Mellers u. a. 2014) |
-| Strategie (Generator) | Steine-Duell mit wechselnden Regeln (Rückwärtsdenken), Code knacken mit Anzeige der Restmöglichkeiten (Hypothesen prüfen) | Allgemeiner Transfer **nicht belegt**; lehrt zwei Prinzipien, die man bewusst übertragen kann |
+| Wörter | 165 Bildungs- und Fremdwörter mit Wortart, Bedeutung und Beispielsatz aus dem Alltag | Bedeutung zum Wort, Wort zur Bedeutung, Lücke, Aufdecken |
+| Feinheiten | 70 Wortpaare, die oft verwechselt werden | Lücke füllen, mit Begründung |
+| Was ist faul? | 72 Aussagen zu 8 Denkfehlern, davon 24 saubere Argumente, und 8 Merkkarten | Denkfehler erkennen und benennen |
+| Logik | Generator, 5 Stufen | Folgt der Schluss zwingend? |
+| Denkfallen | Generator, 5 Stufen | Aufgaben mit naheliegender falscher Antwort |
+| Entscheiden | Generator, 5 Stufen | Erwartungswert, Treffer oder Fehlalarm (Häufigkeitsbaum), Prozent und Prozentpunkte |
+| Wie sicher bist du? | 65 Fakten und erzeugte Rechenaussagen | Stimmt oder nicht, dazu die eigene Sicherheit in Prozent |
+| Überschlagen | 40 Mengen mit Quelle und 8 Rechenvorlagen | 10 Chips auf 5 Bereiche verteilen |
+| Spiele | Detektiv-Rätsel, Steine-Duell, Code knacken | je eines pro Runde, im Wechsel |
 
-Die Schwierigkeit (Logik, Entscheiden, Duell, Code) passt sich in 5 Stufen an: nach je 8 Aufgaben
-geht es bei mindestens 7 richtigen hoch und bei höchstens 5 richtigen runter. Ziel sind etwa 75–85 % richtig
-(Wilson u. a. 2019, „Eighty Five Percent Rule“).
+Jede Runde mischt drei Blöcke: Wörter und Feinheiten am Stück, dann gemischte Denkaufgaben,
+dann Einschätzen und ein Spiel. Wörter, Feinheiten und Denkfehler wandern als Karten durch einen
+Karteikasten mit den Fächern Heute, 1, 3, 7, 16, 35 und 90 Tage. Wer falsch antwortet, bekommt die
+Karte in derselben Runde noch einmal. Die Generatoren passen ihre Stufe an die Trefferquote an.
 
-Die Belege stammen aus dem Fachwissen des Modells und wurden **nicht live gegengeprüft**
-(Fable-Planer war am 01.12.2026 gesperrt). Bei Bedarf nachprüfen.
+## Was belegt ist und was nicht
+
+Die App zeigt dieselbe Übersicht unter „Warum das wirkt“. Jede Quelle mit Lesetiefe und Prüfvermerk
+steht in [QUELLEN.md](QUELLEN.md).
+
+| Baustein | Stand | Kurz |
+|---|---|---|
+| Abrufen statt Lesen | belegt | Roediger & Karpicke 2006 |
+| Kein Gehirntraining | belegt | Simons u. a. 2016; Sala & Gobet 2017 |
+| Verteilt wiederholen | eingeschränkt | Cepeda u. a. 2006; die Abstände 1 bis 90 Tage sind eine Startannahme |
+| Mischen | eingeschränkt | Brunmair & Richter 2019; bei Wörtern ein Nachteil, deshalb am Stück |
+| Schwierigkeit passt sich an | eingeschränkt | Wilson u. a. 2019, ein Computermodell, kein Versuch mit Menschen |
+| Länge selbst wählen | eingeschränkt | Patall u. a. 2008 |
+| Merkkarte vor neuem Denkfehler | eingeschränkt | Heijltjes u. a. 2014 |
+| Glaube gegen Logik | eingeschränkt | Evans u. a. 1983; Ball 2013 |
+| Wie sicher bist du? | eingeschränkt | Lichtenstein & Fischhoff 1980; Punkteregel: Brier 1950 |
+| Überschlagen mit Bereichen | eingeschränkt | Haran, Moore & Morewedge 2010; die Chip-Fassung ist ungetestet |
+| Häufigkeitsbaum | eingeschränkt | Gigerenzer & Hoffrage 1995; Sedlmeier & Gigerenzer 2001 |
+| Wörter, Aufdecken | eingeschränkt | Webb 2008, 2009; Smith u. a. 2013; Rawson & Dunlosky 2007 |
+| Was ist faul? | eingeschränkt | Erkennen wird geübt, Wirkung im Alltag nicht sicher belegt |
+| Detektiv, Duell, Code | nicht belegt | zur Abwechslung da, ohne Versprechen |
+| Feinheiten | nicht belegt | Treffer bei späteren Wiederholungen zeigt die App unter „Fortschritt“ |
+
+Bewusst weggelassen: Reaktionstests, „Gehirnalter“, IQ-Werte, Bestenlisten.
 
 ## Dateien
 
-- `index.html`: die ganze App (Inhalte, Logik, Oberfläche)
-- `manifest.webmanifest`, `sw.js`, `icon-*.png`: Installation als App und Offline-Betrieb
-- `_werkzeug/icons.py`: erzeugt die Icons neu (`python _werkzeug/icons.py`)
-- `_werkzeug/selftest.js`: prüft alle Generatoren (Anleitung oben in der Datei)
+- `index.html`: die ganze App mit allen Inhalten
+- `sw.js`, `manifest.webmanifest`, `icon-*.png`: Offline-Betrieb und Installation
+- `fonts/`: Barlow und Barlow Semi Condensed (SIL Open Font License, siehe `OFL.txt`)
+- `_werkzeug/selftest.js`: Selbsttest, `node _werkzeug/selftest.js`
+- `_werkzeug/bauen.js`: schreibt die Inhalte aus lokalen Entwurfsdateien in `index.html` und prüft sie
+- `_werkzeug/icons.py`: erzeugt die Symbole neu, `python _werkzeug/icons.py`
+
+Der Selbsttest spielt jede Aufgabe aller Bereiche durch, löst 3.000 Detektiv-Rätsel per Brute Force
+auf Eindeutigkeit, prüft die Planung einer Runde, die Datenübernahme aus älteren Versionen und ob
+jedes Zeichen in den eingebundenen Schriften vorhanden ist.
 
 ## Lokal starten
 
 ```
-python -m http.server 8765
+python -m http.server 8767
 ```
-Dann http://localhost:8765 öffnen.
+
+Dann http://localhost:8767 öffnen.
 
 ## Aufs Handy
 
-Kostenlos über **GitHub Pages**: öffentliches Repo, Pages einschalten, dann auf dem Handy die URL öffnen
-- Android (Chrome): Menü ⋮ → „App installieren“
-- iPhone (Safari): Teilen → „Zum Home-Bildschirm“
+Die App liegt kostenlos auf GitHub Pages. Auf dem Handy die Adresse öffnen, dann:
 
-App Store (99 $/Jahr) und Google Play (25 $ einmalig) kosten Geld und bringen für eine
-Offline-Web-App keinen Vorteil. Für Android ließe sich später kostenlos eine APK bauen (PWABuilder).
+- Android (Chrome): Menü, „App installieren“
+- iPhone (Safari): Teilen, „Zum Home-Bildschirm“
 
-Der Fortschritt liegt im Speicher des Browsers auf dem Gerät. Sichern und umziehen geht unter
-Fortschritt → Daten sichern.
+Der Fortschritt liegt im Speicher des Browsers. Sichern und umziehen geht unter
+Fortschritt, „Daten sichern“.
 
-## Erweitern
+## Ändern
 
-Neue Wörter: eine Zeile `Wort|Bedeutung|Beispielsatz` in `WORDS`. Neue Sprach-Aufgaben in `SPR`
-(`Satz mit ___|richtig|falsch|Erklärung` oder `=besser|schlechter|Erklärung`). Neue Fakten in `FACTS`
-(`W|…|Erklärung` oder `F|…|Erklärung`). Die IDs hängen am Text, deshalb bleibt der Fortschritt erhalten.
-Nach Änderungen den Cache-Namen `C` in `sw.js` hochzählen (`denkpause-v3` …).
+Die Seite selbst lädt das Handy immer zuerst aus dem Netz, Änderungen an `index.html` kommen also
+beim nächsten Öffnen an. Ändern sich Schriften oder Symbole, den Namen `C` in `sw.js` hochzählen
+(`denkpause-v3`, `denkpause-v4`, …), damit der Offline-Speicher neu gefüllt wird.

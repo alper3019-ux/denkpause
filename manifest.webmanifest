@@ -1,14 +1,14 @@
 {
-  "name": "Denkpause – Denken trainieren",
+  "name": "Denkpause",
   "short_name": "Denkpause",
-  "description": "Wortschatz, Sprache, Logik, Entscheiden und Strategie in 20 Minuten am Tag.",
+  "description": "Lernkartei für Wörter, Denkfehler, Logik und Schätzen. Läuft offline, alles bleibt auf dem Gerät.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#11151a",
-  "theme_color": "#11151a",
+  "background_color": "#23303a",
+  "theme_color": "#23303a",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
