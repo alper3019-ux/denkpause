@@ -99,14 +99,27 @@ for (let k = 0; k <= FEHLER.length; k++) {
 }
 for (const f of FEHLER) { reset(); R = mulberry32(n++); const q = merkQ({ id: f }); R = Math.random; chkMC(q, 'Merkkarte ' + f); if (q && MERK[f].o.filter(o => o === MERK[f].l).length !== 1) note('Merkkarte ' + f + ': Lösung nicht genau einmal') }
 
-// 5. Generatoren über alle Stufen
+// 5. Generatoren über alle Stufen: nw = Stoff der Stufe, old = frühere Stufen, '' = alles bis hier
+for (let L = 1; L <= LVN; L++) for (const m of ['nw', 'old', '']) {
+  reset();
+  const gens = [['logik', () => logikQ(L, m)], ['ent', () => entQ(L, m)], ['falle', () => trapQ(L, m)]];
+  for (let i = 0; i < 60; i++) for (const [nm, f] of gens) { R = mulberry32(n++); try { chkMC(f(), nm + L + m) } catch (e) { note(nm + L + m + ': ' + e.message) } R = Math.random }
+}
 for (let L = 1; L <= 5; L++) {
-  reset(); S.lvl.logik = L; S.lvl.ent = L;
-  const gens = [['logik', logikQ], ['ent', entQ], ['ev', () => evQ(L)], ['bayes', () => bayesQ(L)], ['falle', () => trapQ(L)], ['pp', ppQ], ['risk', riskQ], ['coin', coinQ]];
+  reset();
+  const gens = [['ev', () => evQ(L)], ['bayes', () => bayesQ(L)], ['pp', ppQ], ['risk', riskQ], ['coin', coinQ]];
   for (let i = 0; i < 200; i++) for (const [nm, f] of gens) { R = mulberry32(n++); try { chkMC(f(), nm + L) } catch (e) { note(nm + L + ': ' + e.message) } R = Math.random }
+}
+// Jede Stufe, die nicht „gemischt“ heißt, bringt eigenen Stoff
+for (let L = 1; L <= LVN; L++) {
+  const neu = { logik: [...CAT, ...COND, ...DISF].some(f => f.s === L) || (L === 8 && BB.length > 0), falle: TRAPS.some(([, s]) => s === L), ent: LV.ent[L - 1].nw.length > 0 };
+  for (const k in neu) if (!neu[k] && !/gemischt/i.test(LV[k][L - 1].t)) note(k + ' Stufe ' + L + ': kein neuer Stoff');
 }
 reset();
 for (let i = 0; i < 400; i++) { R = mulberry32(n++); const c = calQ(); R = Math.random; if (BAD.test(c.st + c.why) || typeof c.truth !== 'boolean') note('sicher: ' + c.st); if (GLYPH.test(c.st + c.why)) note('sicher Zeichen ' + (c.st + c.why).match(GLYPH)[0] + ': ' + c.st) }
+LV.sicher.forEach((x, i) => { for (let j = 0; j < 60; j++) { R = mulberry32(n++); const c = calQ(x.k || null); R = Math.random;
+  if (BAD.test(c.st + c.why) || typeof c.truth !== 'boolean') note('sicher Stufe ' + (i + 1) + ': ' + c.st);
+  const ks = x.k || []; if (ks.join() === 'fact' && !c.fid || ks.join() === 'mul' && !/ × /.test(c.st) || ks.join() === 'pow' && !/ W an 230 V/.test(c.st)) { note('sicher Stufe ' + (i + 1) + ': falsche Art ' + c.st); break } } });
 if (calPts(50, true) !== 75 || calPts(50, false) !== 75 || calPts(99, true) !== 100) note('calPts');
 
 // 6. Überschlagen
@@ -220,7 +233,8 @@ ren.forEach(([a, b]) => { if (S.cards[a]) note('Migration: alter Name bleibt ' +
 rs.forEach(a => { if (S.cards[a] && !ren.some(([, b]) => b === a)) note('Migration: nicht zurückgesetzt ' + a) });
 if (S.cards['w:gibtsnicht']) note('Migration: Waise bleibt');
 if (!S.cards[WORDS[0].id] || S.cards[WORDS[0].id].b !== 6) note('Migration: Karte verloren');
-if (S.lvl.ent !== 5 || S.lvl.det !== 1) note('Migration: Stufen ' + JSON.stringify(S.lvl));
+if ('lvl' in S || 'ad' in S || Object.keys(S.lv).join() !== LVK.join() || LVK.some(k => S.lv[k] !== 0)) note('Migration: Stufen ' + JSON.stringify(S.lv));
+{ const m2 = migrate({ lv: { logik: 15, ent: -2, det: '3', code: 2.7, foo: 4 } }); if (m2.lv.logik !== 10 || m2.lv.ent !== 0 || m2.lv.det !== 3 || m2.lv.code !== 2 || 'foo' in m2.lv || m2.lv.faul !== 0) note('Migration: Stufen begrenzen ' + JSON.stringify(m2.lv)) }
 if (S.first !== day() - 5) note('Migration: erster Tag');
 if (S.duell.join() !== '1,2' || S.cal.length !== 1) note('Migration: Werte verloren');
 if (S.nw.w !== 0 || !Array.isArray(S.nw.g)) note('Migration: nw');
@@ -237,7 +251,79 @@ if (seq.join() !== '1,2,3,1,2,0,0') note('Leitner ' + seq.join());
 const nbIn = '50 % von 2.500 W an 230 V, 30 Mio. bis 60 Mio., 10 Chips, 2 hoch 10, 3 sind, 5 Minuten', nbOut = nbfix(nbIn).replace(/ /g, '_');
 if (nbOut !== '50_% von 2.500_W an 230_V, 30_Mio. bis 60_Mio., 10_Chips, 2 hoch 10, 3 sind, 5 Minuten') note('Geschützte Leerzeichen: ' + nbOut);
 
-return { fehler: E, aufgaben: n, detektiv: nDet, detMaxMs: tMax, typen: [...types].sort().join(' '), ms: Date.now() - T0, probe: note.sample };
+// 12. Stufen: jede Stufe jedes Bereichs starten, bauen, darstellen, bestehen, verfehlen, abbrechen
+const plain = s => s.replace(/<[^>]*>/g, ' ');
+const chkTxt = (s, src) => { const t = plain(s); if (BAD.test(t)) note(src + ': kaputter Text ' + t.match(/.{0,50}(undefined|NaN|\[object).{0,20}/s)); if (GLYPH.test(t)) note(src + ': verbotenes Zeichen ' + t.match(GLYPH)[0] + ' in ' + t.slice(0, 120)) };
+const lvStat = {};
+for (const k of LVK) {
+  if (!MODS[k]) note('Stufen: Bereich fehlt ' + k);
+  if (!LV[k] || LV[k].length !== LVN) { note('Stufen ' + k + ': nicht ' + LVN + ' Stufen'); continue }
+  for (let L = 1; L <= LVN; L++) {
+    const x = LV[k][L - 1], src = k + ' Stufe ' + L, N = lvN(k), pt = lvPts(k);
+    chkTxt(x.t + ' ' + lvGoal(k, L), src);
+    if (!(x.need > 0) || (pt ? x.need > 100 : x.need > N)) note(src + ': Ziel ' + x.need);
+    reset(); S.lv[k] = L - 1;
+    if (k === 'faul') FEHLER.slice(0, L - 1).forEach(f => S.cards['d:' + f] = { b: 1, due: day() + 1, r: 1 });
+    R = mulberry32(n++); single(k, L); R = Math.random;
+    if (!run || run.lv !== L || run.single !== k) { note(src + ': startet nicht'); run = null; continue }
+    const scored = run.items.filter(it => it.t !== 'fm').length;
+    if (scored !== N) note(src + ': ' + scored + ' gewertete Aufgaben statt ' + N);
+    lvStat[k] = (lvStat[k] || 0) + run.items.length;
+    if (again(run.items[0])) note(src + ': Wiederholung wird in die Stufe eingereiht');
+    for (let i = 0; i < run.items.length; i++) {
+      run.i = i; const it = run.items[i];
+      R = mulberry32(it.seed); let q; try { q = BUILD[it.t](it) } catch (e) { note(src + ' ' + it.t + ': ' + e.message) } R = Math.random;
+      if (!q) { note(src + ': ' + it.t + ' ergibt nichts'); continue }
+      if (q.opts) chkMC(q, src + ' ' + it.t);
+      try { if (q.render) q.render(); else if (q.type === 'cal') renderCal(q, it); else if (q.type === 'ue') renderUe(q, it); else if (q.rev) renderReveal(q, it); else renderMC(q, it) } catch (e) { note(src + ' ' + it.t + ' Darstellung: ' + e.message) }
+      if (BAD.test(app.innerHTML)) note(src + ' ' + it.t + ': kaputtes HTML');
+    }
+    const items0 = run.items.map(it => Object.assign({}, it)); run = null; navReset();
+    const sim = (start, right, all, pts) => {
+      reset(); S.lv[k] = start;
+      run = { single: k, lv: L, len: S.len, items: items0.map(it => Object.assign({}, it, { a: all ? 1 : 0 })), i: 0, res: { x: [right, N] }, ms: 9e4, neu: { w: [], f: '' }, pts };
+      summary(); chkTxt(app.innerHTML, src + ' Ende'); return app.innerHTML;
+    };
+    let h = sim(L - 1, pt ? N : x.need, true, pt ? Array(N).fill(x.need) : []);
+    if (S.lv[k] !== L || !h.includes('Stufe ' + L + ' geschafft')) note(src + ': Bestehen klappt nicht');
+    if (L < LVN && !h.includes('Weiter mit Stufe ' + (L + 1))) note(src + ': kein Weiter zur nächsten Stufe');
+    if (L === LVN && !h.includes('Alle 10 Stufen')) note(src + ': Abschluss fehlt');
+    h = sim(L - 1, pt ? N : x.need - 1, true, pt ? Array(N).fill(x.need - 1) : []);
+    if (S.lv[k] !== L - 1 || !h.includes('Noch nicht geschafft') || !h.includes('Nochmal versuchen')) note(src + ': knapp verfehlt zählt falsch');
+    h = sim(L - 1, N, false, pt ? Array(N).fill(100) : []);
+    if (S.lv[k] !== L - 1 || !h.includes('Runde beendet')) note(src + ': Abbruch zählt als geschafft');
+    sim(LVN, pt ? N : x.need, true, pt ? Array(N).fill(x.need) : []);
+    if (S.lv[k] !== LVN) note(src + ': Wiederholen senkt den Stand');
+  }
+  for (const d of [0, 4, LVN]) { reset(); S.lv[k] = d; try { stufen(k) } catch (e) { note('Übersicht ' + k + ': ' + e.message) } chkTxt(app.innerHTML, 'Übersicht ' + k + ' ' + d);
+    if ((app.innerHTML.match(/class="lvr /g) || []).length !== LVN) note('Übersicht ' + k + ': nicht 10 Zeilen');
+    if (d < LVN && !app.innerHTML.includes('Stufe ' + (d + 1) + ' starten')) note('Übersicht ' + k + ': Startknopf fehlt') }
+}
+// Was ist faul?: höchstens ein neuer Denkfehler am Tag, auch über Stufen
+reset(); nwReset(); S.nw.f = 1;
+if (lvItems('faul', 1) !== null || !lvLock('faul', 1)) note('faul: Sperre für zweiten neuen Denkfehler fehlt');
+single('faul', 1); if (run) { note('faul: gesperrte Stufe startet'); run = null }
+S.cards['d:' + FEHLER[0]] = { b: 1, due: day() + 1, r: 1 };
+if (!lvItems('faul', 1) || lvLock('faul', 1)) note('faul: bekannte Stufe gesperrt');
+if (lvLock('faul', LVN) || lvLock('faul', LVN - 1)) note('faul: gemischte Stufe gesperrt');
+reset(); if (lvItems('faul', 1).filter(x => x.t === 'fm').length !== 1) note('faul: Stufe 1 ohne Merkkarte');
+// Duell: jede Zugregel hat im Startbereich eine Gewinnstellung
+LV.duell.forEach((c, i) => { if (!(c.sk >= 0 && c.sk <= 1)) note('Duell Stufe ' + (i + 1) + ': Gegnerstärke');
+  for (const M of c.M) { const W = []; for (let k = 0; k <= c.r[1]; k++) W[k] = M.some(m => m <= k && !W[k - m]); let w = 0; for (let k = c.r[0]; k <= c.r[1]; k++) if (W[k]) w++; if (!w) note('Duell Stufe ' + (i + 1) + ' ' + M + ': keine Gewinnstellung') } });
+// Code: Gegenprobe-Taktik (jeder Tipp passt zu allen Hinweisen) schafft das Ziel meistens
+const codeStat = [];
+LV.code.forEach((c, i) => {
+  const all = allCodes(c); if (!all.length || c.par > c.max || (!c.rep && c.len > c.dig.length)) { note('Code Stufe ' + (i + 1) + ': Einstellung'); return }
+  const T = all.length > 5000 ? 12 : 40; let ok = 0;
+  for (let t = 0; t < T; t++) { R = mulberry32(n++); const sec = pick(all); let pool = all, g = 0, hit = false;
+    while (g < c.max) { const gs = pick(pool); g++; const f = score(gs, sec); if (f[0] === c.len) { hit = true; break } pool = pool.filter(s => { const u = score(gs, s); return u[0] === f[0] && u[1] === f[1] }) }
+    R = Math.random; if (hit && g <= c.par) ok++ }
+  codeStat.push((i + 1) + ': ' + Math.round(100 * ok / T) + ' %');
+  if (ok / T < .6) note('Code Stufe ' + (i + 1) + ': Gegenprobe-Taktik schafft nur ' + ok + ' von ' + T);
+});
+reset();
+
+return { fehler: E, lvStat, codeStat, aufgaben: n, detektiv: nDet, detMaxMs: tMax, typen: [...types].sort().join(' '), ms: Date.now() - T0, probe: note.sample };
 })()`;
 const r = vm.runInContext(tests, ctx, { filename: 'selftest' });
 
@@ -273,6 +359,8 @@ for (const fam of ['nunito']) {
 
 console.log(`Geprüft: ${r.aufgaben} Aufgaben, ${r.detektiv} Detektiv-Rätsel (langsamstes ${r.detMaxMs} ms), ${r.ms} ms`);
 console.log('Geplante Typen: ' + r.typen);
+console.log('Stufen-Aufgaben gebaut: ' + Object.entries(r.lvStat).map(([k, v]) => k + ' ' + v).join(', '));
+console.log('Code, Anteil rechtzeitig mit Gegenprobe-Taktik je Stufe: ' + r.codeStat.join(', '));
 if (r.probe) console.log('Beispiel 4x3 Stufe 3:\n  ' + r.probe.join('\n  '));
 if (r.fehler.length) { console.log(`\n${r.fehler.length} Fehler:`); r.fehler.forEach(e => console.log('  ' + e)); process.exit(1) }
 console.log('Alles in Ordnung.');

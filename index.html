@@ -71,8 +71,29 @@ h1,h2,h3{font-family:var(--cd);font-weight:800;margin:0}
 .lbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin:0;padding:8px 14px;background:var(--card);border:2px solid var(--edge);border-radius:16px;box-shadow:0 3px 0 var(--edge);color:var(--ink);font:800 16px var(--cd)}
 .lbtn:active{transform:translateY(3px);box-shadow:none}
 .einzeln{margin:20px 16px 0;width:calc(100% - 32px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lvb{display:block;align-self:stretch;height:8px;margin-top:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.lvb i{display:block;height:100%;border-radius:99px;background:var(--prog)}
+.lvh{padding:16px}
+.lvk{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.lvk b{display:block;font:800 20px/1.25 var(--cd)}
+.lvk span{display:block;color:var(--mu);font:600 14px/1.3 var(--cd)}
+.lvh .lvb{margin:0;height:10px}
+.lvs{list-style:none;margin:16px 16px 0;padding:0;display:grid;gap:10px}
+.lvr{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 14px;text-align:left;background:var(--card);border:2px solid var(--edge);border-radius:16px;box-shadow:0 3px 0 var(--edge);color:var(--ink);font:inherit}
+.lvr:active{transform:translateY(3px);box-shadow:none}
+.lvr.cur{background:var(--blue-t);border-color:var(--blue-e);box-shadow:0 3px 0 var(--blue-e)}
+.lvr:disabled{background:var(--soft);border-color:var(--soft);box-shadow:none;transform:none;color:var(--mu)}
+.lvn{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:99px;background:var(--card);border:2px solid var(--edge2);color:var(--mu);font:800 16px/1 var(--cd)}
+.lvr.ok .lvn{background:var(--okb);border-color:var(--oke);color:var(--okc)}
+.lvr.cur .lvn{background:var(--blue);border-color:var(--blue);color:#fff}
+.lvx{flex:1;min-width:0}
+.lvx b{display:block;font:800 16px/1.25 var(--cd)}
+.lvx small{display:block;margin-top:2px;color:var(--mu);font:600 13px/1.35 var(--cd)}
+.lvm{flex:none;text-align:right;color:var(--okc);font:800 13px/1.2 var(--cd)}
+.lvm small{display:block;color:var(--mu);font-weight:600}
 .bot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 16px 0}
-@media (max-width:359px){.bot .lbtn{padding:8px 6px;font-size:15px}.tiles{gap:10px}.tile{padding:12px}.hero{padding:18px 16px 16px}.hr{gap:14px}.ring{width:72px;height:72px}.ring span{width:58px;height:58px;font-size:16px}.hero h2{font-size:19px}}
+@media (max-width:359px){.lvm{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.lvr{position:relative}.bot .lbtn{padding:8px 6px;font-size:15px}.tiles{gap:10px}.tile{padding:12px}.hero{padding:18px 16px 16px}.hr{gap:14px}.ring{width:72px;height:72px}.ring span{width:58px;height:58px;font-size:16px}.hero h2{font-size:19px}}
 .due-line{margin:12px 20px 0;font:700 17px/1.4 var(--cd);text-wrap:pretty}
 .due-line b{color:var(--blue)}
 .note{margin:20px 20px 0;color:var(--mu);font-size:15px}
@@ -172,7 +193,6 @@ h1,h2,h3{font-family:var(--cd);font-weight:800;margin:0}
 .verdict.r{color:var(--okc)}
 #fb.f .verdict{color:var(--noc)}
 .small{font-size:15px;color:var(--mu)}
-.lv{font-weight:700}
 .pts{font:800 20px/28px var(--cd)}
 .src{font-size:14px;color:var(--mu)}
 .sol{margin:0}
@@ -249,6 +269,7 @@ h1,h2,h3{font-family:var(--cd);font-weight:800;margin:0}
 .slot{width:50px;height:58px;border:2px solid var(--edge);border-bottom:3px solid var(--blue);border-radius:12px;display:grid;place-items:center;font:800 26px var(--cd);background:var(--card)}
 .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .keys.k6{grid-template-columns:repeat(6,1fr)}
+.keys.k4{grid-template-columns:repeat(4,1fr)}
 .key{min-height:52px;border:2px solid var(--edge);border-radius:14px;background:var(--card);box-shadow:0 3px 0 var(--edge);font:800 21px var(--cd);color:var(--ink)}
 .key:active:not(:disabled){transform:translateY(3px);box-shadow:none}
 .key:disabled{opacity:.4}
@@ -288,7 +309,7 @@ calc:[{k:"Badsanierung",t:"Elif fragt, ob die alte Zuleitung reicht. Auf dem neu
 {k:"Garage",t:"Mira steckt abends das E-Auto an. Es fehlen noch {a} kWh, und die Wallbox lädt dreiphasig mit {b} A. Wie viele Stunden dauert das, ohne Ladeverluste gerechnet?",w:{"a":[20,60,5,"kWh"],"b":[6,16,2,"A"]},f:(a,b)=>(a / (3 * 230 * b / 1000)),e:"h",r:1,x:"Jedes Ampere bringt bei drei Phasen 3 mal 230 W, also knapp 0,7 kW. {a} kWh geteilt durch {b} mal 0,69 kW ergeben {ergebnis} Stunden.",q:"de.wikipedia.org"}],
 bb:[[["Alle Säugetiere können laufen.","Wale sind Säugetiere."],"Wale können laufen.",1,"Die erste Aussage ist falsch, aber wenn beide stimmten, folgte der Schluss zwingend. Gültig heißt nicht wahr."],[["Alle Vögel haben Federn.","Pinguine haben Federn."],"Pinguine sind Vögel.",0,"Der Schluss stimmt in Wirklichkeit, folgt aber nicht aus den Aussagen: Auch anderes könnte Federn haben."],[["Alle Elektriker kennen das Ohmsche Gesetz.","Lisa kennt das Ohmsche Gesetz."],"Lisa ist Elektrikerin.",0,"Auch Physiklehrerinnen kennen es. Aus „Alle A sind B“ folgt nicht „Jedes B ist A“."],[["Alle Metalle leiten Strom.","Kupfer ist ein Metall."],"Kupfer leitet Strom.",1,"Klassischer Kettenschluss, und weil beide Aussagen stimmen, stimmt hier auch der Schluss."],[["Kein Fisch ist ein Säugetier.","Alle Delfine sind Säugetiere."],"Kein Delfin ist ein Fisch.",1,"Delfine liegen ganz bei den Säugetieren, und laut erster Aussage ist kein Säugetier ein Fisch."],[["Alle teuren Autos sind schnell.","Dieses Auto ist schnell."],"Dieses Auto ist teuer.",0,"Auch billige Autos könnten schnell sein."],[["Wenn jemand Millionär ist, besitzt er ein Haus.","Tom besitzt kein Haus."],"Tom ist kein Millionär.",1,"Rückschluss: Wäre Tom Millionär, hätte er ein Haus. Ob die Regel in Wirklichkeit stimmt, spielt keine Rolle."],[["Alle Pflanzen brauchen Licht.","Pilze brauchen kein Licht."],"Pilze sind keine Pflanzen.",1,"Wären Pilze Pflanzen, bräuchten sie Licht. Gültig und biologisch übrigens auch richtig."],[["Alle Hunde sind Tiere.","Einige Tiere können fliegen."],"Einige Hunde können fliegen.",0,"Die fliegenden Tiere müssen keine Hunde sein."],[["Einige Azubis sind müde.","Alle müden Menschen machen Fehler."],"Einige Azubis machen Fehler.",1,"Die müden Azubis gehören zu den müden Menschen, und die machen laut Aussage alle Fehler."],[["Alle Rosen sind Blumen.","Einige Blumen verwelken schnell."],"Einige Rosen verwelken schnell.",0,"Die schnell welkenden Blumen könnten ganz andere sein, auch wenn der Schluss plausibel klingt."],[["Kein Säugetier legt Eier.","Das Schnabeltier legt Eier."],"Das Schnabeltier ist kein Säugetier.",1,"Schnabeltiere sind Säugetiere und legen Eier. Damit fällt die erste Aussage, an der Form ändert das nichts."],[["Wenn ein Gericht vegan ist, ist kein Fleisch drin.","In Yusufs Obstsalat ist kein Fleisch."],"Yusufs Obstsalat ist vegan.",0,"Kein Fleisch hat auch ein Käsebrot, und vegan ist das nicht. Die Regel schließt nur von vegan auf fleischlos, nicht umgekehrt."],[["Alles aus Stahl geht im Wasser unter.","Das Containerschiff ist aus Stahl."],"Das Containerschiff geht im Wasser unter.",1,"Containerschiffe schwimmen, weil der hohle Rumpf so viel Wasser verdrängt, wie das Schiff wiegt. Wäre die erste Aussage wahr, müsste es sinken."],[["Wenn der Verein am Samstag gewinnt, steigt er auf.","Der Verein verliert am Samstag."],"Der Verein steigt nicht auf.",0,"Die Regel sagt nur, was nach einem Sieg passiert. Verliert die Konkurrenz am selben Tag, kann es trotz Niederlage für den Aufstieg reichen."],[["Wer Deutsch spricht, kommt aus Deutschland.","Noah kommt aus Wien, nicht aus Deutschland."],"Noah spricht kein Deutsch.",1,"Laut erster Aussage kommt jeder, der Deutsch spricht, aus Deutschland, und Noah kommt nicht von dort. Die Form passt, falsch ist die erste Aussage, denn in Wien wird genauso Deutsch gesprochen."],[["Alle Primzahlen über 2 sind ungerade.","Die 7 ist ungerade."],"Die 7 ist eine Primzahl.",0,"Die 9 ist auch ungerade und trotzdem keine Primzahl. Dass die 7 eine ist, stimmt, folgt aber nicht aus diesen zwei Aussagen."],[["Wenn eine Erfindung älter als 100 Jahre ist, benutzt sie heute keiner mehr.","Das Fahrrad ist älter als 100 Jahre."],"Das Fahrrad benutzt heute keiner mehr.",1,"Fahrräder gibt es seit dem 19. Jahrhundert, und gefahren wird damit bis heute. Der Fehler steckt in der Regel, die Form ist in Ordnung."],[["Einige Getränke enthalten Koffein.","Cola ist ein Getränk."],"Cola enthält Koffein.",0,"„Einige“ verrät nicht, welche Getränke gemeint sind. Das Koffein in Cola kennt man von der Zutatenliste, aus den beiden Aussagen folgt es nicht."],[["Kein Metall ist bei Zimmertemperatur flüssig.","Quecksilber ist ein Metall."],"Quecksilber ist bei Zimmertemperatur nicht flüssig.",1,"Quecksilber ist bei Zimmertemperatur flüssig, so kennt man es aus alten Fieberthermometern. Die erste Aussage ist also falsch, aus beiden zusammen folgt der Schluss aber zwingend."],[["Einige Studierende jobben nebenbei.","Einige, die nebenbei jobben, kellnern."],"Einige Studierende kellnern.",0,"Wer kellnert, könnte zu den Jobbern gehören, die gar nicht studieren."]],
 facts:["W|Der Rhein ist länger als die Elbe.|Rhein ca. 1.230 km, Elbe ca. 1.090 km.","F|Die Zugspitze ist höher als 3.000 m.|Sie ist 2.962 m hoch.","W|Berlin hat mehr Einwohner als Hamburg.|Berlin ca. 3,7 Mio., Hamburg ca. 1,9 Mio.","W|Sonnenlicht braucht bis zur Erde etwa 8 Minuten.|Rund 8 Minuten und 20 Sekunden.","W|Der Mond ist größer als der Zwergplanet Pluto.|Mond ca. 3.470 km Durchmesser, Pluto ca. 2.380 km.","W|Ein Oktopus hat drei Herzen.|Zwei pumpen Blut durch die Kiemen, eins durch den Körper.","W|Kupfer leitet Strom besser als Aluminium.|Etwa 1,6-mal so gut, Aluminium ist dafür leichter.","W|Silber leitet Strom noch besser als Kupfer.|Silber ist der beste metallische Leiter, aber teuer.","F|Gold leitet Strom besser als Kupfer.|Gold leitet schlechter; man nutzt es für Kontakte, weil es nicht korrodiert.","F|Die Netzfrequenz in Deutschland beträgt 60 Hz.|In Europa sind es 50 Hz, in den USA 60 Hz.","F|In den USA liegt die normale Steckdosenspannung bei 230 V.|Dort sind es meist 120 V.","W|Auf der Zugspitze kocht Wasser unter 100 °C.|Wegen des geringeren Luftdrucks schon bei etwa 90 °C.","W|Die Müritz ist der größte See, der ganz in Deutschland liegt.|Der Bodensee ist größer, gehört aber auch zu Österreich und der Schweiz.","F|Australien ist flächenmäßig größer als Europa.|Australien ca. 7,7 Mio. km², Europa ca. 10 Mio. km².","F|Der Mount Everest ist höher als 9.000 m.|Er ist 8.849 m hoch.","W|Der Äquator ist ungefähr 40.000 km lang.|Genauer: rund 40.075 km.","F|Die Chinesische Mauer ist vom Mond aus mit bloßem Auge zu sehen.|Dafür ist sie viel zu schmal; das ist ein verbreiteter Mythos.","F|Menschen nutzen nur 10 % ihres Gehirns.|Bildgebung zeigt, dass praktisch alle Bereiche genutzt werden.","F|Goldfische haben ein Gedächtnis von nur wenigen Sekunden.|In Versuchen merkten sie sich Dinge über Monate.","W|Bananen sind botanisch gesehen Beeren.|Erdbeeren dagegen nicht.","F|Erdbeeren sind botanisch gesehen Beeren.|Sie sind Sammelnussfrüchte; die „Kerne“ außen sind die eigentlichen Früchte.","W|Eine Drehung der Venus um ihre Achse dauert länger als ein Venusjahr.|Die Drehung dauert ca. 243 Erdtage, ein Umlauf um die Sonne ca. 225. Von Sonnenaufgang zu Sonnenaufgang vergehen dort aber nur ca. 117 Erdtage.","W|Haie gab es schon, bevor es Bäume gab.|Haie gibt es seit über 400 Mio. Jahren, Bäume seit etwa 385 Mio. Jahren.","W|Kleopatra lebte zeitlich näher an der Mondlandung als am Bau der Cheops-Pyramide.|Pyramide ca. 2560 v. Chr., Kleopatra ca. 69 bis 30 v. Chr., Mondlandung 1969.","F|Deutschland hat mehr als 100 Millionen Einwohner.|Es sind rund 84 Millionen.","W|Ein erwachsener Mensch hat etwa 206 Knochen.|Babys haben mehr, viele davon wachsen später zusammen.","W|Schall breitet sich in Wasser schneller aus als in Luft.|In Wasser ca. 1.480 m/s, in Luft ca. 343 m/s.","W|Ein Blitz ist heißer als die Oberfläche der Sonne.|Blitzkanal bis ca. 30.000 °C, Sonnenoberfläche ca. 5.500 °C.","F|Eis ist schwerer als die gleiche Menge flüssiges Wasser.|Eis hat eine geringere Dichte, deshalb schwimmt es.","W|Die Erde ist der Sonne im Januar näher als im Juli.|Der sonnennächste Punkt liegt Anfang Januar.","F|Die Jahreszeiten entstehen durch den wechselnden Abstand zur Sonne.|Ursache ist die Neigung der Erdachse.","W|Mit 1 kWh kann eine 100-W-Lampe 10 Stunden leuchten.|100 W × 10 h = 1.000 Wh = 1 kWh.","F|Verdoppelt man die Spannung bei gleichem Widerstand, halbiert sich der Strom.|Nach I = U ÷ R verdoppelt sich der Strom.","F|Ein 2.000-W-Wasserkocher an 230 V zieht mehr als 10 A.|I = P ÷ U = 2.000 ÷ 230, also etwa 8,7 A.","W|Licht legt pro Sekunde rund 300.000 km zurück.|Genauer: 299.792 km im Vakuum.","F|Napoleon war für seine Zeit außergewöhnlich klein.|Mit etwa 1,69 m war er eher durchschnittlich; der Mythos stammt u. a. aus britischer Propaganda.","F|Wikinger trugen Helme mit Hörnern.|Dafür gibt es keine Belege; das Bild stammt aus Kostümen des 19. Jahrhunderts.","W|Die Berliner Mauer fiel 1989.|Am 9. November 1989.","W|Das Grundgesetz trat 1949 in Kraft.|Im Mai 1949.","W|Ein Marathon ist länger als 42 km.|Er ist genau 42,195 km lang.","F|Pi ist größer als 3,15.|Pi ist etwa 3,14159.","F|Die Wurzel aus 2 ist größer als 1,5.|Die Wurzel aus 2 ist etwa 1,414.","W|2 hoch 10 ist größer als 1.000.|2 hoch 10 ist 1.024.","W|In einer Gruppe von 23 Personen haben mit über 50 % Wahrscheinlichkeit zwei am selben Tag Geburtstag.|Das Geburtstagsparadox: Bei 23 Personen sind es ca. 51 %.","W|Elefanten können nicht springen.|Erwachsene Elefanten haben nie alle vier Füße gleichzeitig in der Luft.","W|Richtig gelagerter Honig verdirbt praktisch nicht.|Wenig Wasser und viel Zucker lassen kaum Keime wachsen.","W|Sauerstoff ist das häufigste Element in der Erdkruste.|Etwa 46 % der Masse, vor allem in Gestein gebunden.","W|Die Luft besteht zu mehr als drei Vierteln aus Stickstoff.|Ca. 78 % Stickstoff, 21 % Sauerstoff.","W|Der Kölner Dom ist höher als 150 m.|Er ist ca. 157 m hoch.","F|Der Berliner Fernsehturm ist höher als 400 m.|Er ist 368 m hoch.","W|Der Eiffelturm ist höher als 300 m.|Mit Antennen ca. 330 m.","W|Die Donau fließt durch zehn Länder oder an deren Grenze entlang.|Deutschland, Österreich, Slowakei, Ungarn, Kroatien, Serbien, Rumänien, Bulgarien, Moldau und Ukraine. In manchen davon bildet sie nur die Grenze.","W|Jupiter hat mehr Masse als alle anderen Planeten zusammen.|Etwa das 2,5-Fache.","W|Ein Jahr auf dem Mars ist länger als ein Erdenjahr.|Etwa 687 Erdtage.","F|Glas ist eine sehr langsam fließende Flüssigkeit, darum sind alte Fenster unten dicker.|Die alten Scheiben waren schon bei der Herstellung ungleichmäßig dick.","F|Die Durchschnittstemperatur der Erde liegt über 20 °C.|Sie liegt bei etwa 15 °C.","W|Wasserstoff ist das häufigste Element im Universum.|Rund drei Viertel der normalen Materie.","W|Ein Fehlerstromschutzschalter für Steckdosen löst typischerweise bei 30 mA aus.|30 mA Bemessungsfehlerstrom gilt als Personenschutz.","F|Ein Leitungsschutzschalter B16 schaltet bei 17 A sofort ab.|Bei leichter Überlast löst er erst verzögert oder gar nicht aus; sofort erst ab dem 3- bis 5-fachen Nennstrom.","W|Ein Liter Wasser wiegt ungefähr ein Kilogramm.|Am dichtesten ist Wasser bei 4 °C.","F|In einer Reihenschaltung fließt durch jeden Widerstand ein anderer Strom.|In der Reihenschaltung fließt überall derselbe Strom; die Spannung teilt sich auf.","W|In einer Parallelschaltung liegt an jedem Zweig dieselbe Spannung.|Die Spannung ist gleich, der Strom teilt sich auf.","F|Fledermäuse sind blind.|Alle Fledermausarten können sehen; viele orientieren sich zusätzlich per Echo.","W|Die Titanic sank im Jahr 1912.|Am 15. April 1912.","F|Ein Stier wird durch die rote Farbe des Tuchs wütend.|Rinder sehen Rot kaum; es ist die Bewegung des Tuchs."],
-warum:{"einleitung":"Hier steht zu jedem Baustein, was Studien zeigen und wie sicher das ist, gemessen fast immer an Studierenden oder Schülern.","zeilen":[{"baustein":"Abrufen statt nur Lesen","urteil":"belegt","text":"Etwas aus dem Kopf hervorzuholen hält länger als erneutes Lesen, zumindest wenn man eine Woche später nachprüft (Roediger & Karpicke 2006). Der Vorteil überträgt sich vor allem auf ähnliche Aufgaben, und bei komplexem Stoff ist er umstritten."},{"baustein":"Verteilt wiederholen","urteil":"eingeschränkt","text":"Verteiltes Üben schlägt Pauken, und der beste Abstand hängt davon ab, wie lange man etwas behalten will (Cepeda u. a. 2006). Die Abstände der App von 1 bis 90 Tagen wurden so nie getestet und sind eine Startannahme."},{"baustein":"Mischen","urteil":"eingeschränkt","text":"Gemischtes Üben bringt im Schnitt einen mittleren Vorteil, bei Wörtern dagegen einen Nachteil (Brunmair & Richter 2019). Deshalb mischt die App die Denkaufgaben und übt Wörter am Stück; Denkaufgaben wie diese wurden dort nicht eigens ausgewertet."},{"baustein":"Schwierigkeit passt sich an","urteil":"eingeschränkt","text":"Die „85-%-Regel“ für die Schwierigkeit stammt aus einem Computermodell, nicht aus Versuchen mit Menschen (Wilson u. a. 2019). Die App nutzt sie als Faustregel, damit die Aufgaben meist machbar und nicht zu leicht sind."},{"baustein":"Kein Gehirntraining","urteil":"belegt","text":"Übungsspiele machen vor allem im geübten Spiel besser und kaum darüber hinaus (Simons u. a. 2016; Sala & Gobet 2017). Die App verspricht deshalb nicht, dass du klüger wirst, sie übt Wörter, Schlussformen und das Erkennen von Denkfehlern."},{"baustein":"Länge selbst wählen","urteil":"eingeschränkt","text":"Wählen zu dürfen stärkte in Versuchen die Motivation, am meisten bei zwei bis vier Möglichkeiten, bei Erwachsenen schwächer als bei Kindern (Patall u. a. 2008). Dranbleiben über Wochen wurde nicht gemessen."},{"baustein":"Was ist faul?","urteil":"eingeschränkt","text":"Übt, acht häufige Denkfehler beim Namen zu erkennen. Ob man dadurch im Alltag treffsicherer wird, ist nicht sicher belegt."},{"baustein":"Merkkarte vor einem neuen Denkfehler","urteil":"eingeschränkt","text":"Eine Erklärung vor dem Üben half gegen genau den erklärten Urteilsfehler, Üben ohne Erklärung kaum (Heijltjes u. a. 2014). Getestet wurde mit Studierenden an klassischen Denkaufgaben statt an Alltagsargumenten, gemessen höchstens drei Wochen später."},{"baustein":"Glaube gegen Logik","urteil":"eingeschränkt","text":"Klingt ein Schluss glaubwürdig, hält man ihn leicht für gültig, auch wenn er es nicht ist (Evans u. a. 1983). In einer kleinen Laborstudie wurde der Fehler mit Rückmeldung seltener als mit bloßem Üben (Ball 2013), für neue Aufgaben ist das offen."},{"baustein":"Detektiv-Rätsel","urteil":"nicht belegt","text":"Zu Logikrätseln dieser Art fand eine begrenzte Suche keine Studie; am nächsten kommt eine Untersuchung zu einer Denk-App (Cortes u. a. 2023). Das Rätsel ist zur Abwechslung da und übt Schließen aus Hinweisen, ein Nutzen darüber hinaus ist nicht belegt."},{"baustein":"Strategie (Duell, Code)","urteil":"eingeschränkt","text":"Schüler mit Schachunterricht schnitten in der Schule etwas besser ab, doch keine Studie hatte die Vergleichsgruppen, die zeigen könnten, dass es am Schach lag (Sala & Gobet 2016). Duell und Code sind deshalb zur Abwechslung da, ohne Versprechen."},{"baustein":"Wie sicher bist du?","urteil":"eingeschränkt","text":"Den größten Fortschritt beim Einschätzen der eigenen Sicherheit brachte schon die erste Übungssitzung, und er übertrug sich nur auf manche ähnliche Aufgaben (Lichtenstein & Fischhoff 1980). Dass die Punkteregel ehrliche Angaben belohnt, ist mathematisch gezeigt (Brier 1950; Gneiting & Raftery 2007)."},{"baustein":"Überschlagen","urteil":"eingeschränkt","text":"Wer Wahrscheinlichkeit auf feste Bereiche verteilt, schätzt seine Sicherheit treffender ein als mit einer frei gewählten Spanne (Haran, Moore & Morewedge 2010). Die Fassung mit 10 Chips auf 5 Bereichen wurde nie getestet, und dass man danach auch ohne Bereiche besser schätzt, ist nur schwach und kurzfristig gezeigt."},{"baustein":"Wahrscheinlichkeit in Stückzahlen","urteil":"eingeschränkt","text":"Mit Stückzahlen wie „9 von 108“ wurde etwa jede zweite Bayes-Aufgabe gelöst, mit Prozentangaben nur 16 bis 28 % (Gigerenzer & Hoffrage 1995). Wer in einem Training die Häufigkeiten selbst in einen Baum einträgt, löst solche Aufgaben danach deutlich öfter, auch Wochen später, gezeigt an kleinen Gruppen (Sedlmeier & Gigerenzer 2001)."},{"baustein":"Wörter","urteil":"eingeschränkt","text":"Bei Fremdsprachen bringt die Richtung von der Bedeutung zum Wort mehr für Schreibweise und Gebrauch (Webb 2009), und aussagekräftige Beispielsätze helfen beim Verstehen der Bedeutung mehr als vage (Webb 2008). Studien mit Erwachsenen, die Wörter ihrer Muttersprache lernen, wurden nicht gefunden."},{"baustein":"Aufdecken statt Ankreuzen","urteil":"eingeschränkt","text":"Ist die Antwort ein einzelnes Wort, wirkt stilles Abrufen im Kopf etwa so gut wie Hinschreiben (Smith u. a. 2013). Bei Definitionen bewerteten sich Lernende aber zu großzügig (Rawson & Dunlosky 2007), deshalb wird jede dritte Wiederholung weiter angekreuzt."},{"baustein":"Feinheiten (Wortpaare)","urteil":"nicht belegt","text":"Eine Studie dazu, ob das Unterscheiden solcher Wortpaare hilft, wurde nicht gefunden; belegt ist nur, dass ähnliche Wörter öfter verwechselt werden (Nakata & Suzuki 2019). Die App zählt deine Treffer bei späteren Wiederholungen, so siehst du, ob es bei dir etwas bringt."}]},
+warum:{"einleitung":"Hier steht zu jedem Baustein, was Studien zeigen und wie sicher das ist, gemessen fast immer an Studierenden oder Schülern.","zeilen":[{"baustein":"Abrufen statt nur Lesen","urteil":"belegt","text":"Etwas aus dem Kopf hervorzuholen hält länger als erneutes Lesen, zumindest wenn man eine Woche später nachprüft (Roediger & Karpicke 2006). Der Vorteil überträgt sich vor allem auf ähnliche Aufgaben, und bei komplexem Stoff ist er umstritten."},{"baustein":"Verteilt wiederholen","urteil":"eingeschränkt","text":"Verteiltes Üben schlägt Pauken, und der beste Abstand hängt davon ab, wie lange man etwas behalten will (Cepeda u. a. 2006). Die Abstände der App von 1 bis 90 Tagen wurden so nie getestet und sind eine Startannahme."},{"baustein":"Mischen","urteil":"eingeschränkt","text":"Gemischtes Üben bringt im Schnitt einen mittleren Vorteil, bei Wörtern dagegen einen Nachteil (Brunmair & Richter 2019). Deshalb mischt die App die Denkaufgaben und übt Wörter am Stück; Denkaufgaben wie diese wurden dort nicht eigens ausgewertet."},{"baustein":"Stufen mit festem Ziel","urteil":"eingeschränkt","text":"Die meisten Stufen verlangen 8 von 10 richtig. Das liegt nahe an der „85-%-Regel“, die aus einem Computermodell stammt, nicht aus Versuchen mit Menschen (Wilson u. a. 2019). Die App nutzt sie als Faustregel, damit die Aufgaben meist machbar und nicht zu leicht sind."},{"baustein":"Kein Gehirntraining","urteil":"belegt","text":"Übungsspiele machen vor allem im geübten Spiel besser und kaum darüber hinaus (Simons u. a. 2016; Sala & Gobet 2017). Die App verspricht deshalb nicht, dass du klüger wirst, sie übt Wörter, Schlussformen und das Erkennen von Denkfehlern."},{"baustein":"Länge selbst wählen","urteil":"eingeschränkt","text":"Wählen zu dürfen stärkte in Versuchen die Motivation, am meisten bei zwei bis vier Möglichkeiten, bei Erwachsenen schwächer als bei Kindern (Patall u. a. 2008). Dranbleiben über Wochen wurde nicht gemessen."},{"baustein":"Was ist faul?","urteil":"eingeschränkt","text":"Übt, acht häufige Denkfehler beim Namen zu erkennen. Ob man dadurch im Alltag treffsicherer wird, ist nicht sicher belegt."},{"baustein":"Merkkarte vor einem neuen Denkfehler","urteil":"eingeschränkt","text":"Eine Erklärung vor dem Üben half gegen genau den erklärten Urteilsfehler, Üben ohne Erklärung kaum (Heijltjes u. a. 2014). Getestet wurde mit Studierenden an klassischen Denkaufgaben statt an Alltagsargumenten, gemessen höchstens drei Wochen später."},{"baustein":"Glaube gegen Logik","urteil":"eingeschränkt","text":"Klingt ein Schluss glaubwürdig, hält man ihn leicht für gültig, auch wenn er es nicht ist (Evans u. a. 1983). In einer kleinen Laborstudie wurde der Fehler mit Rückmeldung seltener als mit bloßem Üben (Ball 2013), für neue Aufgaben ist das offen."},{"baustein":"Detektiv-Rätsel","urteil":"nicht belegt","text":"Zu Logikrätseln dieser Art fand eine begrenzte Suche keine Studie; am nächsten kommt eine Untersuchung zu einer Denk-App (Cortes u. a. 2023). Das Rätsel ist zur Abwechslung da und übt Schließen aus Hinweisen, ein Nutzen darüber hinaus ist nicht belegt."},{"baustein":"Strategie (Duell, Code)","urteil":"eingeschränkt","text":"Schüler mit Schachunterricht schnitten in der Schule etwas besser ab, doch keine Studie hatte die Vergleichsgruppen, die zeigen könnten, dass es am Schach lag (Sala & Gobet 2016). Duell und Code sind deshalb zur Abwechslung da, ohne Versprechen."},{"baustein":"Wie sicher bist du?","urteil":"eingeschränkt","text":"Den größten Fortschritt beim Einschätzen der eigenen Sicherheit brachte schon die erste Übungssitzung, und er übertrug sich nur auf manche ähnliche Aufgaben (Lichtenstein & Fischhoff 1980). Dass die Punkteregel ehrliche Angaben belohnt, ist mathematisch gezeigt (Brier 1950; Gneiting & Raftery 2007)."},{"baustein":"Überschlagen","urteil":"eingeschränkt","text":"Wer Wahrscheinlichkeit auf feste Bereiche verteilt, schätzt seine Sicherheit treffender ein als mit einer frei gewählten Spanne (Haran, Moore & Morewedge 2010). Die Fassung mit 10 Chips auf 5 Bereichen wurde nie getestet, und dass man danach auch ohne Bereiche besser schätzt, ist nur schwach und kurzfristig gezeigt."},{"baustein":"Wahrscheinlichkeit in Stückzahlen","urteil":"eingeschränkt","text":"Mit Stückzahlen wie „9 von 108“ wurde etwa jede zweite Bayes-Aufgabe gelöst, mit Prozentangaben nur 16 bis 28 % (Gigerenzer & Hoffrage 1995). Wer in einem Training die Häufigkeiten selbst in einen Baum einträgt, löst solche Aufgaben danach deutlich öfter, auch Wochen später, gezeigt an kleinen Gruppen (Sedlmeier & Gigerenzer 2001)."},{"baustein":"Wörter","urteil":"eingeschränkt","text":"Bei Fremdsprachen bringt die Richtung von der Bedeutung zum Wort mehr für Schreibweise und Gebrauch (Webb 2009), und aussagekräftige Beispielsätze helfen beim Verstehen der Bedeutung mehr als vage (Webb 2008). Studien mit Erwachsenen, die Wörter ihrer Muttersprache lernen, wurden nicht gefunden."},{"baustein":"Aufdecken statt Ankreuzen","urteil":"eingeschränkt","text":"Ist die Antwort ein einzelnes Wort, wirkt stilles Abrufen im Kopf etwa so gut wie Hinschreiben (Smith u. a. 2013). Bei Definitionen bewerteten sich Lernende aber zu großzügig (Rawson & Dunlosky 2007), deshalb wird jede dritte Wiederholung weiter angekreuzt."},{"baustein":"Feinheiten (Wortpaare)","urteil":"nicht belegt","text":"Eine Studie dazu, ob das Unterscheiden solcher Wortpaare hilft, wurde nicht gefunden; belegt ist nur, dass ähnliche Wörter öfter verwechselt werden (Nakata & Suzuki 2019). Die App zählt deine Treffer bei späteren Wiederholungen, so siehst du, ob es bei dir etwas bringt."}]},
 migrate:{"rename":{"s:Die Aufgabe ist nur ___ leicht – in Wahr":"s:Die Aufgabe ist nur ___ leicht. In Wahrh","s:Die Entscheidung ist ___ – daran ändert ":"s:Die Entscheidung ist ___. Daran ändert s","s:Der Netzbetreiber ___ die Preise.":"s:Der Stromanbieter ___ zum Januar seine T","s:Im Protokoll stand ein falscher Wert – w":"s:Im Protokoll stand ein falscher Wert. Wi","s:Wir gehen ___ vor: Schritt für Schritt n":"s:Beim Kellerausmisten gehen wir diesmal _","s:Kannst du bitte bis Montag die Teile bes":"s:Kannst du bitte bis Montag die Trikots b"},"reset":["s:Er ist ___ krank – jedenfalls hat er sic","s:Das spricht ___ jede Vernunft.","s:Die neue Methode erreicht dasselbe mit h","s:Die Maßnahme hat das Problem wirklich ge","s:Er hat ___ Kollegen beim Umzug geholfen.","s:Das ist ein ___ Problem – es steckt im g","s:Der Raum war nur ___ beleuchtet.","s:Die Schraube an Klemme 4 war locker – bi","s:Es ist wahrscheinlich, dass der Termin h","s:Die Anlage fiel um 14:05 Uhr aus, weil d"]}
 };
 /*DATA:END*/
@@ -326,7 +347,6 @@ const IC={x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),ok:sv('<path d="M4.5 12.5l5 5
  minus:sv('<path d="M6 12h12"/>'),back:sv('<path d="M15 5l-7 7 7 7"/>'),undo:sv('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>',18),
  cross:sv('<path d="M7 7l10 10M17 7L7 17"/>',20),check:sv('<path d="M5 12.5l4.5 4.5L19 7"/>',24)};
 const PEG=f=>`<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="4.4" ${f?'fill="currentColor"':'fill="none" stroke="currentColor" stroke-width="1.6"'}/></svg>`;
-const lvMsg=m=>m?`<p class="lv">${m}</p>`:'';
 
 /* ================= Inhalte ================= */
 const FEHLER=['Strohmann','Schwarz-Weiß','Angriff auf die Person','Dammbruch','Scheinursache','Einzelfall als Regel','Falsche Autorität','Alle machen das'];
@@ -375,7 +395,9 @@ const BLOCKN={w:'Wörter',d:'Denken',e:'Einschätzen',s:'Spiel'};
 
 /* ================= Speicher ================= */
 const KEY='denkpause.v1';
-const fresh=()=>({v:2,cards:{},lvl:{logik:1,ent:1,duell:1,code:1,det:1},ad:{},log:[],cal:[],days:[],nw:{d:0,w:0,s:0,f:0,g:[]},fs:{},seen:{},code:[],duell:[0,0],
+/* Stufen: jeder Bereich außer Wörtern und Feinheiten hat LVN Stufen; S.lv zählt die geschafften. */
+const LVK=['logik','falle','faul','ent','sicher','ueber','det','duell','code'],LVN=10;
+const fresh=()=>({v:2,cards:{},lv:Object.fromEntries(LVK.map(k=>[k,0])),log:[],cal:[],days:[],nw:{d:0,w:0,s:0,f:0,g:[]},fs:{},seen:{},code:[],duell:[0,0],
  faul:{faulN:0,faulErkannt:0,nameRichtig:0,sauberN:0,sauberRichtig:0},ue:[],det:{solved:0,shown:0},len:'n',run:null,tm:{},scale:{k:1,n:1,l:1},
  lastBackup:0,hint:{ios:0},rot:{spiel:0},fr:[],first:day()});
 const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
@@ -397,7 +419,8 @@ function migrate(o){
  }
  for(const id in f.cards){const c=f.cards[id];if(!isObj(c)||typeof c.b!=='number'||(/^[wsd]:/.test(id)&&!CARD[id]))delete f.cards[id];else c.b=Math.max(0,Math.min(6,c.b|0))}
  if(!Array.isArray(f.nw.g))f.nw.g=[];
- for(const k of['logik','ent','duell','code','det'])f.lvl[k]=Math.min(5,Math.max(1,+f.lvl[k]||1));
+ for(const k in f.lv)if(!LVK.includes(k))delete f.lv[k];
+ for(const k of LVK)f.lv[k]=Math.min(LVN,Math.max(0,(+f.lv[k])|0));
  if(!['k','n','l'].includes(f.len))f.len='n';
  if(f.run&&(!Array.isArray(f.run.items)||f.run.d!==day()))f.run=null;
  return f;
@@ -418,9 +441,63 @@ if(navigator.storage&&navigator.storage.persisted)navigator.storage.persisted().
 /* ================= Zählen und Anpassen ================= */
 function rec(mod,ok){const d=day();S.log.push([d,mod,ok?1:0]);if(S.log.length>5000)S.log.splice(0,S.log.length-5000);
  if(!S.days.includes(d)&&S.log.filter(l=>l[0]===d).length>=5)S.days.push(d);save()}
-/* Schwierigkeit: Faustregel, meist machbar und nicht trivial (Zielbereich etwa 75 bis 87 % richtig) */
-function adapt(k,ok){const a=S.ad[k]=S.ad[k]||[];a.push(ok?1:0);let msg='';if(a.length>=8){const s=a.reduce((x,y)=>x+y,0),o=S.lvl[k];if(s>=7&&o<5)S.lvl[k]=o+1;else if(s<=5&&o>1)S.lvl[k]=o-1;S.ad[k]=[];
- if(S.lvl[k]>o)msg=`Stufe ${S.lvl[k]}: ab jetzt etwas kniffliger.`;else if(S.lvl[k]<o)msg=`Zurück auf Stufe ${S.lvl[k]}.`}save();return msg}
+/* ================= Stufen =================
+ Jede Stufe hat ein festes Ziel, meist 8 von 10 richtig (nahe der Faustregel „meist machbar, nicht trivial“).
+ Geschafft bleibt geschafft. Die tägliche Runde nimmt jeweils den Stand der freien Stufen. */
+const lvT=a=>a.map(([t,need,x])=>Object.assign({t,need},x||{}));
+const LV={
+ logik:lvT([['Kettenschluss und Umkehrung',8],['Wenn-dann: direkter Schluss',8],['Wenn-dann: Rückschluss',8],['Oberbegriff und Teil-Kette',8],['Entweder-oder',8],['Ausschluss',8],['Einige und keine',8],['Glaube gegen Logik',8],['Lange Ketten',9],['Alles gemischt',9]]),
+ falle:lvT([['Preis-Falle',8],['Maschinen-Falle',8],['Wachstums-Falle',8],['Prozent rauf und runter',8],['Gemischt',9],['Durchschnittstempo',8],['Ungleiche Prozente',8],['Maschinen und Teile',8],['Viertel und Achtel',8],['Alles gemischt',9]]),
+ faul:lvT([...FEHLER.map(f=>[f,8]),['Faul oder sauber?',8],['Alles gemischt',9]]),
+ ent:lvT([['Sicher oder Chance',8,{nw:['ev1']}],['Chance mit Verlust',8,{nw:['ev2']}],['Treffer oder Fehlalarm',8,{nw:['bT']}],['Prozentpunkte und Zufall',8,{nw:['pp','coin']}],['Relatives Risiko',8,{nw:['risk']}],
+  ['Zwei Chancen vergleichen',8,{nw:['ev3']}],['Fehlalarm ohne Baum',8,{nw:['bP']}],['Wahrscheinlichkeit gemischt',8,{nw:['bT','bP','coin','risk']}],['Geld gemischt',8,{nw:['ev1','ev2','ev3','pp']}],['Alles gemischt',9,{nw:['ev1','ev2','ev3','bT','bP','pp','risk','coin']}]]),
+ sicher:lvT([['Wissen',76,{k:['fact']}],['Kopfrechnen',76,{k:['mul']}],['Strom und Leistung',76,{k:['pow']}],['Gemischt',78],['Wissen, genauer',80,{k:['fact']}],['Kopfrechnen, genauer',80,{k:['mul']}],['Gemischt, genauer',81],['Wissen, sehr genau',82,{k:['fact']}],['Gemischt, sehr genau',83],['Alles, höchstes Ziel',85]]),
+ ueber:lvT([['Rechnen mit Angaben',64,{u:'c'}],['Mengen schätzen',62,{u:'m'}],['Gemischt',64],['Rechnen, genauer',68,{u:'c'}],['Mengen, genauer',65,{u:'m'}],['Gemischt, genauer',67],['Rechnen, sehr genau',72,{u:'c'}],['Mengen, sehr genau',68,{u:'m'}],['Gemischt, sehr genau',71],['Alles, höchstes Ziel',74]]),
+ det:lvT([['3 Leute, 2 Merkmale',2,{P:3,C:2,W:1}],['3 Leute, 2 Merkmale, verknüpft',2,{P:3,C:2,W:2}],['3 Leute, 2 Merkmale, entweder-oder',2,{P:3,C:2,W:3}],['3 Leute, 3 Merkmale',2,{P:3,C:3,W:2}],['3 Leute, 3 Merkmale, entweder-oder',2,{P:3,C:3,W:3}],
+  ['3 Leute, 3 Merkmale, wenig Direktes',2,{P:3,C:3,W:4}],['4 Leute, 3 Merkmale',2,{P:4,C:3,W:3}],['4 Leute, 3 Merkmale, wenig Direktes',2,{P:4,C:3,W:4}],['4 Leute, 3 Merkmale, kaum Direktes',2,{P:4,C:3,W:5}],['4 Leute, 3 Merkmale, alle drei',3,{P:4,C:3,W:5}]]),
+ duell:lvT([['Nimm 1 bis 3',2,{M:[[1,2,3]],r:[9,13],sk:.45}],['Nimm 1 bis 3, mehr Steine',2,{M:[[1,2,3]],r:[13,19],sk:.7}],['Andere Zugzahlen',2,{M:[[1,2,3,4],[1,2]],r:[13,19],sk:.8}],['Gegner spielt sicher',2,{M:[[1,2,3],[1,2,3,4],[1,2]],r:[15,23],sk:1}],
+  ['Lücken in den Zügen',2,{M:[[1,3,4],[1,2,4]],r:[15,23],sk:.9}],['Lücken, Gegner spielt sicher',2,{M:[[1,3,4],[1,2,4],[1,2,5]],r:[18,28],sk:1}],['Neue Zugzahlen',2,{M:[[2,3,5],[1,4,5]],r:[18,28],sk:1}],['Neue Zugzahlen, mehr Steine',2,{M:[[2,3,5],[1,4,5],[1,3,4]],r:[20,32],sk:1}],
+  ['Große Sprünge',2,{M:[[2,3,7],[1,5,6]],r:[20,32],sk:1}],['Alles gemischt, alle drei',3,{M:[[2,3,7],[1,5,6],[3,4,5],[2,5,6]],r:[24,40],sk:1}]]),
+ code:lvT([['3 Ziffern aus 1 bis 5',2,{len:3,dig:'12345',rep:0,max:8,par:5}],['3 Ziffern aus 1 bis 6',2,{len:3,dig:'123456',rep:0,max:8,par:5}],['3 Ziffern, doppelte erlaubt',2,{len:3,dig:'123456',rep:1,max:9,par:6}],['4 Ziffern aus 1 bis 6',2,{len:4,dig:'123456',rep:0,max:9,par:6}],
+  ['4 Ziffern aus 1 bis 8',2,{len:4,dig:'12345678',rep:0,max:10,par:7}],['4 Ziffern aus 0 bis 9',2,{len:4,dig:'0123456789',rep:0,max:10,par:7}],['4 Ziffern, doppelte erlaubt',2,{len:4,dig:'123456',rep:1,max:10,par:7}],['4 aus 1 bis 8, doppelte erlaubt',2,{len:4,dig:'12345678',rep:1,max:11,par:8}],
+  ['5 Ziffern aus 1 bis 8',2,{len:5,dig:'12345678',rep:0,max:12,par:8}],['5 Ziffern aus 0 bis 9',2,{len:5,dig:'0123456789',rep:0,max:12,par:8}]])
+};
+const lvCur=k=>Math.min(LVN,S.lv[k]+1);
+const lvGame=k=>k==='det'||k==='duell'||k==='code';
+const lvPts=k=>k==='sicher'||k==='ueber';
+const lvN=k=>lvGame(k)?3:10;
+function lvGoal(k,n){const x=LV[k][n-1];
+ if(lvPts(k))return`im Schnitt ${x.need} Punkte`;
+ if(k==='det')return`${x.need} von 3 Rätseln selbst gelöst`;
+ if(k==='duell')return`${x.need} von 3 Partien gewonnen`;
+ if(k==='code')return`${x.need} von 3 Codes in höchstens ${x.par} Versuchen`;
+ return`${x.need} von ${lvN(k)} richtig`}
+function lvLock(k,n){if(k!=='faul'||n>FEHLER.length)return'';nwReset();return!S.cards['d:'+FEHLER[n-1]]&&S.nw.f>0?'Diese Stufe bringt einen neuen Denkfehler. Heute kam schon einer dazu, der nächste ist ab morgen frei.':''}
+const lvBar=d=>`<i class="lvb" aria-hidden="true"><i style="width:${100*d/LVN}%"></i></i>`;
+function faulItems(n){
+ const out=[],rep=(c,x)=>Array.from({length:c},()=>Object.assign({},x));
+ if(n>FEHLER.length)return shuffle(n===FEHLER.length+1?rep(5,{t:'fc'}).concat(rep(5,{t:'fp'})):rep(3,{t:'fc'}).concat(rep(7,{t:'fp'})));
+ const F=FEHLER[n-1];let lead=[],nx=n===1?6:4;
+ if(!S.cards['d:'+F]){if(lvLock('faul',n))return null;lead=[{t:'fm',id:F},{t:'fx',id:F,g:1}];nx--}
+ const rest=rep(nx,{t:'fx',id:F}).concat(rep(n===1?4:2,{t:'fc'}),n===1?[]:rep(4,{t:'fp',x:F}));
+ return lead.concat(shuffle(rest));
+}
+function ueItems(n,u){
+ const ids=freeUeber();
+ if(ids.length<n)ids.push(...UEBER.filter(x=>!ids.includes(x.id)).sort((a,b)=>(S.seen[a.id]||0)-(S.seen[b.id]||0)).map(x=>x.id));
+ let fi=0;const out=[];
+ for(let j=0;j<n;j++){const m=u==='m'||(u!=='c'&&j%2===0);if((m||!CALC.length)&&ids[fi])out.push({t:'ue',id:ids[fi++]});else if(CALC.length)out.push({t:'ue',c:rnd(CALC.length)})}
+ return out;
+}
+function lvItems(k,n){
+ const N=lvN(k),rep=(c,x)=>Array.from({length:c},()=>Object.assign({lv:n},x));
+ if(k==='faul')return faulItems(n);
+ if(k==='sicher')return rep(N,{t:'ca'});
+ if(k==='ueber')return ueItems(N,LV.ueber[n-1].u);
+ if(lvGame(k))return rep(N,{t:{det:'det',duell:'du',code:'co'}[k]});
+ const t={logik:'lo',falle:'fa',ent:'en'}[k];
+ return n===1?rep(N,{t,m:'nw'}):shuffle(rep(6,{t,m:'nw'}).concat(rep(N-6,{t,m:'old'})));
+}
 function fstat(name,ok){const s=S.fs[name]=S.fs[name]||[0,0];s[0]+=ok?1:0;s[1]++}
 const weak=name=>{const s=S.fs[name]||[0,0];return .5+2*((s[1]-s[0]+1)/(s[1]+2))};
 
@@ -491,16 +568,16 @@ function merkQ(it){
 /* ================= Logik ================= */
 const NONS=['Wuggel','Tarpen','Fiesel','Grolme','Quabben','Nisken','Murlen','Splinten','Dotzen','Wimmel','Brokken','Zappen'];
 const CAT=[
- {lv:1,v:1,p:['Alle A sind B.','Alle B sind C.'],c:'Alle A sind C.',n:'Kettenschluss',y:'Liegt A ganz in B und B ganz in C, liegt A auch ganz in C.'},
- {lv:2,v:0,p:['Alle A sind B.','Alle C sind B.'],c:'Alle A sind C.',n:'Gemeinsamer Oberbegriff',y:'A und C können beide in B liegen, ohne sich zu überschneiden, so wie Hunde und Katzen, die beide Tiere sind.'},
- {lv:2,v:0,p:['Alle A sind B.'],c:'Alle B sind A.',n:'Falsche Umkehrung',y:'Alle Hunde sind Tiere, aber nicht alle Tiere sind Hunde.'},
- {lv:3,v:1,p:['Keine A sind B.','Alle C sind A.'],c:'Keine C sind B.',n:'Ausschluss',y:'C liegt ganz in A, und A hat mit B nichts gemeinsam. Also hat auch C mit B nichts gemeinsam.'},
- {lv:3,v:0,p:['Einige A sind B.','Einige B sind C.'],c:'Einige A sind C.',n:'Doppeltes „einige“',y:'Die A, die B sind, und die B, die C sind, können ganz verschiedene sein.'},
- {lv:3,v:1,p:['Alle A sind B.','Einige C sind A.'],c:'Einige C sind B.',n:'Teil-Kette',y:'Die C, die A sind, sind automatisch auch B.'},
- {lv:4,v:0,p:['Alle A sind B.','Keine C sind A.'],c:'Keine C sind B.',n:'Falscher Ausschluss',y:'C hat mit A nichts zu tun, kann aber trotzdem in B liegen, denn B ist größer als A.'},
- {lv:4,v:1,p:['Keine A sind B.'],c:'Keine B sind A.',n:'Gültige Umkehrung',y:'Keine Überschneidung gilt in beide Richtungen.'},
- {lv:5,v:0,p:['Einige A sind keine B.'],c:'Einige B sind keine A.',n:'Umkehrung bei „einige … nicht“',y:'Einige Tiere sind keine Hunde, aber es gibt keinen Hund, der kein Tier ist.'},
- {lv:5,v:1,p:['Alle A sind B.','Alle B sind C.','Keine C sind D.'],c:'Keine A sind D.',n:'Lange Kette',y:'A liegt in B, B in C, und C hat mit D nichts gemeinsam. Also hat auch A mit D nichts gemeinsam.'}
+ {s:1,v:1,p:['Alle A sind B.','Alle B sind C.'],c:'Alle A sind C.',n:'Kettenschluss',y:'Liegt A ganz in B und B ganz in C, liegt A auch ganz in C.'},
+ {s:4,v:0,p:['Alle A sind B.','Alle C sind B.'],c:'Alle A sind C.',n:'Gemeinsamer Oberbegriff',y:'A und C können beide in B liegen, ohne sich zu überschneiden, so wie Hunde und Katzen, die beide Tiere sind.'},
+ {s:1,v:0,p:['Alle A sind B.'],c:'Alle B sind A.',n:'Falsche Umkehrung',y:'Alle Hunde sind Tiere, aber nicht alle Tiere sind Hunde.'},
+ {s:6,v:1,p:['Keine A sind B.','Alle C sind A.'],c:'Keine C sind B.',n:'Ausschluss',y:'C liegt ganz in A, und A hat mit B nichts gemeinsam. Also hat auch C mit B nichts gemeinsam.'},
+ {s:7,v:0,p:['Einige A sind B.','Einige B sind C.'],c:'Einige A sind C.',n:'Doppeltes „einige“',y:'Die A, die B sind, und die B, die C sind, können ganz verschiedene sein.'},
+ {s:4,v:1,p:['Alle A sind B.','Einige C sind A.'],c:'Einige C sind B.',n:'Teil-Kette',y:'Die C, die A sind, sind automatisch auch B.'},
+ {s:6,v:0,p:['Alle A sind B.','Keine C sind A.'],c:'Keine C sind B.',n:'Falscher Ausschluss',y:'C hat mit A nichts zu tun, kann aber trotzdem in B liegen, denn B ist größer als A.'},
+ {s:7,v:1,p:['Keine A sind B.'],c:'Keine B sind A.',n:'Gültige Umkehrung',y:'Keine Überschneidung gilt in beide Richtungen.'},
+ {s:7,v:0,p:['Einige A sind keine B.'],c:'Einige B sind keine A.',n:'Umkehrung bei „einige … nicht“',y:'Einige Tiere sind keine Hunde, aber es gibt keinen Hund, der kein Tier ist.'},
+ {s:9,v:1,p:['Alle A sind B.','Alle B sind C.','Keine C sind D.'],c:'Keine A sind D.',n:'Lange Kette',y:'A liegt in B, B in C, und C hat mit D nichts gemeinsam. Also hat auch A mit D nichts gemeinsam.'}
 ];
 const PAIRS=[
  {w:'die Sicherung auslöst',d:'geht das Licht aus',p:'Die Sicherung löst aus.',np:'Die Sicherung löst nicht aus.',q:'Das Licht geht aus.',nq:'Das Licht geht nicht aus.',alt:'Das Licht kann auch ausgehen, weil die Lampe defekt ist.'},
@@ -512,10 +589,10 @@ const PAIRS=[
 ];
 const rule=c=>`Wenn ${c.w}, ${c.d}.`;
 const COND=[
- {lv:1,v:1,pr:c=>[rule(c),c.p],c:c=>c.q,n:'Direkter Schluss (Modus ponens)',y:()=>'Die Bedingung ist erfüllt, also tritt die Folge ein.'},
- {lv:1,v:1,pr:c=>[rule(c),c.nq],c:c=>c.np,n:'Rückschluss (Modus tollens)',y:()=>'Wäre die Bedingung erfüllt, müsste die Folge eintreten. Sie ist nicht eingetreten, also war die Bedingung nicht erfüllt.'},
- {lv:2,v:0,pr:c=>[rule(c),c.q],c:c=>c.p,n:'Folge bejaht',y:c=>'Die Folge kann auch andere Ursachen haben. '+c.alt},
- {lv:2,v:0,pr:c=>[rule(c),c.np],c:c=>c.nq,n:'Bedingung verneint',y:c=>'Die Regel sagt nur, was passiert, wenn die Bedingung erfüllt ist. Was sonst passiert, lässt sie offen. '+c.alt}
+ {s:2,v:1,pr:c=>[rule(c),c.p],c:c=>c.q,n:'Direkter Schluss (Modus ponens)',y:()=>'Die Bedingung ist erfüllt, also tritt die Folge ein.'},
+ {s:3,v:1,pr:c=>[rule(c),c.nq],c:c=>c.np,n:'Rückschluss (Modus tollens)',y:()=>'Wäre die Bedingung erfüllt, müsste die Folge eintreten. Sie ist nicht eingetreten, also war die Bedingung nicht erfüllt.'},
+ {s:2,v:0,pr:c=>[rule(c),c.q],c:c=>c.p,n:'Folge bejaht',y:c=>'Die Folge kann auch andere Ursachen haben. '+c.alt},
+ {s:3,v:0,pr:c=>[rule(c),c.np],c:c=>c.nq,n:'Bedingung verneint',y:c=>'Die Regel sagt nur, was passiert, wenn die Bedingung erfüllt ist. Was sonst passiert, lässt sie offen. '+c.alt}
 ];
 const DIS=[
  {a:'die Lampe ist defekt',A:'Die Lampe ist defekt.',na:'Die Lampe ist nicht defekt.',b:'die Leitung ist unterbrochen',B:'Die Leitung ist unterbrochen.',nb:'Die Leitung ist nicht unterbrochen.'},
@@ -523,22 +600,24 @@ const DIS=[
  {a:'der Zug hat Verspätung',A:'Der Zug hat Verspätung.',na:'Der Zug hat keine Verspätung.',b:'der Bus fällt aus',B:'Der Bus fällt aus.',nb:'Der Bus fällt nicht aus.'}
 ];
 const DISF=[
- {lv:3,v:1,pr:d=>[`${cap(d.a)} oder ${d.b} (oder beides).`,d.na],c:d=>d.B,n:'Ausschlussverfahren',y:'Eine der beiden Möglichkeiten muss stimmen. Fällt die eine weg, bleibt die andere.'},
- {lv:3,v:0,pr:d=>[`${cap(d.a)} oder ${d.b} (oder beides).`,d.A],c:d=>d.nb,n:'Falsches Entweder-oder',y:'„Oder beides“ ist erlaubt. Dass das eine stimmt, schließt das andere nicht aus.'}
+ {s:5,v:1,pr:d=>[`${cap(d.a)} oder ${d.b} (oder beides).`,d.na],c:d=>d.B,n:'Ausschlussverfahren',y:'Eine der beiden Möglichkeiten muss stimmen. Fällt die eine weg, bleibt die andere.'},
+ {s:5,v:0,pr:d=>[`${cap(d.a)} oder ${d.b} (oder beides).`,d.A],c:d=>d.nb,n:'Falsches Entweder-oder',y:'„Oder beides“ ist erlaubt. Dass das eine stimmt, schließt das andere nicht aus.'}
 ];
 function validQ(prem,concl,valid,name,why){
  return{mod:'logik',tag:'Schlussfolgern',cols:2,
   q:`<p class="hint">Folgt der Schluss zwingend aus den Aussagen?</p>${prem.map(p=>`<p class="pr">${esc(p)}</p>`).join('')}<p class="pr concl">Also: ${esc(concl)}</p><p class="hint">Nur die Form zählt, nicht, ob es in Wirklichkeit stimmt.</p>`,
   opts:['Ja, zwingend','Nein'],ok:valid?0:1,
   why:`<p><b>${valid?'Gültig':'Nicht gültig'}.</b> ${esc(name)}</p><p>${esc(why)}</p>`,
-  done:ok=>{fstat(name,ok);rec('logik',ok);return lvMsg(adapt('logik',ok))}};
+  done:ok=>{fstat(name,ok);rec('logik',ok);return''}};
 }
-function logikQ(){
- const L=S.lvl.logik,pool=[];
- CAT.filter(f=>f.lv<=L).forEach(f=>pool.push({t:'cat',f,n:f.n}));
- COND.filter(f=>f.lv<=L).forEach(f=>pool.push({t:'cond',f,n:f.n}));
- DISF.filter(f=>f.lv<=L).forEach(f=>pool.push({t:'dis',f,n:f.n}));
- if(L>=2&&BB.length)pool.push({t:'bb',n:'Glaube gegen Logik'});
+/* Stufe L: m='nw' nur was auf Stufe L neu ist, 'old' nur Früheres, sonst alles bis L */
+function logikQ(L,m){
+ const ok=f=>m==='nw'?f.s===L:m==='old'?f.s<L:f.s<=L,pool=[];
+ CAT.filter(ok).forEach(f=>pool.push({t:'cat',f,n:f.n}));
+ COND.filter(ok).forEach(f=>pool.push({t:'cond',f,n:f.n}));
+ DISF.filter(ok).forEach(f=>pool.push({t:'dis',f,n:f.n}));
+ if(BB.length&&ok({s:8}))pool.push({t:'bb',n:'Glaube gegen Logik'});
+ if(!pool.length)return logikQ(L,'');
  const e=wpick(pool,p=>weak(p.n)),f=e.f;
  if(e.t==='cat'){const t=shuffle(NONS),m={A:t[0],B:t[1],C:t[2],D:t[3]},r=s=>s.replace(/\b[A-D]\b/g,x=>m[x]);return validQ(f.p.map(r),r(f.c),f.v,f.n,f.y)}
  if(e.t==='cond'){const c=pick(PAIRS);return validQ(f.pr(c),f.c(c),f.v,f.n,f.y(c))}
@@ -550,10 +629,12 @@ function numQ(mod,tag,q,ans,wrong,unit,why,key){
  const vals=[ans];for(const w of wrong)if(!vals.includes(w)&&w>=0&&vals.length<3)vals.push(w);
  let k=1;while(vals.length<3){const c=ans+k;if(!vals.includes(c))vals.push(c);k++}
  const o=shuffle(vals);
- return{mod,tag,q:`<p class="sent">${q}</p>`,cols:3,opts:o.map(v=>fmt(v)+unit),ok:o.indexOf(ans),why:`<p>${why}</p>`,done:ok=>{fstat(key,ok);rec(mod,ok);return lvMsg(adapt(mod==='falle'?'logik':mod,ok))}};
+ return{mod,tag,q:`<p class="sent">${q}</p>`,cols:3,opts:o.map(v=>fmt(v)+unit),ok:o.indexOf(ans),why:`<p>${why}</p>`,done:ok=>{fstat(key,ok);rec(mod,ok);return''}};
 }
-function trapQ(L){
- const t=pick(L>=2?['ball','masch','teich','proz']:['ball','masch','teich']);
+const TRAPS=[['ball',1],['masch',2],['teich',3],['proz',4],['tempo',6],['proz2',7],['masch2',8],['teich2',9]];
+function trapQ(L,m){
+ let ts=TRAPS.filter(([,s])=>m==='nw'?s===L:m==='old'?s<L:s<=L);if(!ts.length)ts=TRAPS.filter(([,s])=>s<=L);
+ const t=pick(ts)[0];
  if(t==='ball'){
   const k=1+rnd(9),D=pick([10,20,50,100]),T=D+2*k,it=pick([['Ein Kabel','ein Stecker','Das Kabel','der Stecker'],['Ein Hammer','ein Satz Nägel','Der Hammer','der Satz Nägel'],['Eine Jacke','eine Mütze','Die Jacke','die Mütze']]);
   return numQ('falle','Erst prüfen',`${it[0]} und ${it[1]} kosten zusammen ${T} €. ${it[2]} kostet ${D} € mehr als ${it[3]}. Was kostet ${it[3]}?`,k,[2*k,k+D/2],' €',
@@ -569,10 +650,35 @@ function trapQ(L){
   return numQ('falle','Erst prüfen',`Ein Algenteppich verdoppelt seine Fläche jeden Tag. Nach ${D} Tagen bedeckt er den ganzen Teich. Nach wie vielen Tagen war ${qu?'ein Viertel':'die Hälfte'} des Teichs bedeckt?`,qu?D-2:D-1,[qu?D/4:D/2,qu?D-1:D-2],' Tagen',
    `Rückwärts denken: Am Tag ${D} ist alles bedeckt, am Tag davor (${D-1}) die Hälfte${qu?`, am Tag ${D-2} ein Viertel`:''}. Verdoppeln wächst nicht gleichmäßig.`,'Denkfalle: Wachstum');
  }
+ if(t==='teich2'){
+  const D=2*(10+rnd(25)),k=R()<.5?2:3;
+  return numQ('falle','Erst prüfen',`Ein Algenteppich verdoppelt seine Fläche jeden Tag. Nach ${D} Tagen bedeckt er den ganzen Teich. Nach wie vielen Tagen war ${k===2?'ein Viertel':'ein Achtel'} des Teichs bedeckt?`,D-k,[Math.round(D/(k===2?4:8)),D-1],' Tagen',
+   `Rückwärts halbieren: Am Tag ${D} ist alles bedeckt, am Tag ${D-1} die Hälfte, am Tag ${D-2} ein Viertel${k===3?`, am Tag ${D-3} ein Achtel`:''}. Jeder Tag zurück halbiert die Fläche.`,'Denkfalle: Wachstum');
+ }
+ if(t==='masch2'){
+  const N=3+rnd(7);let M,f;do{M=2+rnd(9);f=2+rnd(5)}while(M===N);const K=M*f;
+  return numQ('falle','Erst prüfen',`${N} Maschinen brauchen ${N} Minuten für ${N} Bauteile. Wie lange brauchen ${M} Maschinen für ${K} Bauteile?`,N*f,[K,f],' Min.',
+   `Eine Maschine braucht ${N} Minuten für ein Bauteil. ${M} Maschinen bauen in ${N} Minuten zusammen ${M} Teile. Für ${K} Teile sind das ${K} ÷ ${M} = ${f} Durchgänge, also ${f} × ${N} = ${N*f} Minuten.`,'Denkfalle: Rate');
+ }
+ if(t==='tempo'){
+  let[a,b,s]=pick([[60,40,120],[30,60,60],[20,60,60],[60,120,120],[30,90,90],[40,120,120],[50,75,150],[60,90,180],[80,120,240],[10,30,30],[12,24,24],[15,30,30]]);if(R()<.5)[a,b]=[b,a];
+  const v=2*a*b/(a+b),ta=s/a,tb=s/b,veh=Math.max(a,b)<=30?'mit dem Rad':'mit dem Auto';
+  return numQ('falle','Erst prüfen',`Du fährst ${veh} ${s} km hin, mit ${a} km/h. Zurück fährst du dieselbe Strecke mit ${b} km/h. Wie schnell warst du im Schnitt über die ganze Fahrt?`,v,[(a+b)/2,Math.min(a,b)],' km/h',
+   `Hin brauchst du ${s} ÷ ${a} = ${plural(ta,'Stunde','Stunden')}, zurück ${s} ÷ ${b} = ${plural(tb,'Stunde','Stunden')}. Zusammen sind das ${2*s} km in ${plural(ta+tb,'Stunde','Stunden')}, also ${fmt(v)} km/h. Der einfache Mittelwert ${fmt((a+b)/2)} km/h stimmt nicht: Mit dem langsameren Tempo bist du länger unterwegs.`,'Denkfalle: Tempo');
+ }
+ if(t==='proz2'){
+  const[p,q]=pick([[25,20],[50,50],[20,25],[25,25],[100,50],[50,20],[10,10],[60,25],[20,10],[25,40],[100,60],[50,40]]),end=(100+p)*(100-q)/100,d=Math.round((end-100)*100)/100;
+  const lab=x=>x===0?'Gleich wie am Anfang':x<0?`${fmt(-x)} % niedriger`:`${fmt(x)} % höher`,ans=lab(d),o=[ans];
+  for(const x of[lab(p-q),lab(0),lab(-d),lab(q-p),lab(d+5)])if(!o.includes(x)&&o.length<3)o.push(x);
+  const os=shuffle(o);
+  return{mod:'falle',tag:'Erst prüfen',q:`<p class="sent">Ein Preis steigt um ${p} % und sinkt danach um ${q} %. Wie steht er im Vergleich zum Anfang?</p>`,opts:os,ok:os.indexOf(ans),
+   why:`<p>100 € plus ${p} % sind ${fmt(100+p)} €. Davon ${q} % weniger sind ${fmt(end)} €. Die zweite Änderung bezieht sich auf den neuen Betrag, nicht auf die 100 €.</p>`,
+   done:ok=>{fstat('Denkfalle: Prozent',ok);rec('falle',ok);return''}};
+ }
  const p=pick([10,20,30,50]),e=p*p/100,o=shuffle(['Gleich wie am Anfang',`${fmt(e)} % niedriger`,`${fmt(e)} % höher`]);
  return{mod:'falle',tag:'Erst prüfen',q:`<p class="sent">Ein Preis steigt um ${p} % und sinkt danach um ${p} %. Wie steht er im Vergleich zum Anfang?</p>`,opts:o,ok:o.indexOf(`${fmt(e)} % niedriger`),
   why:`<p>100 € plus ${p} % sind ${100+p} €. Davon ${p} % weniger sind ${fmt((100+p)*(100-p)/100)} €. Die zweite Änderung bezieht sich auf den größeren Betrag.</p>`,
-  done:ok=>{fstat('Denkfalle: Prozent',ok);rec('falle',ok);return lvMsg(adapt('logik',ok))}};
+  done:ok=>{fstat('Denkfalle: Prozent',ok);rec('falle',ok);return''}};
 }
 
 /* ================= Entscheiden ================= */
@@ -592,7 +698,7 @@ function evQ(L){
  return{mod:'ent',tag:'Erwartungswert',cols:3,q:`<p class="hint">Welche Möglichkeit bringt im Schnitt mehr?</p><p class="pr"><b>A:</b> ${A}</p><p class="pr"><b>B:</b> ${B}</p>`,
   opts:['A','B','Beide gleich'],ok:ans,
   why:`<p>Erwartungswert = Wahrscheinlichkeit × Betrag.</p><p>A: ${xa}</p><p>B: ${xb}</p><p class="small">Wer oft so entscheidet, landet im Schnitt bei diesen Beträgen. Sicherheit vorzuziehen ist in Ordnung, dann weißt du, was sie im Schnitt kostet.</p>`,
-  done:ok=>{fstat('Erwartungswert',ok);rec('ent',ok);return lvMsg(adapt('ent',ok))}};
+  done:ok=>{fstat('Erwartungswert',ok);rec('ent',ok);return''}};
 }
 const BAY=[
  {nf:(k,tp,fp)=>`Von 1.000 Bauteilen sind ${k} defekt. Das Prüfgerät meldet ${tp} davon als defekt. Von den intakten Teilen meldet es fälschlich ${fp} als defekt.`,
@@ -615,7 +721,7 @@ function bayesQ(L){
   tree:tree?{k,n2:1000-k,tp,fp,sum:tp+fp,a:c.a,b:c.b,m:c.m,e:c.e}:null,
   opts:o.map(v=>`${v} %`),ok:o.indexOf(ans),
   why:`<p>Mit 1.000 Fällen gerechnet: ${k} ${c.a}, davon ${tp} ${c.m}. ${fmt(1000-k)} ${c.b}, davon ${fp} fälschlich ${c.m}. ${cap(c.m)} sind also ${fmt(tp+fp)}, davon wirklich ${c.a}: ${tp}. Das sind etwa ${ans} %.</p><p class="small">Je seltener etwas ist, desto größer ist unter den Treffern der Anteil der Fehlalarme. Mit Stückzahlen statt Prozenten sieht man das leichter.</p>`,
-  done:ok=>{fstat('Bayes',ok);rec('ent',ok);return lvMsg(adapt('ent',ok))}};
+  done:ok=>{fstat('Bayes',ok);rec('ent',ok);return''}};
 }
 function ppQ(){
  let a,d;do{a=pick([2,4,5,8,10,20,25]);d=a*pick([.25,.5,1,1.5,2])}while(d%1);
@@ -631,13 +737,14 @@ function riskQ(){
 function coinQ(){
  const k=4+rnd(5),o=shuffle(['Genau 50 %','Weniger als 50 %, Zahl ist „fällig“','Mehr als 50 %, Kopf ist „heiß“']);
  return{mod:'ent',tag:'Zufall',q:`<p class="sent">Eine faire Münze zeigte ${k}-mal hintereinander Kopf. Wie wahrscheinlich ist beim nächsten Wurf wieder Kopf?</p>`,opts:o,ok:o.indexOf('Genau 50 %'),
-  why:'<p>Die Münze hat kein Gedächtnis. Jeder Wurf steht wieder 50 zu 50. Der Glaube, etwas sei „fällig“, heißt Spielerfehlschluss.</p>',done:ok=>{fstat('Zufall',ok);rec('ent',ok);return lvMsg(adapt('ent',ok))}};
+  why:'<p>Die Münze hat kein Gedächtnis. Jeder Wurf steht wieder 50 zu 50. Der Glaube, etwas sei „fällig“, heißt Spielerfehlschluss.</p>',done:ok=>{fstat('Zufall',ok);rec('ent',ok);return''}};
 }
-function entQ(){
- const L=S.lvl.ent,pool=[['ev',3],['bayes',3],['coin',.5]];
- if(L>=2)pool.push(['pp',1.5],['risk',1.5]);
- const t=wpick(pool,p=>p[1]*weak({ev:'Erwartungswert',bayes:'Bayes',coin:'Zufall',pp:'Prozentpunkte',risk:'Relatives Risiko'}[p[0]]))[0];
- return t==='ev'?evQ(L):t==='bayes'?bayesQ(L):t==='pp'?ppQ():t==='risk'?riskQ():coinQ();
+const ENTN={ev1:'Erwartungswert',ev2:'Erwartungswert',ev3:'Erwartungswert',bT:'Bayes',bP:'Bayes',coin:'Zufall',pp:'Prozentpunkte',risk:'Relatives Risiko'};
+function entQ(L,m){
+ const upto=n=>[...new Set(LV.ent.slice(0,n).flatMap(x=>x.nw))];
+ let pool=m==='nw'?LV.ent[L-1].nw:m==='old'?upto(L-1):upto(L);if(!pool.length)pool=upto(L);
+ const t=wpick(pool,p=>(p==='coin'?.4:1)*weak(ENTN[p]));
+ return t==='ev1'?evQ(1):t==='ev2'?evQ(3):t==='ev3'?evQ(4):t==='bT'?bayesQ(1):t==='bP'?bayesQ(3):t==='pp'?ppQ():t==='risk'?riskQ():coinQ();
 }
 
 /* ================= Wie sicher bist du? ================= */
@@ -646,9 +753,10 @@ function mulCal(){const a=12+rnd(88),b=12+rnd(88),p=a*b,st=p>5000?100:p>1000?50:
  return{st:`${a} × ${b} ist größer als ${fmt(T)}.`,t:p>T,y:`${a} × ${b} = ${fmt(p)}. Überschlag: ${r10(a)} × ${r10(b)} = ${fmt(r10(a)*r10(b))}, dann korrigieren.`}}
 function powCal(){const P=pick([800,1000,1200,1500,1800,2000,2200,2500,3000,3500]),I=P/230,ok=[3,4,5,6,8,10,13,16].filter(A=>Math.abs(I-A)/A>.04),A=pick(ok.filter(A=>A>I*.5&&A<I*1.6))||pick(ok);
  return{st:`Ein Gerät mit ${fmt(P)} W an 230 V zieht mehr als ${A} A.`,t:I>A,y:`I = P ÷ U = ${fmt(P)} ÷ 230, also etwa ${fmt(Math.round(I*10)/10)} A. Faustregel: pro 230 W etwa 1 A.`}}
-function calQ(){
- if(FACTS.length&&R()<.65){const m=Math.min(...FACTS.map(f=>S.seen[f.id]||0)),f=pick(FACTS.filter(x=>(S.seen[x.id]||0)===m));return{type:'cal',st:f.s,truth:f.t,why:f.y,fid:f.id}}
- const g=R()<.55?mulCal():powCal();return{type:'cal',st:g.st,truth:g.t,why:g.y};
+function calQ(ks){
+ const kind=ks?pick(ks):FACTS.length&&R()<.65?'fact':R()<.55?'mul':'pow';
+ if(kind==='fact'&&FACTS.length){const m=Math.min(...FACTS.map(f=>S.seen[f.id]||0)),f=pick(FACTS.filter(x=>(S.seen[x.id]||0)===m));return{type:'cal',st:f.s,truth:f.t,why:f.y,fid:f.id}}
+ const g=kind==='pow'?powCal():mulCal();return{type:'cal',st:g.st,truth:g.t,why:g.y};
 }
 const calPts=(c,ok)=>Math.round(100*(1-(ok?(1-c/100)**2:(c/100)**2)));
 
@@ -755,12 +863,9 @@ function clueText(cl,cats,names){
  const d=cats[cl.d],Wv=d.vals[d.use[cl.w]];
  return`${c.wer(V(cl.v)[1])}, ${cl.f==='ap'?d.pos(Wv[1]):d.neg(Wv[1],Wv[2])}.`;
 }
-function detQ(it){const len=(run&&run.len)||S.len,[P,C]=len==='k'?[3,2]:len==='l'?[4,3]:[3,3],L=S.lvl.det,pz=genDet(P,C,L);return{render:()=>renderDet(pz,it,L)}}
+function detQ(it){const n=it.lv||lvCur('det'),c=LV.det[n-1],kurz=!it.lv&&((run&&run.len)||S.len)==='k',pz=genDet(kurz?3:c.P,kurz?Math.min(2,c.C):c.C,c.W);return{render:()=>renderDet(pz,it,n)}}
 
 /* ================= Strategie ================= */
-const DSETS=[null,[[1,2,3]],[[1,2,3],[1,2,3,4],[1,2]],[[1,3,4],[1,2,4],[1,2,5]],[[2,3,5],[1,4,5],[1,3,4]],[[2,3,7],[1,5,6],[3,4,5],[2,5,6]]];
-const DRANGE=[null,[9,13],[13,19],[15,23],[18,28],[20,32]],DSKILL=[0,.45,.7,.9,1,1];
-const CL=[null,{len:3,dig:'123456',rep:0,max:8,par:5},{len:4,dig:'123456',rep:0,max:9,par:6},{len:4,dig:'0123456789',rep:0,max:10,par:7},{len:4,dig:'123456',rep:1,max:10,par:7},{len:5,dig:'0123456789',rep:0,max:12,par:8}];
 function allCodes(c){const out=[],go=s=>{if(s.length===c.len){out.push(s);return}for(const d of c.dig){if(!c.rep&&s.includes(d))continue;go(s+d)}};go('');return out}
 function score(g,s){let e=0;const cg={},cs={};for(let i=0;i<g.length;i++){if(g[i]===s[i])e++;cg[g[i]]=(cg[g[i]]||0)+1;cs[s[i]]=(cs[s[i]]||0)+1}let c=0;for(const d in cg)c+=Math.min(cg[d],cs[d]||0);return[e,c-e]}
 
@@ -852,26 +957,24 @@ function startDaily(){
  run={daily:1,d:day(),len:S.len,items:p.items,i:0,res:{},ms:0,neu:{w:[],f:''},focus:p.focus,spiel:p.spiel};
  S.run=run;save();show();
 }
-function single(mod){
- nwReset();const len=S.len;let items=[];
+function single(mod,n){
+ nwReset();const len=S.len;let items=[],lv=0;
  if(mod==='wort'){items=wordBlock(12,0,len).items;const n=items.filter(x=>x.t!=='wi').length;if(n<6){const have=new Set(items.map(x=>x.id));shuffle(WORDS.filter(x=>S.cards[x.id]&&!have.has(x.id))).slice(0,8-n).forEach(x=>items.push({t:'wp',id:x.id}))}}
  else if(mod==='sprache'){const d=shuffle(due('s:').slice(0,8)),nw=newFein(Math.min(CAP[len].s-S.nw.s,8-d.length));items=[...d,...nw].map(id=>({t:'s',id}));if(items.length<5){const have=new Set(items.map(x=>x.id));shuffle(FEIN.filter(x=>S.cards[x.id]&&!have.has(x.id))).slice(0,6-items.length).forEach(x=>items.push({t:'sp',id:x.id}))}}
- else if(mod==='faul'){const nf=nextFehler();if(nf&&S.nw.f===0)items.push({t:'fm',id:nf},{t:'fx',id:nf},{t:'fx',id:nf,g:1});due('d:').forEach(id=>items.push({t:'fd',id:id.slice(2)}));for(let j=items.length;j<8;j++)items.push({t:j%3===1?'fc':'fp'})}
- else if(mod==='ueber'){const fu=freeUeber();let fi=0;for(let j=0;j<5;j++){if((j%3===2&&CALC.length)||fi>=fu.length){if(CALC.length)items.push({t:'ue',c:rnd(CALC.length)})}else items.push({t:'ue',id:fu[fi++]})}}
- else{const m={logik:['lo',10],falle:['fa',8],ent:['en',8],sicher:['ca',10],det:['det',1],duell:['du',3],code:['co',2]}[mod];if(m)items=Array.from({length:m[1]},()=>({t:m[0]}))}
+ else if(LV[mod]){lv=Math.max(1,Math.min(lvCur(mod),n||lvCur(mod)));items=lvItems(mod,lv);if(!items){toast(lvLock(mod,lv));return}}
  if(!items.length){toast('Gerade gibt es hier nichts zu üben. Neue Karten kommen morgen.');return}
  navReset();
- run={single:mod,len,items:items.map(x=>Object.assign({},x,{b:'x',seed:newSeed()})),i:0,res:{},ms:0,neu:{w:[],f:''}};
+ run={single:mod,lv,len,items:items.map(x=>Object.assign({},x,{b:'x',seed:newSeed()})),i:0,res:{},ms:0,neu:{w:[],f:''},pts:[]};
  show();
 }
 function blockEnd(i){const b=run.items[i].b;let j=i;while(j+1<run.items.length&&run.items[j+1].b===b)j++;return j}
-function again(it){if(!run||it.re)return false;const pos=Math.min(run.i+4,blockEnd(run.i)+1);run.items.splice(pos,0,Object.assign({},it,{re:1,a:0,st:undefined,seed:newSeed()}));return true}
+function again(it){if(!run||it.re||run.lv)return false;const pos=Math.min(run.i+4,blockEnd(run.i)+1);run.items.splice(pos,0,Object.assign({},it,{re:1,a:0,st:undefined,seed:newSeed()}));return true}
 const BUILD={
  wi:it=>{const x=CARD[it.id];return x?{render:()=>renderIntro(x,it)}:null},
  w:it=>wordQ(it,false),wp:it=>wordQ(it,true),s:it=>feinQ(it,false),sp:it=>feinQ(it,true),
  fm:merkQ,fx:it=>faulQ(it,pickEx(it.id),it.g?it.id:''),fd:it=>faulQ(it,pickEx(it.id),it.id),fc:it=>faulQ(it,pickEx(''),''),
- fp:it=>{const kn=known();return kn.length?faulQ(it,pickEx(pick(kn)),''):faulQ(it,pickEx(''),'')},
- lo:()=>logikQ(),fa:()=>trapQ(S.lvl.logik),en:()=>entQ(),ca:()=>calQ(),ue:ueQ,det:detQ,
+ fp:it=>{let kn=known();if(it.x&&kn.length>1)kn=kn.filter(f=>f!==it.x);return kn.length?faulQ(it,pickEx(pick(kn)),''):faulQ(it,pickEx(''),'')},
+ lo:it=>logikQ(it.lv||lvCur('logik'),it.m),fa:it=>trapQ(it.lv||lvCur('falle'),it.m),en:it=>entQ(it.lv||lvCur('ent'),it.m),ca:it=>calQ(it.lv?LV.sicher[it.lv-1].k:null),ue:ueQ,det:detQ,
  du:it=>({render:()=>renderDuell(it)}),co:it=>({render:()=>renderCode(it)})
 };
 function show(){
@@ -890,7 +993,7 @@ function show(){
 }
 function answered(it,ok,noScore){it.a=1;if(run&&!noScore){const r=run.res[it.b]=run.res[it.b]||[0,0];r[0]+=ok?1:0;r[1]++}save()}
 function next(stay){if(!run)return home();const it=run.items[run.i],m=timer.stop();if(m&&it){run.ms+=m.s*1000;if(!m.bad)tmAdd(TK[it.t],m.s)}snap();run.i++;save();if(!stay){slide='vor';show()}}
-function quit(){timer.stop();if(run&&run.daily&&run.items.every(x=>x.a))return summary();if(!run||run.daily){run=null;return home()}const any=Object.keys(run.res).length;if(any)summary();else{run=null;home()}}
+function quit(){timer.stop();if(run&&run.daily&&run.items.every(x=>x.a))return summary();if(!run||run.daily){run=null;return home()}const any=Object.keys(run.res).length;if(any)return summary();const k=run.lv?run.single:'';run=null;if(k)stufen(k);else home()}
 function topBar(at){
  const its=run.items,n=its.length,segs=[];for(const it of its){if(!segs.length||segs[segs.length-1].b!==it.b)segs.push({b:it.b,n:0});segs[segs.length-1].n++}
  let k=0;for(const s of segs){s.d=Math.max(0,Math.min(s.n,run.i-k));k+=s.n}
@@ -1036,7 +1139,7 @@ function renderCal(q,it){
  app.querySelectorAll('#cf .opt').forEach(b=>b.onclick=()=>{
   if(done||ans===null)return;done=true;const c=+b.dataset.c,ok=ans===q.truth,pts=calPts(c,ok);
   app.querySelectorAll('#tf .opt,#cf .opt').forEach(x=>x.disabled=true);b.classList.add('sel');
-  S.cal.push([c,ok?1:0]);if(S.cal.length>3000)S.cal.shift();if(q.fid)S.seen[q.fid]=(S.seen[q.fid]||0)+1;rec('sicher',ok);answered(it,ok);
+  S.cal.push([c,ok?1:0]);if(S.cal.length>3000)S.cal.shift();if(q.fid)S.seen[q.fid]=(S.seen[q.fid]||0)+1;rec('sicher',ok);answered(it,ok);if(run&&run.pts)run.pts.push(pts);
   feedback(ok,`<p class="pts num">${pts} Punkte</p><p>${q.truth?'Die Aussage stimmt.':'Die Aussage stimmt nicht.'} ${esc(q.why)}</p>${S.cal.length<=3?'<p class="small">Punkte = 100 − 100 × Abweichung². Wer immer „50 %“ sagt, bekommt 75 Punkte. Ehrlich einschätzen bringt auf Dauer am meisten.</p>':''}`);
  });
 }
@@ -1057,7 +1160,7 @@ function renderUe(q,it){
   if(fin||st.ch.reduce((a,b)=>a+b,0)<10)return;fin=true;
   const pts=uePts(st.ch,q.t),hit=set80(st.ch).includes(q.t);
   S.ue.push([day(),st.ch.slice(),q.t,pts]);if(S.ue.length>2000)S.ue.shift();if(q.id)S.seen[q.id]=day();
-  rec('ueber',hit);answered(it,hit);draw();
+  rec('ueber',hit);answered(it,hit);if(run&&run.pts)run.pts.push(pts);draw();
   const val=q.rd!==null?q.v.toLocaleString('de-DE',{maximumFractionDigits:q.rd}):q.v>=1e6?fmtBig(q.v,4):fmt(q.v);
   feedback(hit,`<p class="pts num">${pts} Punkte</p><p>Richtig ist <b class="num">${val} ${esc(q.u)}</b>, also der Bereich „${lab[q.t]}“.</p><p>${esc(q.y)}</p>${q.src?`<p class="src">Quelle: ${esc(q.src)}</p>`:''}${S.ue.length<=3?'<p class="small">Zum Vergleich: je 2 Chips überall ergibt 60 Punkte, alle 10 im richtigen Bereich 100.</p>':''}`,'',{head:hit?'Getroffen.':'Daneben.'});
  };
@@ -1078,13 +1181,12 @@ function renderDet(pz,it,L){
   app.querySelectorAll('.cell').forEach(b=>b.onclick=()=>{if(st.f)return;const x=+b.dataset.x;st.h.push([x,st.g[x]]);if(st.h.length>300)st.h.shift();st.g[x]=(st.g[x]+1)%3;st.bad=[];save();drawGrid();check()})};
  const check=()=>{for(let c=0;c<C;c++)for(let p=0;p<P;p++){let n=0;for(let v=0;v<P;v++)if(st.g[ix(c,p,v)]===2){if(sol[c][p]!==v)return;n++}if(n!==1)return}finish(false)};
  function finish(shown){
-  if(st.f)return;st.f=1;st.s=shown?1:0;const o=S.lvl.det;
-  if(shown){S.det.shown++;S.lvl.det=Math.max(1,o-1)}else{S.det.solved++;if(st.w>=2)S.lvl.det=Math.max(1,o-1);else if(!st.w)S.lvl.det=Math.min(5,o+1)}
+  if(st.f)return;st.f=1;st.s=shown?1:0;
+  if(shown)S.det.shown++;else S.det.solved++;
   rec('det',!shown);answered(it,!shown);drawGrid();
   app.querySelectorAll('#dctl button').forEach(b=>b.disabled=true);
   const solT=names.map((nm,p)=>`<p><b>${esc(nm)}</b>: ${cats.map((c,i)=>esc(c.vals[c.use[sol[i][p]]][0])).join(', ')}</p>`).join('');
-  const lv=S.lvl.det>o?`Stufe ${S.lvl.det}: die Hinweise werden etwas verwickelter.`:S.lvl.det<o?`Zurück auf Stufe ${S.lvl.det}.`:'';
-  feedback(!shown,(shown?'<p>So sieht die Lösung aus:</p>':`<p>${st.w?`Gelöst, mit ${plural(st.w,'falscher Prüfung','falschen Prüfungen')}.`:'Gelöst, ohne falsche Prüfung.'}</p>`)+solT,lvMsg(lv),{head:shown?'Lösung':'Gelöst.'});
+  feedback(!shown,(shown?'<p>So sieht die Lösung aus:</p>':`<p>${st.w?`Gelöst, mit ${plural(st.w,'falscher Prüfung','falschen Prüfungen')}.`:'Gelöst, ohne falsche Prüfung.'}</p>`)+solT,'',{head:shown?'Lösung':'Gelöst.'});
  }
  $('un').onclick=()=>{if(st.f||!st.h.length)return;const[x,v]=st.h.pop();st.g[x]=v;st.tab=Math.floor(x/(P*P));st.bad=[];save();drawGrid()};
  $('pr').onclick=()=>{if(st.f)return;const bad=[];for(let c=0;c<C;c++)for(let p=0;p<P;p++)for(let v=0;v<P;v++){const s=st.g[ix(c,p,v)];if((s===2&&sol[c][p]!==v)||(s===1&&sol[c][p]===v))bad.push(ix(c,p,v))}
@@ -1097,7 +1199,7 @@ function renderDet(pz,it,L){
 
 /* ---------- Steine-Duell ---------- */
 function renderDuell(it){
- const L=S.lvl.duell,M=pick(DSETS[L]),[lo,hi]=DRANGE[L],W=[];
+ const L=it.lv||lvCur('duell'),cfg=LV.duell[L-1],M=pick(cfg.M),[lo,hi]=cfg.r,W=[];
  for(let k=0;k<=hi;k++)W[k]=M.some(m=>m<=k&&!W[k-m]);
  const cands=[];for(let k=lo;k<=hi;k++)if(W[k])cands.push(k);
  let n=pick(cands),busy=false,over=null,hint=false;const log=[];
@@ -1110,20 +1212,20 @@ function renderDuell(it){
   const hn=$('hn');if(hn)hn.onclick=()=>{hint=true;draw()};
  }
  function human(m){if(busy||over!==null||m>n)return;n-=m;log.unshift(`Du nimmst ${m}, ${n} übrig.`);if(!legal(n).length)return end(true);busy=true;draw();setTimeout(ai,RM.matches?250:700)}
- function ai(){const lg=legal(n),good=lg.filter(m=>!W[n-m]),m=good.length&&Math.random()<DSKILL[L]?pick(good):pick(lg);n-=m;log.unshift(`Ich nehme ${m}, ${n} übrig.`);busy=false;if(!legal(n).length)return end(false);draw()}
- function end(win){over=win;S.duell[1]++;if(win)S.duell[0]++;rec('duell',win);const msg=adapt('duell',win);answered(it,win);draw();
+ function ai(){const lg=legal(n),good=lg.filter(m=>!W[n-m]),m=good.length&&Math.random()<cfg.sk?pick(good):pick(lg);n-=m;log.unshift(`Ich nehme ${m}, ${n} übrig.`);busy=false;if(!legal(n).length)return end(false);draw()}
+ function end(win){over=win;S.duell[1]++;if(win)S.duell[0]++;rec('duell',win);answered(it,win);draw();
   const P=[];for(let k=0;k<=hi;k++)if(!W[k])P.push(k);
-  feedback(win,`<p>Verlustfelder bei diesen Regeln: <b class="num">${P.join(', ')}</b>. Wer dort am Zug ist, verliert gegen perfektes Spiel. Lass dem Gegner deshalb immer ein Verlustfeld übrig.</p><p class="small">So findest du sie: Jede Zahl ohne erlaubten Zug ist ein Verlustfeld. Kommst du von einem Feld aus auf ein Verlustfeld, ist es ein Gewinnfeld. Führt jeder Zug auf ein Gewinnfeld, ist es ein Verlustfeld.</p>`,lvMsg(msg),{head:win?'Gewonnen.':'Verloren.'})}
+  feedback(win,`<p>Verlustfelder bei diesen Regeln: <b class="num">${P.join(', ')}</b>. Wer dort am Zug ist, verliert gegen perfektes Spiel. Lass dem Gegner deshalb immer ein Verlustfeld übrig.</p><p class="small">So findest du sie: Jede Zahl ohne erlaubten Zug ist ein Verlustfeld. Kommst du von einem Feld aus auf ein Verlustfeld, ist es ein Gewinnfeld. Führt jeder Zug auf ein Gewinnfeld, ist es ein Verlustfeld.</p>`,'',{head:win?'Gewonnen.':'Verloren.'})}
  draw();
 }
 
 /* ---------- Code knacken ---------- */
 function renderCode(it){
- const L=S.lvl.code,c=CL[L];let pool=allCodes(c);const secret=pick(pool),rows=[];let cur='',over=null,fit=0;
+ const L=it.lv||lvCur('code'),c=LV.code[L-1];let pool=allCodes(c);const secret=pick(pool),rows=[];let cur='',over=null,fit=0;
  frame('code',`Stufe ${L}`,`<p>Finde den ${c.len}-stelligen Code aus den Ziffern ${c.dig[0]} bis ${c.dig[c.dig.length-1]}${c.rep?'. Ziffern dürfen sich wiederholen':', jede höchstens einmal'}. Du hast höchstens ${c.max} Versuche.</p><p class="hint"><span class="pg">${PEG(1)}</span> richtige Ziffer an der richtigen Stelle, <span class="pg">${PEG(0)}</span> richtige Ziffer an einer anderen Stelle</p><div id="cz" class="sp"></div>`,`<div id="cc"></div>`);
  function draw(){
   $('cz').innerHTML=rows.map(r=>`<div class="crow"><span class="cg">${r.g}</span><span class="pegs" role="img" aria-label="${r.f[0]} an richtiger Stelle, ${r.f[1]} an anderer Stelle">${PEG(1).repeat(r.f[0])}${PEG(0).repeat(r.f[1])}${r.f[0]+r.f[1]===0?'<span class="small">keine Treffer</span>':''}</span><span class="cn num">noch ${fmt(r.left)} möglich${r.fit?'':'<br>passte nicht zu den Hinweisen'}</span></div>`).join('');
-  $('cc').innerHTML=over===null?`<div class="slots" aria-live="polite">${Array.from({length:c.len},(_,i)=>`<div class="slot num">${cur[i]||''}</div>`).join('')}</div><div class="keys${c.dig.length===6?" k6":""}">${[...c.dig].map(d=>`<button class="key num" data-d="${d}" ${cur.length>=c.len||(!c.rep&&cur.includes(d))?'disabled':''}>${d}</button>`).join('')}</div><div class="opts row2" style="margin-top:8px"><button class="sec" id="del" ${cur?'':'disabled'}>Löschen</button><button class="ink" id="go" ${cur.length<c.len?'disabled':''}>Prüfen</button></div><p class="left num">Noch möglich: ${plural(pool.length,'Code','Codes')}</p>`:'';
+  $('cc').innerHTML=over===null?`<div class="slots" aria-live="polite">${Array.from({length:c.len},(_,i)=>`<div class="slot num">${cur[i]||''}</div>`).join('')}</div><div class="keys${c.dig.length===6?" k6":c.dig.length===8?" k4":""}">${[...c.dig].map(d=>`<button class="key num" data-d="${d}" ${cur.length>=c.len||(!c.rep&&cur.includes(d))?'disabled':''}>${d}</button>`).join('')}</div><div class="opts row2" style="margin-top:8px"><button class="sec" id="del" ${cur?'':'disabled'}>Löschen</button><button class="ink" id="go" ${cur.length<c.len?'disabled':''}>Prüfen</button></div><p class="left num">Noch möglich: ${plural(pool.length,'Code','Codes')}</p>`:'';
   app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(cur.length<c.len){cur+=b.dataset.d;draw()}});
   const del=$('del');if(del)del.onclick=()=>{cur=cur.slice(0,-1);draw()};
   const go=$('go');if(go)go.onclick=guess;
@@ -1132,8 +1234,8 @@ function renderCode(it){
   if(cur.length<c.len)return;const f=score(cur,secret),isFit=pool.includes(cur);if(isFit)fit++;
   pool=pool.filter(s=>{const t=score(cur,s);return t[0]===f[0]&&t[1]===f[1]});
   rows.push({g:cur,f,left:pool.length,fit:isFit});cur='';
-  if(f[0]===c.len||rows.length>=c.max){over=f[0]===c.len;const ok=over&&rows.length<=c.par;S.code.push(over?rows.length:c.max+1);if(S.code.length>50)S.code.shift();rec('code',ok);const msg=adapt('code',ok);answered(it,ok);draw();
-   feedback(over,`<p>${fit} von ${rows.length} Tipps hätten nach deinen Hinweisen der Code sein können.</p><p class="small">Jeder Tipp sollte zu allem passen, was du schon weißt, und möglichst viele Möglichkeiten ausschließen. So funktioniert auch gute Fehlersuche.</p>`,lvMsg(msg),{head:over?`Geknackt in ${rows.length} Versuchen.`:`Nicht geknackt. Der Code war ${secret}.`});return}
+  if(f[0]===c.len||rows.length>=c.max){over=f[0]===c.len;const ok=over&&rows.length<=c.par;S.code.push(over?rows.length:c.max+1);if(S.code.length>50)S.code.shift();rec('code',ok);answered(it,ok);draw();
+   feedback(over,`<p>${fit} von ${rows.length} Tipps hätten nach deinen Hinweisen der Code sein können.</p><p class="small">Jeder Tipp sollte zu allem passen, was du schon weißt, und möglichst viele Möglichkeiten ausschließen. So funktioniert auch gute Fehlersuche.</p>`,'',{head:over?`Geknackt in ${rows.length} Versuchen.`:`Nicht geknackt. Der Code war ${secret}.`});return}
   draw();
  }
  draw();
@@ -1143,6 +1245,7 @@ function renderCode(it){
 function summary(){
  const r=run;run=null;timer.stop();navReset();
  if(r.daily){S.run=null;scaleAdjust(r)}
+ if(r.lv)return lvSummary(r);
  save();
  const rows=r.daily?blockRows(r.items).map(x=>Object.assign(x,{res:r.res[x.b]||[0,0]})):[{b:'x',ms:[r.single],res:r.res.x||[0,0]}];
  const n=rows.reduce((a,x)=>a+x.res[1],0),min=Math.round(r.ms/6e4);
@@ -1156,6 +1259,29 @@ function summary(){
  ${satz?`<p class="kp">${esc(satz)}</p>`:''}<div class="stampw"><span class="stamp">Geschafft am ${dateStr()}</span></div></section>
  <button class="lbtn einzeln" id="h">Zur Startseite</button>`;
  $('h').onclick=home;window.scrollTo(0,0);$('h').focus({preventScroll:true});
+}
+function lvSummary(r){
+ const k=r.single,n=r.lv,x=LV[k][n-1],res=r.res.x||[0,0],all=r.items.every(i=>i.a),pt=lvPts(k);
+ const avg=r.pts.length?Math.round(r.pts.reduce((a,b)=>a+b,0)/r.pts.length):0;
+ const pass=all&&(pt?avg>=x.need:res[0]>=x.need),first=pass&&S.lv[k]<n;
+ if(pass)S.lv[k]=Math.max(S.lv[k],n);
+ save();
+ const fin=S.lv[k]>=LVN,cur=lvCur(k),lock=fin?'':lvLock(k,cur),min=Math.round(r.ms/6e4),miss=pt?x.need-avg:x.need-res[0];
+ const got=pt?`im Schnitt ${avg} Punkte`:`${res[0]} von ${res[1]} ${k==='det'?'selbst gelöst':k==='duell'?'gewonnen':k==='code'?'rechtzeitig geknackt':'richtig'}`;
+ const msg=!all?'Abgebrochen. Für die Stufe zählt nur eine ganze Runde.'
+  :pass?(fin?(first?'Alle 10 Stufen geschafft. Jede Stufe lässt sich wiederholen.':'Alle 10 Stufen sind geschafft.'):`Als Nächstes Stufe ${cur}: ${LV[k][cur-1].t}.${lock?' '+lock:''}`)
+  :`Bis zum Ziel ${miss===1?'fehlt':'fehlen'} ${pt?plural(miss,'Punkt','Punkte'):miss}. Beim nächsten Versuch kommen neue Aufgaben.`;
+ const go=pass?(!fin&&!lock?`Weiter mit Stufe ${cur}`:''):'Nochmal versuchen';
+ app.innerHTML=`<header class="hd"><h1>${pass?`Stufe ${n} geschafft`:all?'Noch nicht geschafft':'Runde beendet'}</h1><span>${dateStr()}</span></header>
+ <section class="karte"><h2>${esc(MODS[k].n)} · Stufe ${n}</h2>
+ <div class="zl">Thema<em>${esc(x.t)}</em></div><div class="zl">Ergebnis<em>${got}</em></div><div class="zl">Ziel<em>${lvGoal(k,n)}</em></div>
+ <div class="zl">Gemessene Dauer<em>${min<1?'unter 1 Minute':plural(min,'Minute','Minuten')}</em></div>
+ <div class="zl">Stufen geschafft<em>${S.lv[k]} von ${LVN}</em></div>
+ <p class="kp">${msg}</p>${pass?`<div class="stampw"><span class="stamp">Geschafft am ${dateStr()}</span></div>`:''}</section>
+ ${go?`<button class="go" id="lvgo">${go}</button>`:''}
+ <button class="lbtn einzeln" id="h">Zur Übersicht</button>`;
+ if($('lvgo'))$('lvgo').onclick=()=>single(k,pass?cur:n);
+ $('h').onclick=()=>stufen(k);window.scrollTo(0,0);($('lvgo')||$('h')).focus({preventScroll:true});
 }
 let deferredPrompt=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;if(!run&&$('go'))home()});
@@ -1194,10 +1320,10 @@ function home(){
  <button class="go" id="go">${open?`Runde fortsetzen<small>noch ${plural(left,'Karte','Karten')}</small>`:doneToday?'Noch eine Runde':'Runde starten'}</button>
  ${blocks?`<p class="plan">${open?'In dieser Runde':doneToday?'Nächste Runde':'In der Runde'}: ${blocks}.<br>Schwerpunkt: ${MODS[focus].n} · Spiel: ${MODS[SPIEL[spiel]].n}${p&&p.warten?`<br>${plural(p.warten,'weitere Karte wartet','weitere Karten warten')} auf morgen.`:''}</p>`:''}
  <h2 class="hh">Einzeln üben</h2>
- <div class="tiles">${Object.entries(MODS).map(([k,m])=>`<button class="tile" data-mod="${k}">${modIcon(k)}<b>${m.n}</b><span>${modSub(k)||'Frei üben'}</span></button>`).join('')}</div>
+ <div class="tiles">${Object.entries(MODS).map(([k,m])=>`<button class="tile" data-mod="${k}">${modIcon(k)}<b>${m.n}</b><span>${modSub(k)||'Frei üben'}</span>${LV[k]?lvBar(S.lv[k]):''}</button>`).join('')}</div>
  <div class="bot"><button class="lbtn" id="stats">Fortschritt</button><button class="lbtn" id="info">Warum das wirkt</button></div>
  ${hints()}`;
- app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>single(b.dataset.mod));
+ app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>LV[b.dataset.mod]?stufen(b.dataset.mod):single(b.dataset.mod));
  $('go').onclick=startDaily;
  app.querySelectorAll('[data-len]').forEach(b=>b.onclick=()=>{S.len=b.dataset.len;save();home();const x=app.querySelector(`[data-len="${S.len}"]`);if(x)x.focus({preventScroll:true})});
  $('stats').onclick=stats;$('info').onclick=info;
@@ -1210,14 +1336,19 @@ function sub(title,html){
  $('back').onclick=home;window.scrollTo(0,0);
 }
 function modSub(k){
- const lvk={logik:'logik',falle:'logik',ent:'ent',det:'det',duell:'duell',code:'code'},duek={wort:'w:',sprache:'s:',faul:'d:'};
- if(duek[k]){const n=due(duek[k]).length;return n?`${n} fällig`:''}
- return lvk[k]?`Stufe ${S.lvl[lvk[k]]}`:'';
+ if(LV[k])return S.lv[k]>=LVN?'Alle Stufen geschafft':`Stufe ${lvCur(k)} von ${LVN}`;
+ const n=due(k==='wort'?'w:':'s:').length;return n?`${n} fällig`:'';
 }
-function einzeln(){
- const lvk={logik:'logik',falle:'logik',ent:'ent',det:'det',duell:'duell',code:'code'},duek={wort:'w:',sprache:'s:',faul:'d:'};
- sub('Einzeln üben',`<section class="karte l52"><h2>Bereich wählen</h2>${Object.entries(MODS).map(([k,m])=>{let r='';if(duek[k]){const n=due(duek[k]).length;r=n?`${n} fällig`:''}else if(lvk[k])r=`Stufe ${S.lvl[lvk[k]]}`;return`<button class="zl zb" data-mod="${k}">${modIcon(k,1)}${m.n}<em>${r}</em></button>`}).join('')}</section>`);
- app.querySelectorAll('[data-mod]').forEach(b=>b.onclick=()=>single(b.dataset.mod));
+/* Stufenübersicht eines Bereichs: geschaffte Stufen lassen sich wiederholen, die nächste ist frei, der Rest gesperrt */
+function stufen(k){
+ run=null;timer.stop();navReset();
+ const m=MODS[k],d=S.lv[k],fin=d>=LVN,cur=lvCur(k),lock=fin?'':lvLock(k,cur);
+ sub(esc(m.n),`<section class="karte lvh"><div class="lvk">${modIcon(k)}<div><b>${fin?'Alle Stufen geschafft':`Stufe ${cur} von ${LVN}`}</b><span>${d} von ${LVN} geschafft</span></div></div>${lvBar(d)}</section>
+ ${fin?'':lock?`<p class="plan">${lock}</p>`:`<button class="go" id="lvgo">Stufe ${cur} starten<small>${esc(LV[k][cur-1].t)}</small></button>`}
+ <ol class="lvs">${LV[k].map((x,i)=>{const n=i+1,s=n<=d?'ok':n===cur&&!fin?'cur':'zu',can=s==='ok'||(s==='cur'&&!lock);
+  return`<li><button class="lvr ${s}" data-n="${n}" ${can?'':'disabled'}><span class="lvn num" aria-hidden="true">${s==='ok'?IC.ok:n}</span><span class="lvx"><b><span class="sr">Stufe ${n}: </span>${esc(x.t)}</b><small>Ziel: ${lvGoal(k,n)}</small></span>${s==='ok'?'<span class="lvm">Geschafft<small>nochmal</small></span>':s==='zu'?'<span class="sr">, noch gesperrt</span>':''}</button></li>`}).join('')}</ol>`);
+ if($('lvgo'))$('lvgo').onclick=()=>single(k,cur);
+ app.querySelectorAll('.lvr').forEach(b=>b.onclick=()=>{if(!b.disabled)single(k,+b.dataset.n)});
 }
 function streak(){const set=new Set(S.days);let d=day();if(!set.has(d))d--;let n=0;while(set.has(d)){n++;d--}return n}
 function stats(){
@@ -1235,8 +1366,8 @@ function stats(){
  const st=streak();
  sub('Fortschritt',`<p class="due-line" style="margin-top:4px">${plural(S.days.length,'Tag','Tage')} geübt · Serie: ${plural(st,'Tag','Tage')}</p>
  <section class="karte"><h2>Trefferquote</h2><div class="zl z3 hd3">Bereich<em>7 Tage</em><em>davor</em></div>
- ${Object.entries(MODS).map(([k,m])=>`<div class="zl z3">${chipsHTML([k])}${m.n}<em>${pc(rate(k,d-6,d))}</em><em>${pc(rate(k,0,d-7))}</em></div>`).join('')}
- <p class="kp s">Stufen von 5: Logik ${S.lvl.logik}, Entscheiden ${S.lvl.ent}, Detektiv ${S.lvl.det}, Duell ${S.lvl.duell}, Code ${S.lvl.code}. Steigt eine Stufe, sinkt die Quote kurz, das ist gewollt.</p></section>
+ ${Object.entries(MODS).map(([k,m])=>`<div class="zl z3">${chipsHTML([k])}${m.n}<em>${pc(rate(k,d-6,d))}</em><em>${pc(rate(k,0,d-7))}</em></div>`).join('')}</section>
+ <section class="karte"><h2>Stufen</h2>${LVK.map(k=>`<div class="zl">${chipsHTML([k])}${MODS[k].n}<em>${S.lv[k]} von ${LVN}</em></div>`).join('')}<p class="kp s">Eine Stufe ist geschafft, wenn ihr Ziel erreicht ist. Danach ist die nächste frei.</p></section>
  <section class="karte"><h2>Kartei</h2>
  <div class="zl">Wörter sicher (ab Fach 7 Tage)<em>${wa} von ${WORDS.length}</em></div><div class="zl">Wörter in Arbeit<em>${wb}</em></div>
  <div class="zl">Feinheiten sicher<em>${sa} von ${FEIN.length}</em></div><div class="zl">Denkfehler gelernt<em>${known().length} von ${FEHLER.length}</em></div>
