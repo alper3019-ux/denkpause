@@ -264,7 +264,7 @@ function woff2Cmap(file) {
 }
 const zlib = require('zlib'), fdir = path.join(__dirname, '..', 'fonts');
 const fontFiles = fs.readdirSync(fdir).filter(f => f.endsWith('.woff2'));
-for (const fam of ['barlow-400', 'barlow-600', 'barlow-semi-condensed-600', 'barlow-semi-condensed-700']) {
+for (const fam of ['nunito']) {
   const have = new Set(); fontFiles.filter(f => f.startsWith(fam + '-latin')).forEach(f => woff2Cmap(path.join(fdir, f)).forEach(c => have.add(c)));
   if (!have.size) { r.fehler.push('Schrift fehlt: ' + fam); continue }
   const miss = new Set(); for (const ch of html) { const c = ch.codePointAt(0); if (c > 126 && !have.has(c)) miss.add(ch) }

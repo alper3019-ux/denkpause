@@ -51,7 +51,7 @@ Bewusst weggelassen: Reaktionstests, „Gehirnalter“, IQ-Werte, Bestenlisten.
 
 - `index.html`: die ganze App mit allen Inhalten
 - `sw.js`, `manifest.webmanifest`, `icon-*.png`: Offline-Betrieb und Installation
-- `fonts/`: Barlow und Barlow Semi Condensed (SIL Open Font License, siehe `OFL.txt`)
+- `fonts/`: Nunito (SIL Open Font License, siehe `OFL.txt`)
 - `_werkzeug/selftest.js`: Selbsttest, `node _werkzeug/selftest.js`
 - `_werkzeug/bauen.js`: schreibt die Inhalte aus lokalen Entwurfsdateien in `index.html` und prüft sie
 - `_werkzeug/icons.py`: erzeugt die Symbole neu, `python _werkzeug/icons.py`
