@@ -7,12 +7,12 @@ Läuft als Web-App offline, ohne Konto und ohne Server. Alles bleibt auf dem Ger
 
 | Bereich | Inhalt | Aufgabe |
 |---|---|---|
-| Wörter | 165 Bildungs- und Fremdwörter mit Wortart, Bedeutung und Beispielsatz aus dem Alltag | Bedeutung zum Wort, Wort zur Bedeutung, Lücke, Aufdecken |
+| Wörter | 365 Bildungs- und Fremdwörter mit Wortart, Bedeutung und Beispielsatz aus dem Alltag | Bedeutung zum Wort, Wort zur Bedeutung, Lücke, passender Satz, Zuordnen, Eintippen, Aufdecken |
 | Feinheiten | 70 Wortpaare, die oft verwechselt werden | Lücke füllen, mit Begründung |
 | Was ist faul? | 72 Aussagen zu 8 Denkfehlern, davon 24 saubere Argumente, und 8 Merkkarten | Denkfehler erkennen und benennen |
-| Logik | Generator, 5 Stufen | Folgt der Schluss zwingend? |
-| Denkfallen | Generator, 5 Stufen | Aufgaben mit naheliegender falscher Antwort |
-| Entscheiden | Generator, 5 Stufen | Erwartungswert, Treffer oder Fehlalarm (Häufigkeitsbaum), Prozent und Prozentpunkte |
+| Logik | 10 Stufen, 16 Denktricks, Generator | Folgt der Schluss zwingend? Dazu Schaltungen, Kartenregel, Lügner- und Sitzreihen-Rätsel |
+| Denkfallen | 10 Stufen, 16 Denktricks | Aufgaben mit naheliegender falscher Antwort |
+| Entscheiden | 10 Stufen, 13 Denktricks, Generator | Erwartungswert, Treffer oder Fehlalarm (Häufigkeitsbaum), Prozentpunkte, versunkene Kosten, Median, Zurück zur Mitte und mehr |
 | Wie sicher bist du? | 65 Fakten und erzeugte Rechenaussagen | Stimmt oder nicht, dazu die eigene Sicherheit in Prozent |
 | Überschlagen | 40 Mengen mit Quelle und 8 Rechenvorlagen | 10 Chips auf 5 Bereiche verteilen |
 | Spiele | Detektiv-Rätsel, Steine-Duell, Code knacken | je eines pro Runde, im Wechsel |
@@ -20,7 +20,9 @@ Läuft als Web-App offline, ohne Konto und ohne Server. Alles bleibt auf dem Ger
 Jede Runde mischt drei Blöcke: Wörter und Feinheiten am Stück, dann gemischte Denkaufgaben,
 dann Einschätzen und ein Spiel. Wörter, Feinheiten und Denkfehler wandern als Karten durch einen
 Karteikasten mit den Fächern Heute, 1, 3, 7, 16, 35 und 90 Tage. Wer falsch antwortet, bekommt die
-Karte in derselben Runde noch einmal. Die Generatoren passen ihre Stufe an die Trefferquote an.
+Karte in derselben Runde noch einmal. Alle Bereiche außer Wörtern und Feinheiten haben 10 Stufen mit
+festem Ziel, meist 8 von 10 richtig. Jede Stufe bringt neue Denktricks: erst ein Versuch ohne Wertung,
+dann die Merkkarte, dann Aufgaben. Gelernte Tricks kommen in der täglichen Runde wieder.
 
 ## Was belegt ist und was nicht
 
@@ -33,14 +35,15 @@ steht in [QUELLEN.md](QUELLEN.md).
 | Kein Gehirntraining | belegt | Simons u. a. 2016; Sala & Gobet 2017 |
 | Verteilt wiederholen | eingeschränkt | Cepeda u. a. 2006; die Abstände 1 bis 90 Tage sind eine Startannahme |
 | Mischen | eingeschränkt | Brunmair & Richter 2019; bei Wörtern ein Nachteil, deshalb am Stück |
-| Schwierigkeit passt sich an | eingeschränkt | Wilson u. a. 2019, ein Computermodell, kein Versuch mit Menschen |
+| Stufen mit festem Ziel | eingeschränkt | Wilson u. a. 2019, ein Computermodell, kein Versuch mit Menschen |
 | Länge selbst wählen | eingeschränkt | Patall u. a. 2008 |
 | Merkkarte vor neuem Denkfehler | eingeschränkt | Heijltjes u. a. 2014 |
+| Erst probieren, dann der Trick | eingeschränkt | Richland, Kornell & Kao 2009, an Fakten aus Texten geprüft, kaum an Denkaufgaben |
 | Glaube gegen Logik | eingeschränkt | Evans u. a. 1983; Ball 2013 |
 | Wie sicher bist du? | eingeschränkt | Lichtenstein & Fischhoff 1980; Punkteregel: Brier 1950 |
 | Überschlagen mit Bereichen | eingeschränkt | Haran, Moore & Morewedge 2010; die Chip-Fassung ist ungetestet |
 | Häufigkeitsbaum | eingeschränkt | Gigerenzer & Hoffrage 1995; Sedlmeier & Gigerenzer 2001 |
-| Wörter, Aufdecken | eingeschränkt | Webb 2008, 2009; Smith u. a. 2013; Rawson & Dunlosky 2007 |
+| Wörter, Aufdecken, Eintippen | eingeschränkt | Webb 2008, 2009; Smith u. a. 2013; Yu u. a. 2025; Rawson & Dunlosky 2007 |
 | Was ist faul? | eingeschränkt | Erkennen wird geübt, Wirkung im Alltag nicht sicher belegt |
 | Detektiv, Duell, Code | nicht belegt | zur Abwechslung da, ohne Versprechen |
 | Feinheiten | nicht belegt | Treffer bei späteren Wiederholungen zeigt die App unter „Fortschritt“ |

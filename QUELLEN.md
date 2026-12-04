@@ -614,6 +614,16 @@ Inhalt: Tutorial unter 10 Minuten, die Teilnehmenden bauen selbst eine Hilfe und
 
 Folgerung für die App: Belegt ist, dass ein Baum, eine 2×2-Tafel oder ein Icon-Array zusammen mit der Aufgabe die Lösungsrate in mehreren Studien deutlich steigert (Binder 2015: 26 % auf 51 %). Es gibt auch Nullbefunde (Micallef 2012, Pighin 2026). Gut belegt ist ferner, dass das aktive Aufbauen eines Häufigkeitsbaums oder Doppelbaums das Bayes-Lernen verbessert und länger hält. Nicht belegt ist, dass ein kleiner, passiv angezeigter Baum in der Lösung nach der Antwort das Lernen verbessert. Dazu wurde keine Studie gefunden. Erlaubte Formulierung: "Der Baum zeigt dieselben Zahlen als Häufigkeiten. Solche Darstellungen helfen in Studien vielen Menschen beim Lösen." Nicht erlaubt: "wissenschaftlich belegt, dass du so besser lernst". Die Effektgrößen der Meta-Analyse zu visuellen Hilfen sind NOT VERIFIED. Als Schlussfolgerung (INFERRED) bietet sich an, den Baum auch während der Aufgabe anzubieten, Knoten selbst ausfüllen zu lassen und die Wirkung in der App per A/B-Vergleich zu messen.
 
+### 5.5 Erst probieren, dann erklären (Schlüssel "probieren", ergänzt 4. Dezember 2026)
+
+Prüffrage: Hilft ein Versuch vor der Erklärung, auch wenn er schiefgeht?
+
+**Richland, L. E., Kornell, N., & Kao, L. S. (2009). The pretesting effect: Do unsuccessful retrieval attempts enhance learning? Journal of Experimental Psychology: Applied, 15(3), 243–257.**
+Link: https://doi.org/10.1037/a0016496
+Lesetiefe: Abstract (Europe-PMC-Eintrag, abgerufen am 4. Dezember 2026).
+Inhalt: In 5 Experimenten lasen Teilnehmende einen Text über das Sehen. In der Testbedingung beantworteten sie vorher Fragen zu Begriffen aus dem Text, in der Vergleichsbedingung hatten sie mehr Lesezeit. Die Begriffe waren in beiden Bedingungen hervorgehoben. Im Nachtest war die Testbedingung in allen Experimenten besser, auch wenn nur die Fragen ausgewertet wurden, die im Vortest falsch beantwortet worden waren.
+Folgerung für die App: Ein Versuch ohne Wertung vor der Merkkarte eines neuen Tricks ist damit vereinbar. Geprüft wurde das an Fakten aus einem Text, nicht an Denkaufgaben; ob es bei Denktricks genauso wirkt, ist offen. Deshalb steht das Urteil in der App auf "eingeschränkt".
+
 ## 6. Nicht verwendet und warum
 
 Die folgenden Quellen oder Zahlen stehen nicht in der App-Begründung, weil die Prüfung sie nicht belegen konnte.

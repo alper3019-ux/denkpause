@@ -66,9 +66,12 @@ reset();
 for (const x of WORDS) {
   if (!stemRe(x.w).test(x.e)) note('Wort ' + x.w + ': Stamm nicht im Beispielsatz');
   if (wordOpts(x).length < 3) note('Wort ' + x.w + ': zu wenig Ablenker');
-  for (const [b, r] of [[0, 0], [1, 0], [1, 2], [3, 0], [3, 2]]) {
+  for (const [b, r] of [[0, 0], [1, 0], [1, 1], [1, 2], [1, 3], [3, 0], [3, 1], [3, 2], [3, 3], [3, 4]]) {
     S.cards[x.id] = { b, due: day(), r };
-    R = mulberry32(n++); const q = wordQ({ id: x.id }, false); R = Math.random;
+    R = mulberry32(n++); const q = wordQ({ id: x.id }, false);
+    if (q && q.render) { try { run = { single: 'wort', items: [{ t: 'w', id: x.id, b: 'x' }], i: 0, res: {}, neu: { w: [], f: '' } }; q.render() } catch (e) { note('Wort ' + x.w + ' b' + b + 'r' + r + ' Darstellung: ' + e.message) } run = null; const t = app.innerHTML.replace(/<[^>]*>/g, ' '); if (BAD.test(app.innerHTML)) note('Wort ' + x.w + ': kaputtes HTML'); if (GLYPH.test(t)) note('Wort ' + x.w + ': Zeichen ' + t.match(GLYPH)[0]) }
+    if (q && q.opts && /In welchen Satz/.test(q.q) && !q.opts.every(o => /class="gap"/.test(o))) note('Wort ' + x.w + ': Satz ohne Lücke');
+    R = Math.random;
     chkMC(q, 'Wort ' + x.w + ' b' + b + 'r' + r);
     if (q && q.opts) {
       const okTxt = q.opts[q.ok];
@@ -77,6 +80,22 @@ for (const x of WORDS) {
     if (q && /class="gap"/.test(q.q) === false && /Welches Wort fehlt|Welches Wort ist gemeint/.test(q.q)) note('Wort ' + x.w + ': Lücke fehlt');
   }
 }
+// Eintippen: Grundform, Satzform, Groß und klein, ein Tippfehler bei langen Wörtern
+for (const x of WORDS) {
+  const form = (inner(x.e).match(stemRe(x.w)) || [x.w])[0];
+  if (!tipCheck(x, x.w).ok || !tipCheck(x, ' ' + x.w.toUpperCase() + ' ').exact || !tipCheck(x, form).exact) note('Eintippen: ' + x.w + ' nicht erkannt');
+  if (tipCheck(x, '').ok || tipCheck(x, 'xq').ok) note('Eintippen: Unsinn gilt bei ' + x.w);
+  const t1 = x.w.slice(0, -1) + (x.w.slice(-1) === 'z' ? 'y' : 'z');
+  if (x.w.length >= 6 && !tipCheck(x, t1).ok) note('Eintippen: Tippfehler bei ' + x.w);
+  if (x.w.length < 6 && tipCheck(x, t1).ok && t1.toLowerCase() !== form.toLowerCase()) note('Eintippen: kurzes Wort mit Tippfehler gilt ' + x.w);
+}
+// Zusätzliche neue Wörter: erst nach dem Knopf, dann genau 5 mehr
+reset(); nwReset(); S.nw.w = CAP.n.w;
+{ const nNew = () => wordBlock(12, 0, 'n').items.filter(x => x.t === 'wi').length; if (nNew() !== 0) note('Wörter: Tagesgrenze greift nicht');
+  S.nw.x = 5; const k = nNew(); if (k < 1 || k > 5) note('Wörter: 5 zusätzliche ergeben ' + k);
+  run = { single: 'wort', len: 'n', items: [{ t: 'w', id: WORDS[0].id, b: 'x', a: 1 }], i: 1, res: { x: [1, 1] }, ms: 6e4, neu: { w: [], f: '' }, pts: [] }; summary();
+  if (!app.innerHTML.includes('5 neue Wörter dazunehmen')) note('Wörter: Knopf für mehr fehlt'); }
+reset();
 // 3. Feinheiten
 reset();
 for (const x of FEIN) {
@@ -112,7 +131,8 @@ for (let L = 1; L <= 5; L++) {
 }
 // Jede Stufe, die nicht „gemischt“ heißt, bringt eigenen Stoff
 for (let L = 1; L <= LVN; L++) {
-  const neu = { logik: [...CAT, ...COND, ...DISF].some(f => f.s === L) || (L === 8 && BB.length > 0), falle: TRAPS.some(([, s]) => s === L), ent: LV.ent[L - 1].nw.length > 0 };
+  const tr = k => (LV[k][L - 1].tr || []).length > 0;
+  const neu = { logik: [...CAT, ...COND, ...DISF].some(f => f.s === L) || (L === 8 && BB.length > 0) || tr('logik'), falle: TRAPS.some(([, s]) => s === L) || tr('falle'), ent: LV.ent[L - 1].nw.length > 0 || tr('ent') };
   for (const k in neu) if (!neu[k] && !/gemischt/i.test(LV[k][L - 1].t)) note(k + ' Stufe ' + L + ': kein neuer Stoff');
 }
 reset();
@@ -186,6 +206,7 @@ for (const len of ['k', 'n', 'l']) {
   WORDS.forEach((x, i) => { if (i % 3) S.cards[x.id] = { b: i % 7, due: day() - (i % 2), r: i % 5 } });
   FEIN.forEach((x, i) => { if (i % 2) S.cards[x.id] = { b: i % 7, due: day() - (i % 2), r: 1 } });
   FEHLER.slice(0, 4).forEach((f, i) => S.cards['d:' + f] = { b: i, due: day() - 1 + 2 * (i % 2), r: 2 });
+  TR.forEach((t, i) => { if (i % 3) S.cards[t.id] = { b: i % 5, due: i % 5 === 1 ? day() - 1 : day() + 3, r: i % 3 } });
   S.days = [day() - 3, day() - 2, day() - 1];
   for (let rep = 0; rep < 6; rep++) { const q = plan(len); renderAll(q, 'bestand-' + len); S.days.push(day() - 10 - rep) }
   // Wiederholung: Aufgabe nach Fehler einreihen
@@ -194,7 +215,7 @@ for (const len of ['k', 'n', 'l']) {
   if (run.items.length !== before + 1 || !run.items.slice(1, 6).some(x => x.re)) note(len + ': again');
   run = null;
 }
-for (const t of Object.keys(T2M)) if (!types.has(t) && !['wp', 'sp', 'fp', 'du', 'co', 'det'].includes(t)) note('Typ nie geplant: ' + t);
+for (const t of Object.keys(T2M)) if (!types.has(t) && !['wp', 'sp', 'fp', 'du', 'co', 'det', 'kn', 'kx', 'kl'].includes(t)) note('Typ nie geplant: ' + t);
 // Einzelübung jedes Bereichs
 for (const m of Object.keys(MODS)) {
   reset(); WORDS.slice(0, 20).forEach(x => S.cards[x.id] = { b: 3, due: day() + 5, r: 3 });
@@ -225,13 +246,16 @@ const ren = Object.entries(DATA.migrate.rename), rs = DATA.migrate.reset;
 ren.forEach(([a], i) => old.cards[a] = { b: 4, due: day() + 3 });
 rs.forEach(a => old.cards[a] = { b: 5, due: day() + 9 });
 old.cards['w:gibtsnicht'] = { b: 2, due: day() };
+old.cards['k:gibtsnicht'] = { b: 2, due: day() };
+old.cards['k:kette'] = { b: 3, due: day() + 4 };
 old.cards[WORDS[0].id] = { b: 6, due: day() + 50 };
 localStorage.setItem('denkpause.v1', JSON.stringify(old));
 S = migrate(JSON.parse(localStorage.getItem('denkpause.v1')));
 if (S.v !== 2) note('Migration: Version');
 ren.forEach(([a, b]) => { if (S.cards[a]) note('Migration: alter Name bleibt ' + a); if (!S.cards[b] || S.cards[b].b !== 4) note('Migration: neuer Name fehlt ' + b) });
 rs.forEach(a => { if (S.cards[a] && !ren.some(([, b]) => b === a)) note('Migration: nicht zurückgesetzt ' + a) });
-if (S.cards['w:gibtsnicht']) note('Migration: Waise bleibt');
+if (S.cards['w:gibtsnicht'] || S.cards['k:gibtsnicht']) note('Migration: Waise bleibt');
+if (!S.cards['k:kette'] || S.cards['k:kette'].b !== 3) note('Migration: Trick-Karte verloren');
 if (!S.cards[WORDS[0].id] || S.cards[WORDS[0].id].b !== 6) note('Migration: Karte verloren');
 if ('lvl' in S || 'ad' in S || Object.keys(S.lv).join() !== LVK.join() || LVK.some(k => S.lv[k] !== 0)) note('Migration: Stufen ' + JSON.stringify(S.lv));
 { const m2 = migrate({ lv: { logik: 15, ent: -2, det: '3', code: 2.7, foo: 4 } }); if (m2.lv.logik !== 10 || m2.lv.ent !== 0 || m2.lv.det !== 3 || m2.lv.code !== 2 || 'foo' in m2.lv || m2.lv.faul !== 0) note('Migration: Stufen begrenzen ' + JSON.stringify(m2.lv)) }
@@ -266,7 +290,8 @@ for (const k of LVK) {
     if (k === 'faul') FEHLER.slice(0, L - 1).forEach(f => S.cards['d:' + f] = { b: 1, due: day() + 1, r: 1 });
     R = mulberry32(n++); single(k, L); R = Math.random;
     if (!run || run.lv !== L || run.single !== k) { note(src + ': startet nicht'); run = null; continue }
-    const scored = run.items.filter(it => it.t !== 'fm').length;
+    const scored = run.items.filter(it => !['fm', 'kn', 'kx'].includes(it.t)).length;
+    if (['logik', 'falle', 'ent'].includes(k)) for (const id of TRL(k, L - 1, L)) { const a = run.items.findIndex(it => it.id === id && it.t === 'kn'), b = run.items.findIndex(it => it.id === id && it.t === 'kx'), c = run.items.findIndex(it => it.id === id && it.t === 'kl'); if (!(a >= 0 && a < b && b < c)) note(src + ': Trick ' + id + ' nicht in der Folge probieren, Merkkarte, Aufgabe') }
     if (scored !== N) note(src + ': ' + scored + ' gewertete Aufgaben statt ' + N);
     lvStat[k] = (lvStat[k] || 0) + run.items.length;
     if (again(run.items[0])) note(src + ': Wiederholung wird in die Stufe eingereiht');
@@ -299,6 +324,22 @@ for (const k of LVK) {
     if ((app.innerHTML.match(/class="lvr /g) || []).length !== LVN) note('Übersicht ' + k + ': nicht 10 Zeilen');
     if (d < LVN && !app.innerHTML.includes('Stufe ' + (d + 1) + ' starten')) note('Übersicht ' + k + ': Startknopf fehlt') }
 }
+// Tricks: jeder steckt in genau einer Stufe seines Bereichs; jeder baut sich auf Schwierigkeit 1 bis 3 in jeder Art
+for (const a of ['logik', 'falle', 'ent']) { const all = LV[a].flatMap(x => x.tr || []), ts = TR.filter(t => t.a === a).map(t => t.slug);
+  for (const s of ts) if (all.filter(x => x === s).length !== 1) note('Trick ' + s + ': ' + all.filter(x => x === s).length + ' Stufen');
+  for (const s of all) if (!ts.includes(s)) note('Stufe ' + a + ' nennt unbekannten Trick ' + s) }
+for (const t of TR) for (let L = 1; L <= 3; L++) for (const mode of ['n', 'd', 'p', 'l']) for (let i = 0; i < 4; i++) {
+  reset(); if (mode !== 'n') S.cards[t.id] = { b: 1, due: day(), r: 1 };
+  const it = { t: { n: 'kn', d: 'kd', p: 'kp', l: 'kl' }[mode], id: t.id, tl: L, nw: i % 2, b: 'x', seed: n };
+  run = { single: t.a, lv: 1, len: 'n', items: [it], i: 0, res: {}, ms: 0, neu: { w: [], f: '', t: [] }, pts: [] };
+  R = mulberry32(n++); let q; try { q = BUILD[it.t](it) } catch (e) { note('Trick ' + t.slug + L + mode + ': ' + e.message) } R = Math.random;
+  if (!q || !q.render) { note('Trick ' + t.slug + L + mode + ': leer'); continue }
+  try { q.render() } catch (e) { note('Trick ' + t.slug + L + mode + ' Darstellung: ' + e.message) }
+  chkTxt(app.innerHTML, 'Trick ' + t.slug + L + mode);
+}
+reset(); run = { single: 'logik', lv: 1, len: 'n', items: [{ t: 'kx', id: 'k:kette', b: 'x', seed: 1 }], i: 0, res: {}, ms: 0, neu: { w: [], f: '' }, pts: [] };
+try { BUILD.kx(run.items[0]).render() } catch (e) { note('Merkkarte Trick: ' + e.message) } chkTxt(app.innerHTML, 'Merkkarte Trick');
+run = null; reset();
 // Was ist faul?: höchstens ein neuer Denkfehler am Tag, auch über Stufen
 reset(); nwReset(); S.nw.f = 1;
 if (lvItems('faul', 1) !== null || !lvLock('faul', 1)) note('faul: Sperre für zweiten neuen Denkfehler fehlt');
